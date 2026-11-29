@@ -113,14 +113,13 @@
       <p class="kicker">Live demo</p><h2>Training loss</h2>
       <div class="split loss-layout">
         <form id="loss-form">
-          <p>Start at epoch 0. Each step updates the toy model once on the same example.</p>
+          <p>The graph updates after each epoch as the toy model trains on one example.</p>
           <div class="loss-fields loss-basics">
             <label for="loss-epochs">Epoch limit<input id="loss-epochs" type="number" min="1" max="500" step="1" value="30" required></label>
             <label for="learning-rate">Learning rate<input id="learning-rate" type="number" min=".001" max="5" step="any" value=".5" required></label>
           </div>
           <div class="demo-actions">
             <button id="loss-start" class="primary" type="submit">Start training</button>
-            <button id="loss-step" class="primary" type="button" disabled>Next epoch</button>
             <button id="loss-reset" type="button" disabled>Reset</button>
           </div>
           <details class="loss-details" id="loss-advanced">

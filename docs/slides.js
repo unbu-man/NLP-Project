@@ -25,7 +25,7 @@ const speaker = {
   attention: 'Select the second token and point at the third row. The third row gets weight zero because it is in the future. Move the query scale down to zero to show how equal scores give equal allowed weights.',
   parameters: 'Explain one term in detail. The input embedding has 256,000 rows with 3,072 features each, and the output head reuses those same weights. The byte-count check confirms the full model count.',
   training: 'Use the paper for the training data and stages. Distinguish the objective, which defines what gets better, from the optimizer, which updates weights. The public sources leave the optimizer unspecified.',
-  loss: 'Set the epoch limit to 5 for a short demo. Click Start training and read the initial loss at epoch 0. Click Next epoch and point out each new value on the chart. Reset, change the learning rate, and compare the losses at the same epoch.',
+  loss: 'Click Start training to watch the loss curve build one epoch at a time. Read the starting and final loss. Reset, change the learning rate, and compare the losses at the same epoch limit.',
   vocabulary: 'Explain that 88 is the number of stored entries containing Khmer characters. Many languages share Latin pieces, so Unicode script counts are the measurable quantity.',
   tokenizer: 'Start with the Khmer preset. Point out the coeng and vowel sign. Try a Khmer phrase, then the English phrase. The first custom input can take time while the tokenizer downloads.',
   udhr: 'Start with all 30 articles and read the four totals. Switch to Article 1 and explain how a matching article gives another comparison across translations.',
@@ -171,11 +171,11 @@ const lossAdvanced = find('#loss-advanced');
 const lossChart = find('#loss-chart');
 const lossSettings = lossForm.querySelectorAll('input, select');
 const lossStart = find('#loss-start');
-const lossStep = find('#loss-step');
 const lossReset = find('#loss-reset');
 const lossValue = find('#loss-value');
 const lossProbabilities = find('#loss-probabilities');
 let training;
+let trainingTimer;
 
 function lossOf(logits, target) {
   const largest = Math.max(...logits);
@@ -237,7 +237,6 @@ function drawLoss() {
   const active = Boolean(training);
   lossStart.disabled = active;
   lossReset.disabled = !active;
-  lossStep.disabled = !active || training.losses.length > training.epochs;
   lossSettings.forEach(field => { field.disabled = active; });
   lossProbabilities.hidden = !active;
   if (!active) {
@@ -253,9 +252,17 @@ function drawLoss() {
   displayBars(find('#loss-bars'), candidateWords.map((label, i) => ({label, value: probs[i], focus: i === target})), 1,
     value => `${(value * 100).toFixed(1)}%`);
   const description = `Epoch ${last} of ${epochs} · Cross-entropy ${losses[last].toFixed(3)}`;
-  find('#loss-value').textContent = last ? `${description} (started at ${losses[0].toFixed(3)})` : description;
+  lossValue.textContent = last ? `${description} (started at ${losses[0].toFixed(3)})` : description;
   lossChart.setAttribute('aria-label', `Cross-entropy loss versus epoch. ${description}. Starting loss ${losses[0].toFixed(3)}.`);
   paintLossChart();
+}
+function advanceEpoch() {
+  const {logits, rate, target, losses, epochs} = training;
+  const probabilities = softmax(logits);
+  training.logits = logits.map((z, i) => z - rate * (probabilities[i] - Number(i === target)));
+  losses.push(lossOf(training.logits, target));
+  drawLoss();
+  if (losses.length - 1 === epochs) clearInterval(trainingTimer);
 }
 lossForm.addEventListener('submit', event => {
   event.preventDefault();
@@ -263,18 +270,13 @@ lossForm.addEventListener('submit', event => {
   const {start, target, rate, epochs} = readLossSettings();
   training = {target, rate, epochs, logits: start, losses: [lossOf(start, target)]};
   drawLoss();
-  lossStep.focus();
+  // Keep short runs readable and cap the wait for longer runs.
+  const interval = Math.max(32, Math.min(300, Math.ceil(8000 / epochs)));
+  trainingTimer = setInterval(advanceEpoch, interval);
 });
 lossAdvanced.addEventListener('invalid', () => { lossAdvanced.open = true; }, true);
-lossStep.addEventListener('click', () => {
-  const {logits, rate, target, losses} = training;
-  const probabilities = softmax(logits);
-  training.logits = logits.map((z, i) => z - rate * (probabilities[i] - Number(i === target)));
-  losses.push(lossOf(training.logits, target));
-  drawLoss();
-  if (lossStep.disabled) lossReset.focus();
-});
 lossReset.addEventListener('click', () => {
+  clearInterval(trainingTimer);
   training = undefined;
   lossProbabilities.open = false;
   drawLoss();

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SeaLLM 7B v2.5 class presentation with model mathematics and live Khmer tokenizer demos.">
+  <title>SeaLLM 7B v2.5 · ITC Presentation</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#intro" aria-label="Go to first slide"><span class="brand-mark" aria-hidden="true">∑</span><span>SeaLLM <small>7B v2.5</small></span></a>
+    <label class="sr-only" for="slide-jump">Go to slide</label>
+    <select id="slide-jump" aria-label="Go to slide"></select>
+    <button id="notes-button" type="button" aria-controls="presenter-notes" aria-expanded="false">Notes</button>
+    <button class="primary" id="fullscreen" type="button">Full screen</button>
+  </header>
+  <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+  <main id="deck">
+    <section class="slide intro" id="intro" data-title="Introduction" data-sources="card,paper,tokenizer,run">
+      <div class="intro-copy">
+        <p class="kicker">Institute of Technology of Cambodia · Applied Mathematics and Statistics</p>
+        <h1>SeaLLM<br><span>7B v2.5</span></h1>
+        <p class="subtitle">From Gemma’s decoder to Khmer tokenization</p>
+        <p>Alibaba DAMO Academy adapted Gemma 7B using multilingual training data that included Khmer.</p>
+      </div>
+      <div class="intro-visual" aria-hidden="true">
+        <div class="intro-word" lang="km">ខ្មែរ</div>
+        <div class="intro-pieces" lang="km"><span>ខ</span><span>◌្</span><span>ម</span><span>◌ែ</span><span>រ</span></div>
+        <p>How does the model read this word?</p>
+      </div>
+    </section>
+
+    <section class="slide" id="architecture" data-title="Architecture" data-sources="config,code,circuits" hidden>
+      <p class="kicker">Architecture</p><h2>From input text to the next token</h2>
+      <ol class="pipeline" aria-label="Prediction process">
+        <li><strong>Tokenizer</strong><span>Text becomes token IDs</span></li>
+        <li><strong>Embedding</strong><span>3,072 features per token</span></li>
+        <li><strong>Decoder stack</strong><span>28 causal blocks</span></li>
+        <li><strong>Final RMSNorm</strong><span>Rescales each hidden state</span></li>
+        <li><strong>LM head</strong><span>256,000 logits per position</span></li>
+      </ol>
+      <div class="split">
+        <div><h3>Embedding lookup</h3><p class="formula">x<sub>t</sub> = E[id<sub>t</sub>]</p><p>Each token ID selects a row from the shared embedding matrix <em>E</em>.</p></div>
+        <div><h3>Weight tying</h3><p class="formula">logits<sub>t</sub> = E h<sub>t</sub></p><p>The output reuses the embedding matrix. Softmax turns the candidate scores into next-token probabilities.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" id="block" data-title="Decoder block" data-sources="config,code,gemma" hidden>
+      <p class="kicker">Architecture</p><h2>Inside a Gemma decoder block</h2>
+      <div class="split">
+        <div class="block-steps">
+          <h3>Attention and residual</h3><p class="formula">y = x + Attention(RMSNorm(x))</p>
+          <p>RoPE rotates the query and key vectors by position. Its base is <strong>10,000</strong>. The causal mask limits attention to the current token and earlier positions.</p>
+          <h3>Feed-forward and residual</h3><p class="formula">z = y + GeGLU(RMSNorm(y))</p>
+          <p>A down-projection returns the gated features to the residual width.</p>
+        </div>
+        <dl class="specs">
+          <div><dt>Query heads</dt><dd>16</dd></div><div><dt>Key/value heads</dt><dd>16</dd></div>
+          <div><dt>Head size</dt><dd>256</dd></div><div><dt>Concatenated width</dt><dd>4,096</dd></div>
+          <div><dt>Feed-forward width</dt><dd>24,576</dd></div><div><dt>RMSNorm epsilon</dt><dd>10<sup>−6</sup></dd></div>
+        </dl>
+      </div>
+      <div class="equation-strip"><span>RMSNorm rescales by √(mean(x²) + ε)</span><span>GeGLU gate = GELU(W<sub>g</sub>x) ⊙ W<sub>up</sub>x</span></div>
+    </section>
+
+    <section class="slide" id="attention" data-title="Attention demo" data-sources="config,code,circuits" hidden>
+      <p class="kicker">Live demo</p><h2>How attention mixes earlier tokens</h2>
+      <div class="split demo-layout">
+        <div>
+          <p class="formula">A = softmax(QKᵀ / √d<sub>h</sub> + M)</p>
+          <p class="formula">output = A V</p>
+          <p>Each score is a query–key dot product. The mask gives future positions zero probability.</p>
+          <p class="fine">The demo uses a toy head with two dimensions. SeaLLM uses 256 dimensions per head, so its score divisor is √256 = 16.</p>
+          <label for="query-position">Token making the query</label>
+          <select id="query-position"><option value="0">First token</option><option value="1" selected>Second token</option><option value="2">Third token</option></select>
+          <label for="query-strength">Query scale <output id="query-value" for="query-strength">1.0</output></label>
+          <input type="range" id="query-strength" min="0" max="3" step=".1" value="1">
+        </div>
+        <div class="result-panel">
+          <p id="attention-query" class="fine"></p>
+          <div class="table-scroll"><table><thead><tr><th>Position</th><th>Key</th><th>Value</th><th>Score</th><th>Weight</th></tr></thead><tbody id="attention-rows"></tbody></table></div>
+          <div id="attention-output" class="result-emphasis" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="parameters" data-title="Parameter count" data-sources="config,code,weights" hidden>
+      <p class="kicker">Architecture</p><h2>Where 8,537,680,896 parameters come from</h2>
+      <div class="split">
+        <div class="table-scroll"><table><thead><tr><th>Component</th><th>Calculation</th><th>Parameters</th></tr></thead><tbody>
+          <tr><th>Shared embedding</th><td>V × d</td><td>786,432,000</td></tr><tr><th>Attention per block</th><td>4 × d × h</td><td>50,331,648</td></tr>
+          <tr><th>Feed-forward per block</th><td>3 × d × f</td><td>226,492,416</td></tr><tr><th>RMSNorm per block</th><td>2 × d</td><td>6,144</td></tr>
+          <tr><th>Final RMSNorm</th><td>d</td><td>3,072</td></tr>
+        </tbody></table></div>
+        <div><h3>Tied output weights count once</h3><p class="formula">P = Vd + L(4dh + 3df + 2d) + d</p>
+          <p><em>V</em> = 256,000, <em>d</em> = 3,072, <em>h</em> = 16 × 256, <em>f</em> = 24,576, and <em>L</em> = 28.</p>
+          <p>The checkpoint index reports <strong>17,075,361,792 bytes</strong>. Dividing by two bytes per bfloat16 parameter gives the same total.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" id="training" data-title="Training process" data-sources="card,paper,loss" hidden>
+      <p class="kicker">Training</p><h2>From pretrained Gemma to SeaLLM</h2>
+      <ol class="pipeline training">
+        <li><strong>Continued pretraining</strong><span>Next-token prediction on regional web text, CC-News, Wikipedia and scholarly material. Language filtering retained Khmer and other regional languages.</span></li>
+        <li><strong>Hybrid stage</strong><span>The paper describes mixing general pretraining text with instruction examples before full supervised tuning.</span></li>
+        <li><strong>Multilingual SFT</strong><span>Masked cross-entropy on answer tokens. Data includes instructions, reasoning, dialogue and safety examples.</span></li>
+        <li><strong>Preference alignment</strong><span>SeaLLM ranked pairs of responses, and Direct Preference Optimization used those preferences for alignment.</span></li>
+      </ol>
+      <p class="callout"><strong>Optimizer</strong> The public model card and paper leave the optimizer for this checkpoint unspecified.</p>
+    </section>
+
+    <section class="slide" id="loss" data-title="Loss demo" data-sources="paper,loss" hidden>
+      <p class="kicker">Live demo</p><h2>Why cross-entropy falls as the target rises</h2>
+      <div class="split demo-layout">
+        <div><p class="formula">p<sub>i</sub> = e<sup>zᵢ</sup> / Σ<sub>j</sub> e<sup>zⱼ</sup></p><p class="formula">loss = −ln p<sub>target</sub></p>
+          <p>In this toy next-token example, <em>rights</em> is the target after <em>human</em>. A gradient descent step adjusts the three logits using ∂loss/∂z<sub>i</sub> = p<sub>i</sub> − y<sub>i</sub>.</p>
+          <label for="learning-rate">Toy learning rate <output id="rate-value" for="learning-rate">0.5</output></label>
+          <input id="learning-rate" type="range" min=".1" max="2" step=".1" value=".5">
+          <div class="demo-actions"><button id="loss-step" class="primary" type="button">Train one step</button><button id="loss-reset" type="button">Reset</button></div>
+        </div>
+        <div class="result-panel"><div id="loss-bars" class="bars"></div><p id="loss-value" class="result-emphasis" aria-live="polite"></p><p class="fine">Toy optimization of three logits on one labeled example.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" id="vocabulary" data-title="Shared vocabulary" data-sources="card,paper,tokenizer,run" hidden>
+      <p class="kicker">Khmer tokenizer</p><h2>One vocabulary for many languages</h2>
+      <div class="split">
+        <div><p class="big-number">256,000</p><h3>entries in the released Gemma vocabulary</h3><p>SeaLLM v2.5 retained that vocabulary. The release targets Khmer, English, Chinese, Indonesian, Vietnamese, Thai, Lao, Malay, Burmese and Tagalog.</p>
+          <p>Counts use Unicode script membership. A piece can count for more than one script. The Latin pool serves several languages, and the tokenizer has no exact exclusive count for each one.</p></div>
+        <div class="table-scroll"><table><thead><tr><th>Script</th><th>Vocabulary entries</th></tr></thead><tbody id="script-counts"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="slide" id="tokenizer" data-title="Tokenizer demo" data-sources="tokenizer,run" hidden>
+      <p class="kicker">Live demo</p><h2>See how SeaLLM splits your text</h2>
+      <div class="split demo-layout">
+        <form id="token-form">
+          <label for="token-input">Input text</label>
+          <textarea id="token-input" maxlength="320" rows="3" lang="km">ខ្មែរ</textarea>
+          <div class="demo-actions"><button class="primary" type="submit">Tokenize</button><label class="check"><input type="checkbox" id="nfc" checked> Normalize to NFC</label></div>
+          <div id="presets" class="preset-list" aria-label="Verified examples"></div>
+          <p class="fine">Presets use verified encodings. Custom text is processed in your browser after it downloads the pinned tokenizer from Hugging Face.</p>
+        </form>
+        <div class="result-panel"><p id="token-status" class="result-emphasis" aria-live="polite"></p><ol id="token-pieces" class="pieces" aria-label="Token pieces and IDs"></ol>
+          <p class="fine">The symbol ▁ marks a space. A dotted circle helps display an isolated combining mark.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" id="udhr" data-title="UDHR experiment" data-sources="tokenizer,udhr,run" hidden>
+      <p class="kicker">Measured results</p><h2>Compare the UDHR token counts</h2>
+      <div class="split demo-layout">
+        <div><p>The experiment encodes the bodies of Articles 1–30 separately in Khmer, English, Thai and Vietnamese. It uses NFC normalization and excludes headings and special tokens.</p>
+          <label for="article-choice">Articles to compare</label><select id="article-choice"><option value="all">All 30 articles</option></select>
+          <p id="article-ratio" class="result-emphasis" aria-live="polite"></p>
+          <p class="fine">The paper’s Table 1 reports ratios for v1 and v2. These v2.5 numbers come from the released tokenizer and the project run.</p></div>
+        <div class="result-panel"><div id="article-bars" class="bars"></div></div>
+      </div>
+    </section>
+
+    <section class="slide" id="statistics" data-title="UDHR statistics" data-sources="udhr,run" hidden>
+      <p class="kicker">Descriptive statistics</p><h2>How the token counts vary by article</h2>
+      <div class="table-scroll"><table><thead><tr><th>Language</th><th>Total</th><th>Mean</th><th>Median</th><th>Sample SD</th><th>Min–max</th></tr></thead><tbody id="stat-rows"></tbody></table></div>
+      <div class="split stat-notes">
+        <div><h3>Mean and spread</h3><p class="formula">x̄ = Σ x<sub>i</sub> / n</p><p class="formula">s = √(Σ(x<sub>i</sub> − x̄)² / (n − 1))</p><p>Each observation is one article’s token count. Here <em>n</em> = 30 for each language.</p></div>
+        <div><h3>Paired Khmer-to-English ratios</h3><p id="paired-result"></p><p>Compute Khmer tokens ÷ English tokens for each matching article, then summarize those ratios. Translation length and wording influence the results.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" id="conclusion" data-title="Conclusion and sources" data-sources="card,paper,config,code,weights,tokenizer,udhr,run" hidden>
+      <p class="kicker">Conclusion</p><h2>Khmer training and tokenizer efficiency</h2>
+      <div class="split"><div><p class="big-number">5.29×</p><h3>as many tokens for Khmer as English in this UDHR run</h3><p>Small Khmer pieces make it possible to encode many words, and more token positions are used when those words split. An evaluation with reference answers would measure response quality separately.</p></div>
+      <div class="source-guide"><h3>Where to verify the results</h3><p><strong>Architecture</strong><br>Hugging Face configuration and Gemma code</p><p><strong>Training</strong><br>Nguyen et al. (2024), <em>SeaLLMs – Large Language Models for Southeast Asia</em>, arXiv:2312.00738v2</p><p><strong>Khmer and UDHR counts</strong><br>Pinned tokenizer, UDHR XML editions, and experiment CSVs</p></div></div>
+    </section>
+
+    <section class="slide" id="appendix" data-title="All Khmer-script entries" data-sources="tokenizer,run" hidden>
+      <p class="kicker">Appendix</p><h2>All 88 Khmer-script vocabulary entries</h2>
+      <p>Each entry contains a Khmer-script character. The Unicode column gives the actual character sequence. A dotted circle is added for display.</p>
+      <label class="sr-only" for="vocab-search">Filter by ID, piece or code point</label><input type="search" id="vocab-search" placeholder="Filter by ID, text or code point">
+      <p id="vocab-count" class="fine" aria-live="polite"></p><div id="vocab-list" class="vocab-grid"></div>
+    </section>
+  </main>
+  <aside id="presenter-notes" hidden><strong>Speaker notes</strong><p id="notes-text"></p></aside>
+  <footer class="controls">
+    <button id="prev" type="button">Previous</button><span id="position" aria-live="polite">1 / 13</span><button id="next" class="primary" type="button">Next</button>
+    <p class="keyboard-tip">Use the left and right arrow keys to change slides.</p>
+  </footer>
+  <noscript><p>This presentation needs JavaScript for slide navigation and demos.</p></noscript>
+  <script type="module" src="slides.js"></script>
+</body>
+</html>

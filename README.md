@@ -7,6 +7,12 @@ Class project for the Department of Applied Mathematics and Statistics, Institut
 - [Tokenizer study (notebook with saved results)](experiment/SeaLLM_Tokenizer_Study.ipynb)
 - [Reproduction script](experiment/tokenizer_study.py)
 
+## Interactive presentation
+
+The [browser deck](docs/index.html) includes step-by-step model equations, the parameter count, causal attention and cross-entropy demos, custom SeaLLM tokenization, and the UDHR breakdown. The slide selector, arrow keys, and full-screen control support a live presentation. The appendix lists all 88 Khmer-script entries with their token IDs.
+
+GitHub Pages publishing source is `main` and `/docs`. In the repository settings, select **Pages → Deploy from a branch → main → /docs** to publish it at `https://unbu-man.github.io/NLP-Project/`.
+
 ## Architecture and training
 
 The decoder uses 28 blocks, 3,072-dimensional token embeddings, 16 attention heads, 16 key/value heads, and 256 dimensions per head. It uses RoPE, RMSNorm, and a GeGLU feed-forward network with width 24,576. Its output layer shares the embedding weights. The total is 8,537,680,896 unique parameters, verified against the checkpoint index. [Model configuration](https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5/blob/main/config.json) · [Gemma code](https://github.com/huggingface/transformers/blob/main/src/transformers/models/gemma/modeling_gemma.py) · [Checkpoint index](https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5/blob/main/model.safetensors.index.json)

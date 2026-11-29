@@ -9,7 +9,7 @@ Class project for the Department of Applied Mathematics and Statistics, Institut
 
 ## Interactive presentation
 
-[Open the live browser presentation](https://rawcdn.githack.com/unbu-man/NLP-Project/24f1d97815aad51833a7ba904468d978f7feb09a/docs/index.html). If the preview shows a notice, choose **Open the page**.
+[Open the live browser presentation](https://rawcdn.githack.com/unbu-man/NLP-Project/2a7743019d5cee8beca2803e5616e8fe85c28022/docs/index.html). If the preview shows a notice, choose **Open the page**.
 
 The [browser deck](docs/index.html) includes step-by-step model equations, the parameter count, causal attention and a training-loss graph with editable epochs, learning rate, target token, and initial logits, custom SeaLLM tokenization, and the UDHR breakdown. The slide selector, arrow keys, and full-screen control support a live presentation. The appendix lists all 88 Khmer-script entries with their token IDs.
 

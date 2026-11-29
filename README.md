@@ -11,7 +11,7 @@ Class project for the Department of Applied Mathematics and Statistics, Institut
 
 [Open the live browser presentation](https://rawcdn.githack.com/unbu-man/NLP-Project/24f1d97815aad51833a7ba904468d978f7feb09a/docs/index.html). If the preview shows a notice, choose **Open the page**.
 
-The [browser deck](docs/index.html) includes step-by-step model equations, the parameter count, causal attention and cross-entropy demos, custom SeaLLM tokenization, and the UDHR breakdown. The slide selector, arrow keys, and full-screen control support a live presentation. The appendix lists all 88 Khmer-script entries with their token IDs.
+The [browser deck](docs/index.html) includes step-by-step model equations, the parameter count, causal attention and a training-loss graph with editable epochs, learning rate, target token, and initial logits, custom SeaLLM tokenization, and the UDHR breakdown. The slide selector, arrow keys, and full-screen control support a live presentation. The appendix lists all 88 Khmer-script entries with their token IDs.
 
 GitHub Pages publishing source is `main` and `/docs`. In the repository settings, select **Pages → Deploy from a branch → main → /docs** to publish it at `https://unbu-man.github.io/NLP-Project/`.
 
@@ -29,7 +29,7 @@ SeaLLM v2.5 inherits Gemma’s shared vocabulary of 256,000 entries. The audit f
 |---|---:|---:|---:|
 | English | 32 | 1,530 | 1.00× |
 | Khmer | 187 | 8,095 | 5.29× |
-| Thai | 67 | 2,742 | 1.79× |
+| Indonesian | 43 | 1,998 | 1.31× |
 | Vietnamese | 47 | 2,228 | 1.46× |
 
 The experiment compares the article bodies across four UDHR editions. It normalizes text to NFC and counts each article independently, excluding article headings, BOS/EOS tokens and chat templates. Translation length and wording affect the comparison. [Measured totals](results/udhr_token_counts.csv) · [Article-level counts](results/udhr_by_article.csv) · [Khmer word splits](results/khmer_word_splits.csv)

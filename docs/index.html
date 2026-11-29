@@ -111,22 +111,38 @@
     </section>
 
     <section class="slide" id="loss" data-title="Loss demo" data-sources="paper,loss" hidden>
-      <p class="kicker">Live demo</p><h2>Why cross-entropy falls as the target rises</h2>
-      <div class="split demo-layout">
-        <div><p class="formula">p<sub>i</sub> = e<sup>zᵢ</sup> / Σ<sub>j</sub> e<sup>zⱼ</sup></p><p class="formula">loss = −ln p<sub>target</sub></p>
-          <p>In this toy next-token example, <em>rights</em> is the target after <em>human</em>. A gradient descent step adjusts the three logits using ∂loss/∂z<sub>i</sub> = p<sub>i</sub> − y<sub>i</sub>.</p>
-          <label for="learning-rate">Toy learning rate <output id="rate-value" for="learning-rate">0.5</output></label>
-          <input id="learning-rate" type="range" min=".1" max="2" step=".1" value=".5">
-          <div class="demo-actions"><button id="loss-step" class="primary" type="button">Train one step</button><button id="loss-reset" type="button">Reset</button></div>
+      <p class="kicker">Live demo</p><h2>Training loss by epoch</h2>
+      <div class="split loss-layout">
+        <form id="loss-form">
+          <p class="formula">L = −ln p<sub>target</sub>, &nbsp; ∂L/∂z<sub>i</sub> = p<sub>i</sub> − y<sub>i</sub></p>
+          <p class="fine">This toy next-token model trains on one example. Each epoch is one gradient descent update to its three logits.</p>
+          <div class="loss-fields">
+            <label for="loss-epochs">Epochs<input id="loss-epochs" type="number" min="1" max="500" step="1" value="30" required></label>
+            <label for="learning-rate">Learning rate<input id="learning-rate" type="number" min=".001" max="5" step="any" value=".5" required></label>
+            <label for="loss-target">Target token<select id="loss-target"><option value="0">rights</option><option value="1">being</option><option value="2">law</option></select></label>
+          </div>
+          <fieldset class="starting-logits">
+            <legend>Starting logits</legend>
+            <div class="loss-fields">
+              <label for="logit-rights">rights<input id="logit-rights" type="number" min="-20" max="20" step="any" value=".1" required></label>
+              <label for="logit-being">being<input id="logit-being" type="number" min="-20" max="20" step="any" value="1" required></label>
+              <label for="logit-law">law<input id="logit-law" type="number" min="-20" max="20" step="any" value="-.3" required></label>
+            </div>
+          </fieldset>
+          <div class="demo-actions"><button class="primary" type="submit">Run training</button><button id="loss-step" type="button">Train one step</button><button id="loss-reset" type="button">Reset run</button></div>
+        </form>
+        <div class="result-panel loss-panel">
+          <p id="loss-value" class="result-emphasis" aria-live="polite"></p>
+          <canvas id="loss-chart" role="img" aria-label="Cross-entropy loss versus epoch"></canvas>
+          <div id="loss-bars" class="bars" aria-label="Current next-token probabilities"></div>
         </div>
-        <div class="result-panel"><div id="loss-bars" class="bars"></div><p id="loss-value" class="result-emphasis" aria-live="polite"></p><p class="fine">Toy optimization of three logits on one labeled example.</p></div>
       </div>
     </section>
 
     <section class="slide" id="vocabulary" data-title="Shared vocabulary" data-sources="card,paper,tokenizer,run" hidden>
       <p class="kicker">Khmer tokenizer</p><h2>One vocabulary for many languages</h2>
       <div class="split">
-        <div><p class="big-number">256,000</p><h3>entries in the released Gemma vocabulary</h3><p>SeaLLM v2.5 retained that vocabulary. The release targets Khmer, English, Chinese, Indonesian, Vietnamese, Thai, Lao, Malay, Burmese and Tagalog.</p>
+        <div><p class="big-number">256,000</p><h3>entries in the released Gemma vocabulary</h3><p>SeaLLM v2.5 retained that vocabulary. Its supported languages include Khmer, English, Chinese, Indonesian, Vietnamese, Lao, Malay, Burmese and Tagalog.</p>
           <p>Counts use Unicode script membership. A piece can count for more than one script. The Latin pool serves several languages, and the tokenizer has no exact exclusive count for each one.</p></div>
         <div class="table-scroll"><table><thead><tr><th>Script</th><th>Vocabulary entries</th></tr></thead><tbody id="script-counts"></tbody></table></div>
       </div>
@@ -150,7 +166,7 @@
     <section class="slide" id="udhr" data-title="UDHR experiment" data-sources="tokenizer,udhr,run" hidden>
       <p class="kicker">Measured results</p><h2>Compare the UDHR token counts</h2>
       <div class="split demo-layout">
-        <div><p>The experiment encodes the bodies of Articles 1–30 separately in Khmer, English, Thai and Vietnamese. It uses NFC normalization and excludes headings and special tokens.</p>
+        <div><p>The experiment encodes the bodies of Articles 1–30 separately in Khmer, English, Indonesian and Vietnamese. It uses NFC normalization and excludes headings and special tokens.</p>
           <label for="article-choice">Articles to compare</label><select id="article-choice"><option value="all">All 30 articles</option></select>
           <p id="article-ratio" class="result-emphasis" aria-live="polite"></p>
           <p class="fine">The paper’s Table 1 reports ratios for v1 and v2. These v2.5 numbers come from the released tokenizer and the project run.</p></div>

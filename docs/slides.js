@@ -25,7 +25,7 @@ const speaker = {
   attention: 'Select the second token and point at the third row. The third row gets weight zero because it is in the future. Move the query scale down to zero to show how equal scores give equal allowed weights.',
   parameters: 'Explain one term in detail. The input embedding has 256,000 rows with 3,072 features each, and the output head reuses those same weights. The byte-count check confirms the full model count.',
   training: 'Use the paper for the training data and stages. Distinguish the objective, which defines what gets better, from the optimizer, which updates weights. The public sources leave the optimizer unspecified.',
-  loss: 'Click Train one step and point out that the target probability rises while the loss falls. This illustrates the gradient of the next-token loss in a small system.',
+  loss: 'Run 30 epochs with the default settings. Read the loss at epoch zero and at the end. Change the learning rate, run again, and compare how quickly the curve falls.',
   vocabulary: 'Explain that 88 is the number of stored entries containing Khmer characters. Many languages share Latin pieces, so Unicode script counts are the measurable quantity.',
   tokenizer: 'Start with the Khmer preset. Point out the coeng and vowel sign. Try a Khmer phrase, then the English phrase. The first custom input can take time while the tokenizer downloads.',
   udhr: 'Start with all 30 articles and read the four totals. Switch to Article 1 and explain how a matching article gives another comparison across translations.',
@@ -112,7 +112,7 @@ document.addEventListener('keydown', event => {
 
 const number = new Intl.NumberFormat('en-US');
 const decimal = new Intl.NumberFormat('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1});
-const languages = [['eng', 'English'], ['khm', 'Khmer'], ['tha', 'Thai'], ['vie', 'Vietnamese']];
+const languages = [['eng', 'English'], ['khm', 'Khmer'], ['ind', 'Indonesian'], ['vie', 'Vietnamese']];
 function addRow(tbody, values, highlight = false) {
   const row = el('tr', undefined, highlight ? 'highlight' : undefined);
   const heading = el('th', values[0]);
@@ -165,26 +165,109 @@ querySelect.addEventListener('change', drawAttention);
 scale.addEventListener('input', drawAttention);
 drawAttention();
 
-const startingLogits = [0.1, 1, -0.3];
-let logits = [...startingLogits];
-let steps = 0;
-const rate = find('#learning-rate');
 const candidateWords = ['rights', 'being', 'law'];
-function drawLoss() {
-  const probs = softmax(logits);
-  displayBars(find('#loss-bars'), candidateWords.map((label, i) => ({label, value: probs[i], focus: i === 0})), 1,
-    value => `${(value * 100).toFixed(1)}%`);
-  find('#loss-value').textContent = `Step ${steps} · Cross-entropy ${(-Math.log(probs[0])).toFixed(3)}`;
+const lossForm = find('#loss-form');
+const lossChart = find('#loss-chart');
+let training;
+
+function lossOf(logits, target) {
+  const largest = Math.max(...logits);
+  return Math.log(logits.reduce((sum, z) => sum + Math.exp(z - largest), 0)) + (largest - logits[target]);
 }
-rate.addEventListener('input', () => { find('#rate-value').textContent = Number(rate.value).toFixed(1); });
-find('#loss-step').addEventListener('click', () => {
-  const probabilities = softmax(logits);
-  logits = logits.map((z, i) => z - Number(rate.value) * (probabilities[i] - (i === 0 ? 1 : 0)));
-  steps++;
+function readLossSettings() {
+  return {
+    epochs: find('#loss-epochs').valueAsNumber,
+    rate: find('#learning-rate').valueAsNumber,
+    target: Number(find('#loss-target').value),
+    start: candidateWords.map(word => find(`#logit-${word}`).valueAsNumber),
+  };
+}
+function resetTraining({start, target}) {
+  training = {start, target, logits: [...start], losses: [lossOf(start, target)]};
+}
+function trainEpochs(count, rate) {
+  for (let epoch = 0; epoch < count; epoch++) {
+    const probabilities = softmax(training.logits);
+    training.logits = training.logits.map((z, i) => z - rate * (probabilities[i] - Number(i === training.target)));
+    training.losses.push(lossOf(training.logits, training.target));
+  }
+}
+function paintLossChart() {
+  const {width, height} = lossChart.getBoundingClientRect();
+  if (!width || !height) return;
+  const ctx = lossChart.getContext('2d');
+  if (!ctx) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  lossChart.width = Math.round(width * dpr);
+  lossChart.height = Math.round(height * dpr);
+  ctx.scale(dpr, dpr);
+  const left = 46, top = 27, right = width - 17, bottom = height - 41;
+  const losses = training.losses;
+  const last = losses.length - 1;
+  const maxEpoch = Math.max(1, last);
+  const peak = Math.max(.01, losses[0], losses[last]);
+  const ceiling = Math.ceil(peak * 10) / 10;
+  const x = epoch => left + (right - left) * epoch / maxEpoch;
+  const y = loss => bottom - (bottom - top) * loss / ceiling;
+
+  ctx.fillStyle = '#535569';
+  ctx.font = '12px system-ui, sans-serif';
+  ctx.fillText('Cross-entropy', 0, 12);
+  ctx.strokeStyle = '#ddd9ea';
+  ctx.textAlign = 'right';
+  for (let tick = 0; tick <= 4; tick++) {
+    const value = ceiling * tick / 4;
+    const py = y(value);
+    ctx.beginPath(); ctx.moveTo(left, py); ctx.lineTo(right, py); ctx.stroke();
+    ctx.fillText(value.toFixed(2), left - 7, py + 4);
+  }
+  ctx.textAlign = 'center';
+  const ticks = new Set([0, Math.floor(last / 2), last]);
+  for (const tick of ticks) ctx.fillText(String(tick), x(tick), bottom + 15);
+  ctx.fillText('Epoch', (left + right) / 2, height - 5);
+
+  ctx.strokeStyle = '#5541ad';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.moveTo(x(0), y(losses[0]));
+  for (let i = 1; i <= last; i++) ctx.lineTo(x(i), y(losses[i]));
+  ctx.stroke();
+  ctx.fillStyle = '#5541ad';
+  ctx.beginPath(); ctx.arc(x(last), y(losses[last]), 3.7, 0, Math.PI * 2); ctx.fill();
+}
+function drawLoss() {
+  const {logits, losses, target} = training;
+  const last = losses.length - 1;
+  const probs = softmax(logits);
+  displayBars(find('#loss-bars'), candidateWords.map((label, i) => ({label, value: probs[i], focus: i === target})), 1,
+    value => `${(value * 100).toFixed(1)}%`);
+  const description = `Epoch ${last} · Cross-entropy ${losses[last].toFixed(3)}`;
+  find('#loss-value').textContent = last ? `${description} (started at ${losses[0].toFixed(3)})` : description;
+  lossChart.setAttribute('aria-label', `Cross-entropy loss versus epoch. ${description}. Starting loss ${losses[0].toFixed(3)}.`);
+  paintLossChart();
+}
+lossForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const settings = readLossSettings();
+  resetTraining(settings);
+  trainEpochs(settings.epochs, settings.rate);
   drawLoss();
 });
-find('#loss-reset').addEventListener('click', () => { logits = [...startingLogits]; steps = 0; drawLoss(); });
+find('#loss-step').addEventListener('click', () => {
+  if (!lossForm.reportValidity()) return;
+  const settings = readLossSettings();
+  if (training.target !== settings.target || training.start.some((value, i) => value !== settings.start[i])) resetTraining(settings);
+  trainEpochs(1, settings.rate);
+  drawLoss();
+});
+find('#loss-reset').addEventListener('click', () => {
+  if (!lossForm.reportValidity()) return;
+  resetTraining(readLossSettings());
+  drawLoss();
+});
+resetTraining(readLossSettings());
 drawLoss();
+new ResizeObserver(paintLossChart).observe(lossChart);
 
 study.scripts.forEach(([script, count]) => addRow(find('#script-counts'), [script, number.format(count)], script === 'Khmer'));
 const tokenStatus = find('#token-status');

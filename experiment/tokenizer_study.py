@@ -20,10 +20,10 @@ UDHR_MIRROR = "https://www.azcunadynamics.com/udhr/xml/"
 EDITIONS = {
     "eng": ("English", "df73275821449df4db2b164e59bda812c834d80cacc8792a6f41d6fc331ce204"),
     "khm": ("Khmer", "531f9ebac469e2284cfc4c8b484a59149055d3a6f4e55b7b481e47d7b8492404"),
-    "tha": ("Thai", "4794405502643a3f60568df3d7e841465650c374d02ad3af9fde952e984200b1"),
+    "ind": ("Indonesian", "4b5912c7b594878bd38719571ff29eea2d42e6e56c2a51e3145afd8e60e07569"),
     "vie": ("Vietnamese", "ec4f9826b59a2aa29cd5562bb17b624657a51bb7275ebf44470129fbe09e6e5f"),
 }
-SCRIPTS = ("Khmer", "Thai", "Lao", "Myanmar", "Han", "Latin")
+SCRIPTS = ("Khmer", "Lao", "Myanmar", "Han", "Latin")
 EXAMPLES = ("ខ្មែរ", "សិទ្ធិមនុស្ស", "សេរីភាព")
 BYTE_TOKEN = re.compile(r"<0x[0-9A-F]{2}>")
 WHITESPACE = re.compile(r"[ \t\r\n]+")

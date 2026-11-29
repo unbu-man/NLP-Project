@@ -11,7 +11,7 @@ Class project for the Department of Applied Mathematics and Statistics, Institut
 
 The decoder uses 28 blocks, 3,072-dimensional token embeddings, 16 attention heads, 16 key/value heads, and 256 dimensions per head. It uses RoPE, RMSNorm, and a GeGLU feed-forward network with width 24,576. Its output layer shares the embedding weights. The total is 8,537,680,896 unique parameters, verified against the checkpoint index. [Model configuration](https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5/blob/main/config.json) · [Gemma code](https://github.com/huggingface/transformers/blob/main/src/transformers/models/gemma/modeling_gemma.py) · [Checkpoint index](https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5/blob/main/model.safetensors.index.json)
 
-The team continued pretraining on regional data, performed multilingual supervised fine-tuning, and aligned the model using Direct Preference Optimization (DPO). The public model card and technical report leave the optimizer for this checkpoint unspecified. [Model card](https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5) · [Technical report](https://arxiv.org/pdf/2312.00738)
+The team continued pretraining on regional data, performed multilingual supervised fine-tuning, and aligned the model using Direct Preference Optimization (DPO). The public model card and technical report leave the optimizer for this checkpoint unspecified. [Model card](https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5) · [Nguyen et al. (2024), *SeaLLMs – Large Language Models for Southeast Asia*, arXiv:2312.00738v2](https://arxiv.org/pdf/2312.00738v2)
 
 ## Tokenizer results
 

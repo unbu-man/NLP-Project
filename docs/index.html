@@ -24,9 +24,8 @@
         <p class="subtitle">From Gemma’s decoder to Khmer tokenization</p>
         <p>Alibaba DAMO Academy adapted Gemma 7B using multilingual training data that included Khmer.</p>
       </div>
-      <div class="intro-visual" aria-hidden="true">
+      <div class="intro-visual">
         <div class="intro-word" lang="km">ខ្មែរ</div>
-        <div class="intro-pieces" lang="km"><span>ខ</span><span>◌្</span><span>ម</span><span>◌ែ</span><span>រ</span></div>
         <p>How does the model read this word?</p>
       </div>
     </section>
@@ -52,7 +51,7 @@
         <div class="block-steps">
           <h3>Attention and residual</h3><p class="formula">y = x + Attention(RMSNorm(x))</p>
           <p>RoPE rotates the query and key vectors by position. Its base is <strong>10,000</strong>. The causal mask limits attention to the current token and earlier positions.</p>
-          <h3>Feed-forward and residual</h3><p class="formula">z = y + GeGLU(RMSNorm(y))</p>
+          <h3>Feed-forward and residual</h3><p class="formula">z = y + MLP(RMSNorm(y))</p>
           <p>A down-projection returns the gated features to the residual width.</p>
         </div>
         <dl class="specs">
@@ -61,7 +60,7 @@
           <div><dt>Feed-forward width</dt><dd>24,576</dd></div><div><dt>RMSNorm epsilon</dt><dd>10<sup>−6</sup></dd></div>
         </dl>
       </div>
-      <div class="equation-strip"><span>RMSNorm rescales by √(mean(x²) + ε)</span><span>GeGLU gate = GELU(W<sub>g</sub>x) ⊙ W<sub>up</sub>x</span></div>
+      <div class="equation-strip"><span>RMSNorm divides by √(mean(x²) + ε), then applies a learned gain.</span><span>GeGLU gate = GELU(W<sub>g</sub>x) ⊙ W<sub>up</sub>x</span></div>
     </section>
 
     <section class="slide" id="attention" data-title="Attention demo" data-sources="config,code,circuits" hidden>
@@ -195,7 +194,7 @@
 
     <section class="slide" id="appendix" data-title="All Khmer-script entries" data-sources="tokenizer,run" hidden>
       <p class="kicker">Appendix</p><h2>All 88 Khmer-script vocabulary entries</h2>
-      <p>Each entry contains a Khmer-script character. The Unicode column gives the actual character sequence. A dotted circle is added for display.</p>
+      <p>Each entry contains a Khmer-script character. The U+ codes show the actual character sequence. A dotted circle is added for display.</p>
       <label class="sr-only" for="vocab-search">Filter by ID, piece or code point</label><input type="search" id="vocab-search" placeholder="Filter by ID, text or code point">
       <p id="vocab-count" class="fine" aria-live="polite"></p><div id="vocab-list" class="vocab-grid"></div>
     </section>

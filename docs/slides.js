@@ -167,6 +167,7 @@ drawAttention();
 
 const candidateWords = ['rights', 'being', 'law'];
 const lossForm = find('#loss-form');
+const lossAdvanced = find('#loss-advanced');
 const lossChart = find('#loss-chart');
 let training;
 
@@ -253,6 +254,7 @@ lossForm.addEventListener('submit', event => {
   trainEpochs(settings.epochs, settings.rate);
   drawLoss();
 });
+lossAdvanced.addEventListener('invalid', () => { lossAdvanced.open = true; }, true);
 find('#loss-step').addEventListener('click', () => {
   if (!lossForm.reportValidity()) return;
   const settings = readLossSettings();

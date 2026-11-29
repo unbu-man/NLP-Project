@@ -1,0 +1,5 @@
+language,iso_639_3,articles,article_1_tokens,tokens_nfc,characters_nfc,byte_fallback_tokens,tokens_before_nfc,relative_to_english
+English,eng,30,32,1530,8247,0,1530,1.00
+Khmer,khm,30,187,8095,8291,0,8095,5.29
+Thai,tha,30,67,2742,7290,0,2742,1.79
+Vietnamese,vie,30,47,2228,8610,0,4473,1.46

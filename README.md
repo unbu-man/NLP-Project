@@ -9,9 +9,9 @@ Class project for the Department of Applied Mathematics and Statistics, Institut
 
 ## Interactive presentation
 
-[Open the live browser presentation](https://rawcdn.githack.com/unbu-man/NLP-Project/2fa72e0b94bccdb2adfcdf70bd4b5ed4faa227e4/docs/index.html). If the preview shows a notice, choose **Open the page**.
+[Open the live browser presentation](https://rawcdn.githack.com/unbu-man/NLP-Project/762652ed033afb955089d6fe4cd95384ff48c9e6/docs/index.html). If the preview shows a notice, choose **Open the page**.
 
-The [browser deck](docs/index.html) includes step-by-step model equations, the parameter count, causal attention and a training-loss graph, custom SeaLLM tokenization, and the UDHR breakdown. Set the epoch limit and learning rate, click **Start training** to see epoch 0, then click **Next epoch** for each update. **Reset** clears the run so you can edit the settings. Its advanced settings include the target token and starting logits. The slide selector, arrow keys, and full-screen control support a live presentation. The appendix lists all 88 Khmer-script entries with their token IDs.
+The [browser deck](docs/index.html) includes step-by-step model equations, the parameter count, causal attention and a training-loss graph, custom SeaLLM tokenization, and the UDHR breakdown. Set the epoch limit and learning rate, then click **Start training** once. The demo updates the loss graph automatically after each epoch and stops at the selected limit. **Reset** clears the run so you can edit the settings. Its advanced settings include the target token and starting logits. The slide selector, arrow keys, and full-screen control support a live presentation. The appendix lists all 88 Khmer-script entries with their token IDs.
 
 GitHub Pages publishing source is `main` and `/docs`. In the repository settings, select **Pages → Deploy from a branch → main → /docs** to publish it at `https://unbu-man.github.io/NLP-Project/`.
 

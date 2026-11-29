@@ -113,12 +113,16 @@
       <p class="kicker">Live demo</p><h2>Training loss</h2>
       <div class="split loss-layout">
         <form id="loss-form">
-          <p>Each epoch updates a toy model on one example.</p>
+          <p>Start at epoch 0. Each step updates the toy model once on the same example.</p>
           <div class="loss-fields loss-basics">
-            <label for="loss-epochs">Epochs<input id="loss-epochs" type="number" min="1" max="500" step="1" value="30" required></label>
+            <label for="loss-epochs">Epoch limit<input id="loss-epochs" type="number" min="1" max="500" step="1" value="30" required></label>
             <label for="learning-rate">Learning rate<input id="learning-rate" type="number" min=".001" max="5" step="any" value=".5" required></label>
           </div>
-          <div class="demo-actions"><button class="primary" type="submit">Run training</button><button id="loss-reset" type="button">Reset</button></div>
+          <div class="demo-actions">
+            <button id="loss-start" class="primary" type="submit">Start training</button>
+            <button id="loss-step" class="primary" type="button" disabled>Next epoch</button>
+            <button id="loss-reset" type="button" disabled>Reset</button>
+          </div>
           <details class="loss-details" id="loss-advanced">
             <summary>Advanced settings</summary>
             <label for="loss-target">Target token<select id="loss-target"><option value="0">rights</option><option value="1">being</option><option value="2">law</option></select></label>
@@ -131,13 +135,12 @@
               </div>
             </fieldset>
             <p class="formula">L = −ln p<sub>target</sub><br>∂L/∂z<sub>i</sub> = p<sub>i</sub> − y<sub>i</sub></p>
-            <button id="loss-step" type="button">Train one step</button>
           </details>
         </form>
         <div class="result-panel loss-panel">
           <p id="loss-value" class="result-emphasis" aria-live="polite"></p>
           <canvas id="loss-chart" role="img" aria-label="Cross-entropy loss versus epoch"></canvas>
-          <details class="loss-details"><summary>Next-token probabilities</summary><div id="loss-bars" class="bars" aria-label="Current next-token probabilities"></div></details>
+          <details id="loss-probabilities" class="loss-details" hidden><summary>Next-token probabilities</summary><div id="loss-bars" class="bars" aria-label="Current next-token probabilities"></div></details>
         </div>
       </div>
     </section>

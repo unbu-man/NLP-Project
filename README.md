@@ -11,7 +11,7 @@ Class project for the Department of Applied Mathematics and Statistics, Institut
 
 [Open the live browser presentation](https://rawcdn.githack.com/unbu-man/NLP-Project/411c902ceaf4b508e6d63b7b42677499b59fbce8/docs/index.html). If the preview shows a notice, choose **Open the page**.
 
-The [browser deck](docs/index.html) includes step-by-step model equations, the parameter count, causal attention and a training-loss graph with editable epochs and learning rate. Advanced settings include the target token and initial logits, custom SeaLLM tokenization, and the UDHR breakdown. The slide selector, arrow keys, and full-screen control support a live presentation. The appendix lists all 88 Khmer-script entries with their token IDs.
+The [browser deck](docs/index.html) includes step-by-step model equations, the parameter count, causal attention and a training-loss graph, custom SeaLLM tokenization, and the UDHR breakdown. The training slide shows epochs and learning rate. Its advanced settings include the target token and starting logits. The slide selector, arrow keys, and full-screen control support a live presentation. The appendix lists all 88 Khmer-script entries with their token IDs.
 
 GitHub Pages publishing source is `main` and `/docs`. In the repository settings, select **Pages → Deploy from a branch → main → /docs** to publish it at `https://unbu-man.github.io/NLP-Project/`.
 

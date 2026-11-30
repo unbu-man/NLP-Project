@@ -19,19 +19,19 @@ const source = {
   loss: ['Causal loss implementation', 'https://github.com/huggingface/transformers/blob/main/src/transformers/loss/loss_utils.py'],
 };
 const speaker = {
-  intro: 'Open with the word on the right. Ask how many pieces the tokenizer uses. Say that Alibaba adapted the pretrained Gemma model and that Khmer is one of the training languages.',
-  architecture: 'Follow the five stages from left to right. At each sequence position the model has one vector. The tied output head compares the final vector with the embedding row of each candidate token.',
-  block: 'Point at the two skip connections in the equations. Explain that RoPE changes query and key coordinates by position. The gated feed-forward layer transforms each position separately.',
-  attention: 'Select the second token and point at the third row. The third row gets weight zero because it is in the future. Move the query scale down to zero to show how equal scores give equal allowed weights.',
-  parameters: 'Explain one term in detail. The input embedding has 256,000 rows with 3,072 features each, and the output head reuses those same weights. The byte-count check confirms the full model count.',
-  training: 'Use the paper for the training data and stages. Distinguish the objective, which defines what gets better, from the optimizer, which updates weights. The public sources leave the optimizer unspecified.',
-  loss: 'Click Start training to watch the loss curve build one epoch at a time. Read the starting and final loss. Reset, change the learning rate, and compare the losses at the same epoch limit.',
-  vocabulary: 'Explain that 88 is the number of stored entries containing Khmer characters. Many languages share Latin pieces, so Unicode script counts are the measurable quantity.',
-  tokenizer: 'Start with the Khmer preset. Point out the coeng and vowel sign. Try a Khmer phrase, then the English phrase. The first custom input can take time while the tokenizer downloads.',
-  udhr: 'Start with all 30 articles and read the four totals. Switch to Article 1 and explain how a matching article gives another comparison across translations.',
-  statistics: 'A mean describes the typical count across all article bodies, and the median gives the middle of those counts. The paired ratio is calculated per matching article before taking the median.',
-  conclusion: 'Answer the opening question using the word split and UDHR ratio. Explain that the experiment measures token counts. The sources list identifies where each kind of evidence comes from.',
-  appendix: 'Show that the list contains all 88 entries. Filter for a token ID from the earlier demo to show its exact Unicode sequence.',
+  intro: 'Before I explain the model, take a look at the Khmer word on the right. How many tokens would you guess it takes? I’ll show the answer in the demo, then compare Khmer and English on the same set of articles.',
+  architecture: 'I’ll follow one token. First the tokenizer gives it an ID. That ID picks a row in the embedding matrix. After the decoder, the output layer uses the same matrix to score the possible next tokens.',
+  block: 'In the first equation, we add the attention result back to x. In the second, we do the same with the feed-forward result. RoPE tells attention about position, and the feed-forward layer adjusts each token’s vector on its own.',
+  attention: 'I’ll choose the second token. See the zero in the third row? The third token comes later, so this query can’t use it. If I move the scale to zero, the two tokens it can see get equal weight.',
+  parameters: 'Let’s count just the embedding first. There are 256,000 rows and 3,072 numbers in each row. The output layer uses those same numbers, so we count them once. Then we add the decoder blocks and the final normalization.',
+  training: 'The team started with Gemma and continued training on regional text, including Khmer. They then trained it to follow instructions and used preferences between answers. The sources describe those stages, but they leave the optimizer for this checkpoint unspecified.',
+  loss: 'I’ll click Start training once. At epoch zero we can see the initial loss, and then the graph adds one point per epoch. This small demo trains on one example. I can reset it, change the learning rate, and see how the curve changes.',
+  vocabulary: 'We found 88 entries with a Khmer character in them. We counted scripts because several languages use the same pieces. For instance, a Latin entry can appear in both English and Indonesian.',
+  tokenizer: 'Here’s the word from the first slide. It uses five tokens. Notice that the coeng and the vowel sign get their own pieces. I’ll try a longer Khmer phrase next, and then an English phrase.',
+  udhr: 'I’ll start with all 30 articles. The bars show how many tokens the tokenizer used for each version. Now I’ll pick Article 1 so we can compare the translations for just that article.',
+  statistics: 'I divided the Khmer count by the English count for each matching article. The median was 5.37. The 5.29 from the previous slide came from dividing the two language totals across all 30 articles.',
+  conclusion: 'In this test, Khmer took about five times as many tokens as English. The first word we tried showed how that can happen when letters and marks split into separate pieces. To find out how well SeaLLM answers in Khmer, I’d need a separate test.',
+  appendix: 'The appendix has all 88 entries we found. I can search for a token ID from the demo and show exactly which Unicode characters are in that piece.',
 };
 
 function el(tag, value, className) {

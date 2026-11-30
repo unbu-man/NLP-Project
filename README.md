@@ -9,11 +9,15 @@ Class project for the Department of Applied Mathematics and Statistics, Institut
 
 ## Interactive presentation
 
-[Open the live browser presentation](https://rawcdn.githack.com/unbu-man/NLP-Project/cc44a603dde8f59b93947d6b23555ac76de2b89a/docs/index.html). If the preview shows a notice, choose **Open the page**.
+[Open the live browser presentation](https://rawcdn.githack.com/unbu-man/NLP-Project/e8813edc8f4cab93b9c3f64d8d6ae4b7fceef291/docs/index.html). If the preview shows a notice, choose **Open the page**.
 
 The slides show how SeaLLM predicts the next token, how we counted its parameters, and what we found when we ran the tokenizer on Khmer and three other languages. Use **Notes** for a short explanation of each slide.
 
 On the training slide, choose the epoch limit and learning rate, then click **Start training** once. The graph adds one point per epoch. Click **Reset** to try different settings.
+
+The code follows the same steps shown on the slides. [Attention and training demo code](docs/slides.js) · [Tokenizer study script](experiment/tokenizer_study.py)
+
+The formulas are explained on the slides, with sources for [scaled dot-product attention](https://arxiv.org/pdf/1706.03762#page=4), [cross-entropy](https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html), and [sample standard deviation](https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm).
 
 GitHub Pages publishing source is `main` and `/docs`. In the repository settings, select **Pages → Deploy from a branch → main → /docs** to publish it at `https://unbu-man.github.io/NLP-Project/`.
 

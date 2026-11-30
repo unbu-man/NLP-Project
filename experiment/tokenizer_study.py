@@ -50,6 +50,7 @@ def get_article_bodies(language_code, udhr_dir):
 
     bodies = []
     for article in articles:
+        # Read the paragraphs so the article heading does not enter the count.
         paragraphs = ["".join(p.itertext()) for p in article.findall(".//{*}para")]
         body = "\n".join(WHITESPACE.sub(" ", p.strip()) for p in paragraphs)
         if not body:
@@ -73,6 +74,7 @@ def write_vocabulary_results(tokenizer, output_dir):
         (token_id, piece, " ".join(f"U+{ord(c):04X}" for c in piece))
         for piece, token_id in ordered if khmer.search(piece)
     ))
+    # Count each writing system separately. An entry can match several scripts.
     script_rows = []
     for script in SCRIPTS:
         pattern = regex.compile(rf"\p{{Script={script}}}")
@@ -90,6 +92,7 @@ def write_vocabulary_results(tokenizer, output_dir):
 def write_udhr_results(tokenizer, udhr_dir, output_dir):
     article_rows = []
     language_rows = []
+    columns = ("tokens_nfc", "characters_nfc", "byte_fallback_tokens", "tokens_before_nfc")
     for code, (language, _) in EDITIONS.items():
         measurements = []
         for number, body in enumerate(get_article_bodies(code, udhr_dir), start=1):
@@ -97,20 +100,29 @@ def write_udhr_results(tokenizer, udhr_dir, output_dir):
             encoded = tokenizer.encode(nfc, add_special_tokens=False)
             if tokenizer.decode(encoded.ids, skip_special_tokens=False) != nfc:
                 raise ValueError(f"Tokenizer round trip failed for {language}, Article {number}")
-            measurements.append((len(encoded.ids), len(nfc),
-                                 sum(bool(BYTE_TOKEN.fullmatch(piece)) for piece in encoded.tokens),
-                                 len(tokenizer.encode(body, add_special_tokens=False).ids)))
-        article_rows.extend((language, code, number, *row)
-                            for number, row in enumerate(measurements, start=1))
-        totals = tuple(map(sum, zip(*measurements)))
-        language_rows.append((language, code, len(measurements), measurements[0][0], *totals))
+            token_count = len(encoded.ids)
+            fallback_count = sum(1 for piece in encoded.tokens if BYTE_TOKEN.fullmatch(piece))
+            count_before_nfc = len(tokenizer.encode(body, add_special_tokens=False).ids)
+            row = (token_count, len(nfc), fallback_count, count_before_nfc)
+            measurements.append(row)
+            article_rows.append((language, code, number, *row))
 
-    english_total = language_rows[0][4]
-    columns = ("tokens_nfc", "characters_nfc", "byte_fallback_tokens", "tokens_before_nfc")
+        # Sum each measurement column across the articles in this language.
+        totals = tuple(sum(values) for values in zip(*measurements))
+        article_1_tokens = measurements[0][0]
+        language_rows.append((language, code, len(measurements), article_1_tokens, totals))
+
+    english_total = next(totals[0] for _, code, _, _, totals in language_rows if code == "eng")
+    summary_rows = []
+    for language, code, article_count, article_1_tokens, totals in language_rows:
+        token_total = totals[0]
+        relative_to_english = token_total / english_total
+        summary_rows.append((language, code, article_count, article_1_tokens, *totals, f"{relative_to_english:.2f}"))
+
     write_csv(output_dir, "udhr_by_article.csv", ("language", "iso_639_3", "article", *columns), article_rows)
     write_csv(output_dir, "udhr_token_counts.csv",
               ("language", "iso_639_3", "articles", "article_1_tokens", *columns, "relative_to_english"),
-              ((*row, f"{row[4] / english_total:.2f}") for row in language_rows))
+              summary_rows)
 
 
 def main():

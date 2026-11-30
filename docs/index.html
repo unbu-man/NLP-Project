@@ -40,8 +40,8 @@
         <li><strong>Output layer</strong><span>256,000 scores per position</span></li>
       </ol>
       <div class="split">
-        <div><h3>Look up the token</h3><p class="formula">x<sub>t</sub> = E[id<sub>t</sub>]</p><p>The token ID tells us which row to read from the embedding matrix <em>E</em>.</p></div>
-        <div><h3>Score the next token</h3><p class="formula">logits<sub>t</sub> = E h<sub>t</sub></p><p>The output layer uses that same matrix again. Softmax turns the scores into probabilities.</p></div>
+        <div><h3>Look up the token</h3><p class="formula">x<sub>t</sub> = √d × E[id<sub>t</sub>]</p><p>At position <em>t</em>, take the token’s row from <em>E</em>, then scale it by the square root of the embedding width <em>d</em>.</p></div>
+        <div><h3>Score the next token</h3><p class="formula">logits<sub>t</sub> = E h<sub>t</sub></p><p><em>h<sub>t</sub></em> is the final vector at that position. Each row of <em>E</em> gives one score. Softmax turns the scores into probabilities.</p></div>
       </div>
     </section>
 
@@ -50,9 +50,9 @@
       <div class="split">
         <div class="block-steps">
           <h3>Attention and residual</h3><p class="formula">y = x + Attention(RMSNorm(x))</p>
-          <p>RoPE uses the token’s position to rotate its query and key vectors. Its base is <strong>10,000</strong>. The mask hides future tokens.</p>
+          <p>RoPE rotates queries and keys by position (base <strong>10,000</strong>). The mask hides future tokens.</p>
           <h3>Feed-forward and residual</h3><p class="formula">z = y + MLP(RMSNorm(y))</p>
-          <p>After gating, a down-projection brings the vector back to the original width so we can add it to <em>y</em>.</p>
+          <p>The down-projection restores the original width so we can add the result to <em>y</em>.</p>
         </div>
         <dl class="specs">
           <div><dt>Query heads</dt><dd>16</dd></div><div><dt>Key/value heads</dt><dd>16</dd></div>
@@ -60,17 +60,17 @@
           <div><dt>Feed-forward width</dt><dd>24,576</dd></div><div><dt>RMSNorm epsilon</dt><dd>10<sup>−6</sup></dd></div>
         </dl>
       </div>
-      <div class="equation-strip"><span>RMSNorm divides by √(mean(x²) + ε), then applies a learned gain.</span><span>GeGLU gate = GELU(W<sub>g</sub>x) ⊙ W<sub>up</sub>x</span></div>
+      <div class="equation-strip"><span>RMSNorm divides by √(mean(x²) + ε), then applies a learned scale.</span><span>GeGLU = GELU(W<sub>g</sub>u) ⊙ W<sub>up</sub>u, with u = RMSNorm(y).</span></div>
     </section>
 
-    <section class="slide" id="attention" data-title="Attention demo" data-sources="config,code,circuits" hidden>
+    <section class="slide" id="attention" data-title="Attention demo" data-sources="config,attentionMath,circuits,demoCode" hidden>
       <p class="kicker">Live demo</p><h2>Which tokens can attention see?</h2>
       <div class="split demo-layout">
         <div>
           <p class="formula">A = softmax(QKᵀ / √d<sub>h</sub> + M)</p>
           <p class="formula">output = A V</p>
-          <p>Pick a token and look at the weights. Any token to its right gets a weight of zero.</p>
-          <p class="fine">The demo uses two numbers per head so we can follow the calculation. SeaLLM uses 256, so it divides by √256 = 16.</p>
+          <p><em>Q</em> holds the queries, <em>K</em> the keys, and <em>V</em> the values. The mask <em>M</em> makes future tokens get zero weight.</p>
+          <p class="fine">The demo head has width <em>d<sub>h</sub></em> = 2. SeaLLM’s head width is 256, so its divisor is √256 = 16.</p>
           <label for="query-position">Choose the query token</label>
           <select id="query-position"><option value="0">First token</option><option value="1" selected>Second token</option><option value="2">Third token</option></select>
           <label for="query-strength">Query scale <output id="query-value" for="query-strength">1.0</output></label>
@@ -93,7 +93,7 @@
           <tr><th>Final RMSNorm</th><td>d</td><td>3,072</td></tr>
         </tbody></table></div>
         <div><h3>Count the shared matrix once</h3><p class="formula">P = Vd + L(4dh + 3df + 2d) + d</p>
-          <p><em>V</em> = 256,000, <em>d</em> = 3,072, <em>h</em> = 16 × 256, <em>f</em> = 24,576, and <em>L</em> = 28.</p>
+          <p>Vocabulary <em>V</em> = 256,000, embedding width <em>d</em> = 3,072, combined head width <em>h</em> = 16 × 256, feed-forward width <em>f</em> = 24,576, and blocks <em>L</em> = 28.</p>
           <p>We checked the total against the checkpoint. It lists <strong>17,075,361,792 bytes</strong>, at two bytes per bfloat16 parameter.</p></div>
       </div>
     </section>
@@ -109,11 +109,12 @@
       <p class="callout"><strong>Optimizer</strong> The public model card and paper leave the optimizer for this checkpoint unspecified.</p>
     </section>
 
-    <section class="slide" id="loss" data-title="Training loss" data-sources="paper,loss" hidden>
+    <section class="slide" id="loss" data-title="Training loss" data-sources="demoCode,lossMath" hidden>
       <p class="kicker">Live demo</p><h2>Training loss</h2>
       <div class="split loss-layout">
         <form id="loss-form">
-          <p>Start the run and watch the loss change as a small demo model learns from one example.</p>
+          <p class="formula">L = −ln(p<sub>target</sub>)</p>
+          <p><em>p<sub>target</sub></em> is the probability of the correct token. A higher probability gives a lower loss.</p>
           <div class="loss-fields loss-basics">
             <label for="loss-epochs">Epoch limit<input id="loss-epochs" type="number" min="1" max="500" step="1" value="30" required></label>
             <label for="learning-rate">Learning rate<input id="learning-rate" type="number" min=".001" max="5" step="any" value=".5" required></label>
@@ -133,7 +134,8 @@
                 <label for="logit-law">law<input id="logit-law" type="number" min="-20" max="20" step="any" value="-.3" required></label>
               </div>
             </fieldset>
-            <p class="formula">L = −ln p<sub>target</sub><br>∂L/∂z<sub>i</sub> = p<sub>i</sub> − y<sub>i</sub></p>
+            <p class="formula">p<sub>i</sub> = e<sup>zᵢ</sup> / Σ<sub>j</sub> e<sup>zⱼ</sup><br>z<sub>i</sub> ← z<sub>i</sub> − η(p<sub>i</sub> − y<sub>i</sub>)</p>
+            <p class="fine"><em>z<sub>i</sub></em> is the score before softmax. <em>η</em> is the learning rate. <em>y<sub>i</sub></em> is 1 for the target token and 0 for the others.</p>
           </details>
         </form>
         <div class="result-panel loss-panel">
@@ -179,12 +181,12 @@
       </div>
     </section>
 
-    <section class="slide" id="statistics" data-title="UDHR statistics" data-sources="udhr,run" hidden>
+    <section class="slide" id="statistics" data-title="UDHR statistics" data-sources="articleCounts,studyCode,spreadMath" hidden>
       <p class="kicker">Statistics</p><h2>Does the result hold for each article?</h2>
       <div class="table-scroll"><table><thead><tr><th>Language</th><th>Total</th><th>Mean</th><th>Median</th><th>Sample SD</th><th>Min–max</th></tr></thead><tbody id="stat-rows"></tbody></table></div>
       <div class="split stat-notes">
-        <div><h3>Mean and spread</h3><p class="formula">x̄ = Σ x<sub>i</sub> / n</p><p class="formula">s = √(Σ(x<sub>i</sub> − x̄)² / (n − 1))</p><p>One count per article gives us <em>n</em> = 30 for each language.</p></div>
-        <div><h3>Compare the same article</h3><p id="paired-result"></p><p>For each article, we divided its Khmer count by its English count. The wording and length of each translation can affect the ratio.</p></div>
+        <div><h3>Mean and spread</h3><p class="formula">x̄ = Σ x<sub>i</sub> / n</p><p class="formula">s = √(Σ(x<sub>i</sub> − x̄)² / (n − 1))</p><p><em>x<sub>i</sub></em> counts the tokens in article <em>i</em>. Here <em>n</em> = 30. The sample standard deviation <em>s</em> measures how much those counts vary.</p></div>
+        <div><h3>Compare the same article</h3><p id="paired-result"></p><p>We calculated Khmer ÷ English for each article. Article 1, for example, gives 187 ÷ 32 = 5.84. Translation wording and length can affect the ratio.</p></div>
       </div>
     </section>
 

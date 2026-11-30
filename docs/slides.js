@@ -7,25 +7,31 @@ const repo = 'https://github.com/unbu-man/NLP-Project';
 const model = 'https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5';
 const source = {
   card: ['Model card', model],
-  config: ['Model config', `${model}/blob/main/config.json`],
-  code: ['Gemma implementation', 'https://github.com/huggingface/transformers/blob/main/src/transformers/models/gemma/modeling_gemma.py'],
+  config: ['Model dimensions (config.json)', `${model}/blob/main/config.json`],
+  code: ['Gemma model code', 'https://github.com/huggingface/transformers/blob/main/src/transformers/models/gemma/modeling_gemma.py'],
   paper: ['Nguyen et al. (2024), arXiv:2312.00738v2', 'https://arxiv.org/pdf/2312.00738v2'],
   gemma: ['Gemma report', 'https://arxiv.org/html/2403.08295v4'],
   circuits: ['Transformer Circuits', 'https://transformer-circuits.pub/2021/framework/index.html'],
-  weights: ['Checkpoint index', `${model}/blob/main/model.safetensors.index.json`],
-  tokenizer: ['Pinned tokenizer', `${model}/blob/5d4c0d04ed7bb32857114a2a61878997d1b7858c/tokenizer.json`],
-  udhr: ['UDHR XML editions', 'https://www.azcunadynamics.com/udhr'],
-  run: ['Measured CSVs', `${repo}/tree/main/results`],
-  loss: ['Causal loss implementation', 'https://github.com/huggingface/transformers/blob/main/src/transformers/loss/loss_utils.py'],
+  attentionMath: ['Attention formula (Vaswani et al., §3.2)', 'https://arxiv.org/pdf/1706.03762#page=4'],
+  weights: ['Checkpoint size (index file)', `${model}/blob/main/model.safetensors.index.json`],
+  tokenizer: ['Tokenizer file used in the study', `${model}/blob/5d4c0d04ed7bb32857114a2a61878997d1b7858c/tokenizer.json`],
+  udhr: ['UDHR texts (XML)', 'https://www.azcunadynamics.com/udhr'],
+  run: ['Results from our run', `${repo}/tree/main/results`],
+  articleCounts: ['Token counts by article (CSV)', `${repo}/blob/main/results/udhr_by_article.csv`],
+  studyCode: ['Tokenizer study code', `${repo}/blob/main/experiment/tokenizer_study.py`],
+  demoCode: ['Demo code', `${repo}/blob/main/docs/slides.js`],
+  lossMath: ['Cross-entropy formula (PyTorch)', 'https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html'],
+  spreadMath: ['Sample standard deviation (NIST)', 'https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm'],
+  loss: ['Causal language-model loss (Transformers)', 'https://github.com/huggingface/transformers/blob/main/src/transformers/loss/loss_utils.py'],
 };
 const speaker = {
   intro: 'Before I explain the model, take a look at the Khmer word on the right. How many tokens would you guess it takes? I’ll show the answer in the demo, then compare Khmer and English on the same set of articles.',
   architecture: 'I’ll follow one token. First the tokenizer gives it an ID. That ID picks a row in the embedding matrix. After the decoder, the output layer uses the same matrix to score the possible next tokens.',
-  block: 'In the first equation, we add the attention result back to x. In the second, we do the same with the feed-forward result. RoPE tells attention about position, and the feed-forward layer adjusts each token’s vector on its own.',
+  block: 'In the first equation, we add the attention result back to x. In the second, we do the same with the feed-forward result. In the GeGLU formula, the circled dot means we multiply the two vectors element by element.',
   attention: 'I’ll choose the second token. See the zero in the third row? The third token comes later, so this query can’t use it. If I move the scale to zero, the two tokens it can see get equal weight.',
   parameters: 'Let’s count just the embedding first. There are 256,000 rows and 3,072 numbers in each row. The output layer uses those same numbers, so we count them once. Then we add the decoder blocks and the final normalization.',
   training: 'The team started with Gemma and continued training on regional text, including Khmer. They then trained it to follow instructions and used preferences between answers. The sources describe those stages, but they leave the optimizer for this checkpoint unspecified.',
-  loss: 'I’ll click Start training once. At epoch zero we can see the initial loss, and then the graph adds one point per epoch. This small demo trains on one example. I can reset it, change the learning rate, and see how the curve changes.',
+  loss: 'Here p-target is the probability of the correct token. The demo starts with its initial scores, uses softmax to turn them into probabilities, then updates the scores once per epoch. I can reset and change the learning rate to compare the curves.',
   vocabulary: 'We found 88 entries with a Khmer character in them. We counted scripts because several languages use the same pieces. For instance, a Latin entry can appear in both English and Indonesian.',
   tokenizer: 'Here’s the word from the first slide. It uses five tokens. Notice that the coeng and the vowel sign get their own pieces. I’ll try a longer Khmer phrase next, and then an English phrase.',
   udhr: 'I’ll start with all 30 articles. The bars show how many tokens the tokenizer used for each version. Now I’ll pick Article 1 so we can compare the translations for just that article.',
@@ -121,10 +127,11 @@ function addRow(tbody, values, highlight = false) {
   tbody.append(row);
 }
 function softmax(scores) {
-  const best = Math.max(...scores);
-  const exponentials = scores.map(score => Math.exp(score - best));
-  const total = exponentials.reduce((sum, value) => sum + value, 0);
-  return exponentials.map(value => value / total);
+  // Shifting every score by the same amount leaves softmax unchanged.
+  const highestScore = Math.max(...scores);
+  const weights = scores.map(score => Math.exp(score - highestScore));
+  const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
+  return weights.map(weight => weight / totalWeight);
 }
 function displayBars(container, entries, max, format) {
   container.replaceChildren(...entries.map(({label, value, focus}) => {
@@ -139,32 +146,47 @@ function displayBars(container, entries, max, format) {
   }));
 }
 
+// Attention demo: three tokens, with two coordinates in each vector.
 const queries = [[1, 0], [1, 2], [0, 2]];
 const keys = [[1, 0], [0, 1], [1, 1]];
 const values = [[2, 0], [0, 3], [2, 4]];
 const querySelect = find('#query-position');
 const scale = find('#query-strength');
-const vector = xs => `(${xs.map(x => Number(x.toFixed(2))).join(', ')})`;
+const formatVector = coordinates => `(${coordinates.map(value => Number(value.toFixed(2))).join(', ')})`;
 function drawAttention() {
   const position = Number(querySelect.value);
   const strength = Number(scale.value);
-  const query = queries[position].map(x => x * strength);
-  const scores = keys.map((key, i) => i > position ? -Infinity :
-    key.reduce((sum, x, d) => sum + x * query[d], 0) / Math.sqrt(query.length));
+  const query = queries[position].map(value => value * strength);
+  const scoreDivisor = Math.sqrt(query.length);
+
+  const scores = keys.map((key, tokenIndex) => {
+    // The mask gives future tokens zero weight after softmax.
+    if (tokenIndex > position) return -Infinity;
+    const dotProduct = key.reduce((sum, value, coordinate) => sum + value * query[coordinate], 0);
+    return dotProduct / scoreDivisor;
+  });
   const weights = softmax(scores);
-  const out = query.map((_, d) => values.reduce((sum, item, i) => sum + item[d] * weights[i], 0));
+  const output = query.map((_, coordinate) =>
+    values.reduce((sum, value, tokenIndex) => sum + weights[tokenIndex] * value[coordinate], 0));
+
   find('#query-value').textContent = strength.toFixed(1);
-  find('#attention-query').textContent = `Query q = ${vector(query)}. Scores are divided by √2.`;
+  find('#attention-query').textContent = `Query q = ${formatVector(query)}. Each allowed score is q · key ÷ √${query.length}.`;
   const rows = find('#attention-rows');
   rows.replaceChildren();
-  keys.forEach((key, i) => addRow(rows, [`Token ${i + 1}`, vector(key), vector(values[i]),
-    Number.isFinite(scores[i]) ? scores[i].toFixed(3) : '−∞', weights[i].toFixed(3)], i === position));
-  find('#attention-output').textContent = `Weighted output ${vector(out)}`;
+  keys.forEach((key, tokenIndex) => {
+    const score = scores[tokenIndex];
+    addRow(rows, [
+      `Token ${tokenIndex + 1}`, formatVector(key), formatVector(values[tokenIndex]),
+      Number.isFinite(score) ? score.toFixed(3) : '−∞', weights[tokenIndex].toFixed(3),
+    ], tokenIndex === position);
+  });
+  find('#attention-output').textContent = `Weighted output ${formatVector(output)}`;
 }
 querySelect.addEventListener('change', drawAttention);
 scale.addEventListener('input', drawAttention);
 drawAttention();
 
+// Loss demo: learn three scores for one target token.
 const candidateWords = ['rights', 'being', 'law'];
 const lossForm = find('#loss-form');
 const lossAdvanced = find('#loss-advanced');
@@ -177,9 +199,11 @@ const lossProbabilities = find('#loss-probabilities');
 let training;
 let trainingTimer;
 
-function lossOf(logits, target) {
-  const largest = Math.max(...logits);
-  return Math.log(logits.reduce((sum, z) => sum + Math.exp(z - largest), 0)) + (largest - logits[target]);
+function crossEntropy(logits, targetIndex) {
+  // Compute -ln(p_target) directly from the shifted scores.
+  const highestLogit = Math.max(...logits);
+  const totalWeight = logits.reduce((sum, logit) => sum + Math.exp(logit - highestLogit), 0);
+  return Math.log(totalWeight) + (highestLogit - logits[targetIndex]);
 }
 function readLossSettings() {
   return {
@@ -259,8 +283,13 @@ function drawLoss() {
 function advanceEpoch() {
   const {logits, rate, target, losses, epochs} = training;
   const probabilities = softmax(logits);
-  training.logits = logits.map((z, i) => z - rate * (probabilities[i] - Number(i === target)));
-  losses.push(lossOf(training.logits, target));
+  // Apply z_i ← z_i − learningRate × (p_i − y_i) to each score.
+  training.logits = logits.map((logit, tokenIndex) => {
+    const label = tokenIndex === target ? 1 : 0;
+    const gradient = probabilities[tokenIndex] - label;
+    return logit - rate * gradient;
+  });
+  losses.push(crossEntropy(training.logits, target));
   drawLoss();
   if (losses.length - 1 === epochs) clearInterval(trainingTimer);
 }
@@ -268,7 +297,7 @@ lossForm.addEventListener('submit', event => {
   event.preventDefault();
   if (training) return;
   const {start, target, rate, epochs} = readLossSettings();
-  training = {target, rate, epochs, logits: start, losses: [lossOf(start, target)]};
+  training = {target, rate, epochs, logits: start, losses: [crossEntropy(start, target)]};
   drawLoss();
   // Keep short runs readable and cap the wait for longer runs.
   const interval = Math.max(32, Math.min(300, Math.ceil(8000 / epochs)));
@@ -285,6 +314,7 @@ lossReset.addEventListener('click', () => {
 drawLoss();
 new ResizeObserver(paintLossChart).observe(lossChart);
 
+// Tokenizer demo: show saved examples immediately and encode other text in the worker.
 study.scripts.forEach(([script, count]) => addRow(find('#script-counts'), [script, number.format(count)], script === 'Khmer'));
 const tokenStatus = find('#token-status');
 const tokenInput = find('#token-input');
@@ -341,15 +371,22 @@ study.examples.forEach(example => {
 });
 runTokenizer();
 
+// UDHR results: select one article or sum the same articles for each language.
 const article = find('#article-choice');
 const count = study.languages.eng.counts.length;
 for (let i = 0; i < count; i++) article.add(new Option(`Article ${i + 1}`, String(i)));
 function drawArticle() {
   const choice = article.value;
-  const rows = languages.map(([code, label]) => ({label, focus: code === 'khm', value: choice === 'all' ?
-    study.languages[code].tokens : study.languages[code].counts[Number(choice)]}));
+  const rows = languages.map(([code, label]) => {
+    const result = study.languages[code];
+    const tokenCount = choice === 'all' ? result.tokens : result.counts[Number(choice)];
+    return {label, value: tokenCount, focus: code === 'khm'};
+  });
   displayBars(find('#article-bars'), rows, Math.max(...rows.map(row => row.value)), value => number.format(value));
-  find('#article-ratio').textContent = `Khmer used ${(rows[1].value / rows[0].value).toFixed(2)}× as many tokens as English.`;
+  const khmerCount = rows.find(row => row.label === 'Khmer').value;
+  const englishCount = rows.find(row => row.label === 'English').value;
+  const ratio = khmerCount / englishCount;
+  find('#article-ratio').textContent = `Khmer used ${ratio.toFixed(2)}× as many tokens as English.`;
 }
 article.addEventListener('change', drawArticle);
 drawArticle();

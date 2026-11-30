@@ -77,14 +77,16 @@ p { margin: 0 0 .95rem; line-height: 1.52; font-size: clamp(1rem, 1.4vw, 1.15rem
 .pipeline strong { margin-bottom: .42rem; line-height: 1.2; }
 .pipeline span { font-size: .96rem; line-height: 1.49; color: var(--muted); }
 .pipeline.training { grid-template-columns: repeat(4,minmax(0,1fr)); }
-.formula { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.22rem, 2.25vw, 1.85rem); color: #382679; font-variant-numeric: lining-nums; overflow-wrap: anywhere; }
-.formula sub, .formula sup { font-size: .67em; }
+math { font-family: 'Cambria Math', 'STIX Two Math', 'Latin Modern Math', math; }
+.formula { margin: .25rem 0 .85rem; color: #382679; font-size: clamp(1.2rem, 2vw, 1.72rem); overflow-x: auto; }
+.formula-stack { display: grid; gap: .55rem; }
 .specs { margin: 0 0 1rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: .55rem; }
 .specs div { padding: .7rem 0; border-bottom: 1px solid var(--line); }
 .specs dt { font-size: .86rem; color: var(--muted); }
 .specs dd { font-weight: 760; font-size: 1.54rem; margin: .15rem 0 0; font-variant-numeric: tabular-nums; }
 .equation-strip, .callout { padding: .7rem .9rem; border-left: .15rem solid var(--violet); margin-bottom: 1.3rem; }
 .equation-strip { display: flex; flex-wrap: wrap; gap: .55rem 1.5rem; }
+.equation-strip math { color: #382679; }
 .big-number { color: var(--violet); font-weight: 820; font-size: clamp(3.5rem, 8vw, 6rem); line-height: .98; letter-spacing: -.075em; margin-bottom: .85rem; }
 .result-panel { background: var(--pale); padding: 1.05rem 1.15rem; border-radius: .7rem; border: 1px solid var(--line); }
 .slide:not(#loss) .result-panel { background: var(--paper); border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 1rem 0; }
@@ -128,6 +130,7 @@ tr.highlight { background: var(--lilac); }
 .bar-row.highlight .bar-fill { background: var(--violet); }
 .bar-row.highlight .bar-label { font-weight: 800; }
 .stat-notes { margin-top: 1.35rem; }
+.stat-formulas { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.45rem; }
 .source-guide p { margin-bottom: .85rem; }
 .vocab-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .35rem; max-height: 22rem; overflow: auto; margin-bottom: .95rem; }
 .vocab-entry { display: grid; grid-template-columns: minmax(2.9rem,auto) 1.65rem 1fr; align-items: center; gap: .23rem; font-size: .8rem; padding: .35rem; border-bottom: 1px solid var(--line); }
@@ -155,7 +158,7 @@ tr.highlight { background: var(--lilac); }
   .slide > :not(.sources):last-of-type { margin-bottom: .85rem; }
   .specs div { padding-block: .52rem; }
   .stat-notes { margin-top: .85rem; }
-  .stat-notes .formula { margin-bottom: .45rem; font-size: 1.5rem; line-height: 1.25; }
+  .stat-notes .formula { margin-bottom: .65rem; font-size: 1.4rem; }
   #statistics th, #statistics td { padding-block: .5rem; }
   .vocab-grid { max-height: 16rem; }
 }
@@ -176,6 +179,10 @@ tr.highlight { background: var(--lilac); }
   .keyboard-tip { display: none; }
   .bar-row { grid-template-columns: 5.2rem 1fr auto; }
   td, th { padding: .45rem; }
+}
+@media (max-width: 360px) {
+  .slide { padding-inline: 1rem; }
+  .formula { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media print {

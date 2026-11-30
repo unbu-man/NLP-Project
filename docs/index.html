@@ -40,8 +40,25 @@
         <li><strong>Output layer</strong><span>256,000 scores per position</span></li>
       </ol>
       <div class="split">
-        <div><h3>Look up the token</h3><p class="formula">x<sub>t</sub> = √d × E[id<sub>t</sub>]</p><p>At position <em>t</em>, take the token’s row from <em>E</em>, then scale it by the square root of the embedding width <em>d</em>.</p></div>
-        <div><h3>Score the next token</h3><p class="formula">logits<sub>t</sub> = E h<sub>t</sub></p><p><em>h<sub>t</sub></em> is the final vector at that position. Each row of <em>E</em> gives one score. Softmax turns the scores into probabilities.</p></div>
+        <div>
+          <h3>Look up the token</h3>
+          <div class="formula">
+            <math display="block">
+              <msub><mi>x</mi><mi>t</mi></msub><mo>=</mo><msqrt><mi>d</mi></msqrt><mo>×</mo>
+              <mi>E</mi><mrow><mo>[</mo><msub><mi>id</mi><mi>t</mi></msub><mo>]</mo></mrow>
+            </math>
+          </div>
+          <p>At position <em>t</em>, take the token’s row from <em>E</em>, then scale it by the square root of the embedding width <em>d</em>.</p>
+        </div>
+        <div>
+          <h3>Score the next token</h3>
+          <div class="formula">
+            <math display="block">
+              <msub><mi>logits</mi><mi>t</mi></msub><mo>=</mo><mi>E</mi><mo>&InvisibleTimes;</mo><msub><mi>h</mi><mi>t</mi></msub>
+            </math>
+          </div>
+          <p><em>h<sub>t</sub></em> is the final vector at that position. Each row of <em>E</em> gives one score. Softmax turns the scores into probabilities.</p>
+        </div>
       </div>
     </section>
 
@@ -49,9 +66,21 @@
       <p class="kicker">Architecture</p><h2>What happens in one decoder block?</h2>
       <div class="split">
         <div class="block-steps">
-          <h3>Attention and residual</h3><p class="formula">y = x + Attention(RMSNorm(x))</p>
+          <h3>Attention and residual</h3>
+          <div class="formula">
+            <math display="block">
+              <mi>y</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>Attention</mi><mo>&ApplyFunction;</mo>
+              <mrow><mo>(</mo><mi>RMSNorm</mi><mo>&ApplyFunction;</mo><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>)</mo></mrow>
+            </math>
+          </div>
           <p>RoPE rotates queries and keys by position (base <strong>10,000</strong>). The mask hides future tokens.</p>
-          <h3>Feed-forward and residual</h3><p class="formula">z = y + MLP(RMSNorm(y))</p>
+          <h3>Feed-forward and residual</h3>
+          <div class="formula">
+            <math display="block">
+              <mi>z</mi><mo>=</mo><mi>y</mi><mo>+</mo><mi>MLP</mi><mo>&ApplyFunction;</mo>
+              <mrow><mo>(</mo><mi>RMSNorm</mi><mo>&ApplyFunction;</mo><mrow><mo>(</mo><mi>y</mi><mo>)</mo></mrow><mo>)</mo></mrow>
+            </math>
+          </div>
           <p>The down-projection restores the original width so we can add the result to <em>y</em>.</p>
         </div>
         <dl class="specs">
@@ -60,15 +89,38 @@
           <div><dt>Feed-forward width</dt><dd>24,576</dd></div><div><dt>RMSNorm epsilon</dt><dd>10<sup>−6</sup></dd></div>
         </dl>
       </div>
-      <div class="equation-strip"><span>RMSNorm divides by √(mean(x²) + ε), then applies a learned scale.</span><span>GeGLU = GELU(W<sub>g</sub>u) ⊙ W<sub>up</sub>u, with u = RMSNorm(y).</span></div>
+      <div class="equation-strip">
+        <span>RMSNorm divides by <math><msqrt><mrow><mi>mean</mi><mo>&ApplyFunction;</mo><mrow><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></mrow><mo>+</mo><mi>ε</mi></mrow></msqrt></math>, then applies a learned scale.</span>
+        <span>
+          <math>
+            <mi>GeGLU</mi><mo>=</mo><mi>GELU</mi><mo>&ApplyFunction;</mo>
+            <mrow><mo>(</mo><msub><mi>W</mi><mi>g</mi></msub><mo>&InvisibleTimes;</mo><mi>u</mi><mo>)</mo></mrow><mo>⊙</mo>
+            <msub><mi>W</mi><mi>up</mi></msub><mo>&InvisibleTimes;</mo><mi>u</mi>
+          </math>, with <math><mi>u</mi><mo>=</mo><mi>RMSNorm</mi><mo>&ApplyFunction;</mo><mrow><mo>(</mo><mi>y</mi><mo>)</mo></mrow></math>.
+        </span>
+      </div>
     </section>
 
     <section class="slide" id="attention" data-title="Attention demo" data-sources="config,attentionMath,circuits,demoCode" hidden>
       <p class="kicker">Live demo</p><h2>Which tokens can attention see?</h2>
       <div class="split demo-layout">
         <div>
-          <p class="formula">A = softmax(QKᵀ / √d<sub>h</sub> + M)</p>
-          <p class="formula">output = A V</p>
+          <div class="formula">
+            <math display="block">
+              <mi>A</mi><mo>=</mo><mi>softmax</mi><mo>&ApplyFunction;</mo>
+              <mrow>
+                <mo>(</mo>
+                <mfrac>
+                  <mrow><mi>Q</mi><mo>&InvisibleTimes;</mo><msup><mi>K</mi><mi mathvariant="normal">T</mi></msup></mrow>
+                  <msqrt><msub><mi>d</mi><mi>h</mi></msub></msqrt>
+                </mfrac>
+                <mo>+</mo><mi>M</mi><mo>)</mo>
+              </mrow>
+            </math>
+          </div>
+          <div class="formula">
+            <math display="block"><mi>output</mi><mo>=</mo><mi>A</mi><mo>&InvisibleTimes;</mo><mi>V</mi></math>
+          </div>
           <p><em>Q</em> holds the queries, <em>K</em> the keys, and <em>V</em> the values. The mask <em>M</em> makes future tokens get zero weight.</p>
           <p class="fine">The demo head has width <em>d<sub>h</sub></em> = 2. SeaLLM’s head width is 256, so its divisor is √256 = 16.</p>
           <label for="query-position">Choose the query token</label>
@@ -92,7 +144,14 @@
           <tr><th>Feed-forward per block</th><td>3 × d × f</td><td>226,492,416</td></tr><tr><th>RMSNorm per block</th><td>2 × d</td><td>6,144</td></tr>
           <tr><th>Final RMSNorm</th><td>d</td><td>3,072</td></tr>
         </tbody></table></div>
-        <div><h3>Count the shared matrix once</h3><p class="formula">P = Vd + L(4dh + 3df + 2d) + d</p>
+        <div><h3>Count the shared matrix once</h3>
+          <div class="formula">
+            <math display="block">
+              <mi>P</mi><mo>=</mo><mi>V</mi><mo>&InvisibleTimes;</mo><mi>d</mi><mo>+</mo><mi>L</mi><mo>&InvisibleTimes;</mo>
+              <mrow><mo>(</mo><mn>4</mn><mi>d</mi><mi>h</mi><mo>+</mo><mn>3</mn><mi>d</mi><mi>f</mi><mo>+</mo><mn>2</mn><mi>d</mi><mo>)</mo></mrow>
+              <mo>+</mo><mi>d</mi>
+            </math>
+          </div>
           <p>Vocabulary <em>V</em> = 256,000, embedding width <em>d</em> = 3,072, combined head width <em>h</em> = 16 × 256, feed-forward width <em>f</em> = 24,576, and blocks <em>L</em> = 28.</p>
           <p>We checked the total against the checkpoint. It lists <strong>17,075,361,792 bytes</strong>, at two bytes per bfloat16 parameter.</p></div>
       </div>
@@ -113,7 +172,11 @@
       <p class="kicker">Live demo</p><h2>Training loss</h2>
       <div class="split loss-layout">
         <form id="loss-form">
-          <p class="formula">L = −ln(p<sub>target</sub>)</p>
+          <div class="formula">
+            <math display="block">
+              <mi>L</mi><mo>=</mo><mrow><mo>−</mo><mi>ln</mi><mo>&ApplyFunction;</mo><mrow><mo>(</mo><msub><mi>p</mi><mi>target</mi></msub><mo>)</mo></mrow></mrow>
+            </math>
+          </div>
           <p><em>p<sub>target</sub></em> is the probability of the correct token. A higher probability gives a lower loss.</p>
           <div class="loss-fields loss-basics">
             <label for="loss-epochs">Epoch limit<input id="loss-epochs" type="number" min="1" max="500" step="1" value="30" required></label>
@@ -134,7 +197,19 @@
                 <label for="logit-law">law<input id="logit-law" type="number" min="-20" max="20" step="any" value="-.3" required></label>
               </div>
             </fieldset>
-            <p class="formula">p<sub>i</sub> = e<sup>zᵢ</sup> / Σ<sub>j</sub> e<sup>zⱼ</sup><br>z<sub>i</sub> ← z<sub>i</sub> − η(p<sub>i</sub> − y<sub>i</sub>)</p>
+            <div class="formula formula-stack">
+              <math display="block">
+                <msub><mi>p</mi><mi>i</mi></msub><mo>=</mo>
+                <mfrac>
+                  <msup><mi>e</mi><msub><mi>z</mi><mi>i</mi></msub></msup>
+                  <mrow><msub><mo>∑</mo><mi>j</mi></msub><msup><mi>e</mi><msub><mi>z</mi><mi>j</mi></msub></msup></mrow>
+                </mfrac>
+              </math>
+              <math display="block">
+                <msub><mi>z</mi><mi>i</mi></msub><mo>←</mo><msub><mi>z</mi><mi>i</mi></msub><mo>−</mo><mi>η</mi><mo>&InvisibleTimes;</mo>
+                <mrow><mo>(</mo><msub><mi>p</mi><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo>)</mo></mrow>
+              </math>
+            </div>
             <p class="fine"><em>z<sub>i</sub></em> is the score before softmax. <em>η</em> is the learning rate. <em>y<sub>i</sub></em> is 1 for the target token and 0 for the others.</p>
           </details>
         </form>
@@ -185,7 +260,31 @@
       <p class="kicker">Statistics</p><h2>Does the result hold for each article?</h2>
       <div class="table-scroll"><table><thead><tr><th>Language</th><th>Total</th><th>Mean</th><th>Median</th><th>Sample SD</th><th>Min–max</th></tr></thead><tbody id="stat-rows"></tbody></table></div>
       <div class="split stat-notes">
-        <div><h3>Mean and spread</h3><p class="formula">x̄ = Σ x<sub>i</sub> / n</p><p class="formula">s = √(Σ(x<sub>i</sub> − x̄)² / (n − 1))</p><p><em>x<sub>i</sub></em> counts the tokens in article <em>i</em>. Here <em>n</em> = 30. The sample standard deviation <em>s</em> measures how much those counts vary.</p></div>
+        <div>
+          <h3>Mean and spread</h3>
+          <div class="formula stat-formulas">
+            <math display="block">
+              <mover accent="true"><mi>x</mi><mo>¯</mo></mover><mo>=</mo>
+              <mfrac>
+                <mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>x</mi><mi>i</mi></msub></mrow>
+                <mi>n</mi>
+              </mfrac>
+            </math>
+            <math display="block">
+              <mi>s</mi><mo>=</mo>
+              <msqrt>
+                <mfrac>
+                  <mrow>
+                    <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover>
+                    <msup><mrow><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>¯</mo></mover><mo>)</mo></mrow><mn>2</mn></msup>
+                  </mrow>
+                  <mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow>
+                </mfrac>
+              </msqrt>
+            </math>
+          </div>
+          <p><em>x<sub>i</sub></em> counts the tokens in article <em>i</em>. Here <em>n</em> = 30. The sample standard deviation <em>s</em> measures how much those counts vary.</p>
+        </div>
         <div><h3>Compare the same article</h3><p id="paired-result"></p><p>We calculated Khmer ÷ English for each article. Article 1, for example, gives 187 ÷ 32 = 5.84. Translation wording and length can affect the ratio.</p></div>
       </div>
     </section>

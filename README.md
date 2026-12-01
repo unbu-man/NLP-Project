@@ -9,15 +9,15 @@ Class project for the Department of Applied Mathematics and Statistics, Institut
 
 ## Interactive presentation
 
-[Open the live browser presentation](https://rawcdn.githack.com/unbu-man/NLP-Project/4de40a3c2ec92e8b33ece9064b63a5b708738056/docs/index.html). If the preview shows a notice, choose **Open the page**.
+[Open the live browser presentation](https://rawcdn.githack.com/unbu-man/NLP-Project/93592ec6c198581963fa358666c30ba579028c55/docs/index.html). If the preview shows a notice, choose **Open the page**.
 
 The slides show how SeaLLM predicts the next token, how we counted its parameters, and what we found when we ran the tokenizer on Khmer and three other languages. Use **Notes** for a short explanation of each slide.
 
-Slide 2 shows the [full model configuration](https://rawcdn.githack.com/unbu-man/NLP-Project/4de40a3c2ec92e8b33ece9064b63a5b708738056/docs/index.html#architecture-specs). Slide 4 explains [why each decoder block uses attention, RMSNorm and GeGLU](https://rawcdn.githack.com/unbu-man/NLP-Project/4de40a3c2ec92e8b33ece9064b63a5b708738056/docs/index.html#block).
+[Slide 2 shows the model architecture](https://rawcdn.githack.com/unbu-man/NLP-Project/93592ec6c198581963fa358666c30ba579028c55/docs/index.html#architecture-specs). Expand **Full config.json** to see all the released settings. Slide 4 explains [why each decoder block uses attention, RMSNorm and GeGLU](https://rawcdn.githack.com/unbu-man/NLP-Project/93592ec6c198581963fa358666c30ba579028c55/docs/index.html#block).
 
-Slide 5 shows the [architecture workflow](https://rawcdn.githack.com/unbu-man/NLP-Project/4de40a3c2ec92e8b33ece9064b63a5b708738056/docs/index.html#architecture-workflow) from Khmer input to next-token probabilities.
+Slide 5 shows the [architecture workflow](https://rawcdn.githack.com/unbu-man/NLP-Project/93592ec6c198581963fa358666c30ba579028c55/docs/index.html#architecture-workflow) from Khmer input to next-token probabilities.
 
-On slide 6, click **Start** to follow the [decoder workflow](https://rawcdn.githack.com/unbu-man/NLP-Project/4de40a3c2ec92e8b33ece9064b63a5b708738056/docs/index.html#decoder-workflow) one step at a time.
+On slide 6, click **Start** to follow the [decoder workflow](https://rawcdn.githack.com/unbu-man/NLP-Project/93592ec6c198581963fa358666c30ba579028c55/docs/index.html#decoder-workflow) one step at a time.
 
 On the training slide, choose the epoch limit and learning rate, then click **Start training** once. The graph adds one point per epoch. Click **Reset** to try different settings.
 

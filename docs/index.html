@@ -101,6 +101,44 @@
       </div>
     </section>
 
+    <section class="slide" id="architecture-workflow" data-title="Architecture workflow" data-sources="config,code,run" hidden>
+      <p class="kicker">Architecture</p>
+      <h2>SeaLLM architecture workflow</h2>
+      <div class="arch-flow" role="group" aria-label="One forward pass from input to output">
+        <section class="arch-stage">
+          <h3>Input</h3>
+          <ol class="arch-track">
+            <li><strong>Khmer text</strong><span class="arch-khmer" lang="km">ខ្មែរ</span></li>
+            <li><strong>Tokenizer</strong><span>5 token IDs</span></li>
+            <li><strong>Embedding lookup</strong><span>5 vectors × 3,072 coordinates</span></li>
+          </ol>
+        </section>
+        <section class="arch-stage arch-hidden">
+          <h3>Hidden layers</h3>
+          <div class="arch-stack">
+            <div class="arch-stack-cards" aria-label="Blocks 1 through 28">
+              <strong>Block 1</strong><span aria-hidden="true">⋮</span><strong>Block 28</strong>
+            </div>
+            <div class="arch-operations">
+              <strong>Inside every block</strong>
+              <span>RMSNorm, causal attention with RoPE, residual add</span>
+              <span>RMSNorm, GeGLU feed-forward, residual add</span>
+            </div>
+          </div>
+          <p class="arch-width">The sequence keeps its 5 × 3,072 shape through all 28 blocks.</p>
+        </section>
+        <section class="arch-stage arch-output">
+          <h3>Output</h3>
+          <ol class="arch-track">
+            <li><strong>Final RMSNorm</strong><span>Use the last position’s vector</span></li>
+            <li><strong>Output projection</strong><span>256,000 next-token scores</span></li>
+            <li><strong>Softmax</strong><span>Next-token probabilities</span></li>
+          </ol>
+        </section>
+      </div>
+      <p class="arch-weights"><strong>Shared weights</strong> The same embedding matrix does the input lookup and the output scoring.</p>
+    </section>
+
     <section class="slide" id="decoder-workflow" data-title="Decoder workflow" data-sources="config,code,run" hidden>
       <h2 class="sr-only">SeaLLM decoder workflow</h2>
       <iframe id="decoder-workflow-frame" data-src="decoder-workflow.html" title="Animated SeaLLM decoder workflow" allowfullscreen></iframe>
@@ -310,7 +348,7 @@
   </main>
   <aside id="presenter-notes" hidden><strong>Speaker notes</strong><p id="notes-text"></p></aside>
   <footer class="controls">
-    <button id="prev" type="button">Previous</button><span id="position" aria-live="polite">1 / 14</span><button id="next" class="primary" type="button">Next</button>
+    <button id="prev" type="button">Previous</button><span id="position" aria-live="polite">1 / 15</span><button id="next" class="primary" type="button">Next</button>
     <p class="keyboard-tip">Use the left and right arrow keys to change slides.</p>
   </footer>
   <noscript><p>This presentation needs JavaScript for slide navigation and demos.</p></noscript>

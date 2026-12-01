@@ -9,13 +9,15 @@ Class project for the Department of Applied Mathematics and Statistics, Institut
 
 ## Interactive presentation
 
-[Open the live browser presentation](https://rawcdn.githack.com/unbu-man/NLP-Project/114fc76bfdd46e1c9d234e8c76ed6b6d37603aaf/docs/index.html). If the preview shows a notice, choose **Open the page**.
+[Open the live browser presentation](https://rawcdn.githack.com/unbu-man/NLP-Project/e3324243a7b9e7bf26f92df7484e018216a6b71b/docs/index.html). If the preview shows a notice, choose **Open the page**.
 
 The slides show how SeaLLM predicts the next token, how we counted its parameters, and what we found when we ran the tokenizer on Khmer and three other languages. Use **Notes** for a short explanation of each slide.
 
-Slide 4 shows the [architecture workflow](https://rawcdn.githack.com/unbu-man/NLP-Project/114fc76bfdd46e1c9d234e8c76ed6b6d37603aaf/docs/index.html#architecture-workflow) from Khmer input to next-token probabilities.
+Slide 2 lists the [model architecture specifications](https://rawcdn.githack.com/unbu-man/NLP-Project/e3324243a7b9e7bf26f92df7484e018216a6b71b/docs/index.html#architecture-specs).
 
-On slide 5, click **Start** to follow the [decoder workflow](https://rawcdn.githack.com/unbu-man/NLP-Project/114fc76bfdd46e1c9d234e8c76ed6b6d37603aaf/docs/index.html#decoder-workflow) one step at a time.
+Slide 5 shows the [architecture workflow](https://rawcdn.githack.com/unbu-man/NLP-Project/e3324243a7b9e7bf26f92df7484e018216a6b71b/docs/index.html#architecture-workflow) from Khmer input to next-token probabilities.
+
+On slide 6, click **Start** to follow the [decoder workflow](https://rawcdn.githack.com/unbu-man/NLP-Project/e3324243a7b9e7bf26f92df7484e018216a6b71b/docs/index.html#decoder-workflow) one step at a time.
 
 On the training slide, choose the epoch limit and learning rate, then click **Start training** once. The graph adds one point per epoch. Click **Reset** to try different settings.
 

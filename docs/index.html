@@ -33,6 +33,36 @@
     <section class="slide" id="architecture-specs" data-title="Model architecture" data-sources="config,code,gemma,weights" hidden>
       <h2>SeaLLM 7B v2.5 architecture</h2>
       <p class="model-specs-base">Decoder-only Transformer based on Gemma 7B</p>
+      <figure id="config-architecture-diagram" class="config-architecture" aria-label="SeaLLM decoder-only Transformer structure">
+        <div class="config-architecture-flow">
+          <div class="config-layer">
+            <strong>Token IDs</strong>
+            <span>Up to 8,192 positions in the configuration</span>
+          </div>
+          <div class="config-layer">
+            <strong>Token embeddings</strong>
+            <span>256,000 rows × 3,072 coordinates</span>
+          </div>
+          <section class="config-layer config-decoder" aria-label="Stack of 28 decoder blocks">
+            <strong>28 decoder blocks</strong>
+            <ol aria-label="Layers inside each block">
+              <li><strong>RMSNorm</strong></li>
+              <li><strong>Causal self-attention + residual</strong><span>RoPE on queries and keys<br>16 query heads · 16 key/value heads<br>256 dimensions per head</span></li>
+              <li><strong>RMSNorm</strong></li>
+              <li><strong>GeGLU feed-forward + residual</strong><span>3,072 → 24,576 → 3,072</span></li>
+            </ol>
+          </section>
+          <div class="config-layer">
+            <strong>Final RMSNorm</strong>
+            <span>3,072 coordinates per position</span>
+          </div>
+          <div class="config-layer config-layer-output">
+            <strong>Vocabulary projection</strong>
+            <span>256,000 logits per position</span>
+          </div>
+        </div>
+        <figcaption>The embedding and vocabulary projection layers share one weight matrix.</figcaption>
+      </figure>
       <div class="model-specs-columns">
         <section class="model-specs-group" aria-labelledby="model-specs-size">
           <h3 id="model-specs-size">Model dimensions</h3>
@@ -63,39 +93,6 @@
           </table>
         </section>
       </div>
-      <details id="config-architecture-diagram" class="model-config">
-        <summary>Architecture diagram</summary>
-        <figure class="config-architecture" aria-label="SeaLLM decoder-only Transformer structure">
-          <div class="config-architecture-flow">
-            <div class="config-layer">
-              <strong>Token IDs</strong>
-              <span>Up to 8,192 positions in the configuration</span>
-            </div>
-            <div class="config-layer">
-              <strong>Token embeddings</strong>
-              <span>256,000 rows × 3,072 coordinates</span>
-            </div>
-            <section class="config-layer config-decoder" aria-label="Stack of 28 decoder blocks">
-              <strong>28 decoder blocks</strong>
-              <ol aria-label="Layers inside each block">
-                <li><strong>RMSNorm</strong></li>
-                <li><strong>Causal self-attention + residual</strong><span>RoPE on queries and keys<br>16 query heads · 16 key/value heads<br>256 dimensions per head</span></li>
-                <li><strong>RMSNorm</strong></li>
-                <li><strong>GeGLU feed-forward + residual</strong><span>3,072 → 24,576 → 3,072</span></li>
-              </ol>
-            </section>
-            <div class="config-layer">
-              <strong>Final RMSNorm</strong>
-              <span>3,072 coordinates per position</span>
-            </div>
-            <div class="config-layer config-layer-output">
-              <strong>Vocabulary projection</strong>
-              <span>256,000 logits per position</span>
-            </div>
-          </div>
-          <figcaption>The embedding and vocabulary projection layers share one weight matrix.</figcaption>
-        </figure>
-      </details>
       <details id="slide-model-config" class="model-config">
         <summary>Full <code>config.json</code></summary>
         <pre tabindex="0" aria-label="SeaLLM 7B v2.5 configuration"><code>{

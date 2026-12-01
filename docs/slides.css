@@ -352,7 +352,7 @@ tr.highlight { background: var(--lilac); }
   line-height: 1.45;
 }
 
-.config-architecture { margin: .65rem 0 0; }
+.config-architecture { margin: 0 0 1rem; }
 .config-architecture-flow {
   display: grid;
   grid-template-columns: .8fr 1fr 1.85fr .85fr 1fr;
@@ -382,8 +382,8 @@ tr.highlight { background: var(--lilac); }
   font-weight: 700;
 }
 .config-decoder { background: var(--lilac); }
-.config-decoder ol { margin: .4rem 0 0; padding: .35rem .5rem; background: var(--paper); list-style: none; }
-.config-decoder li { padding: .26rem 0; }
+.config-decoder ol { margin: .32rem 0 0; padding: .2rem .5rem; background: var(--paper); list-style: none; }
+.config-decoder li { padding: .17rem 0; }
 .config-decoder li + li { border-top: 1px solid var(--line); }
 .config-decoder li strong { font-size: .88em; }
 .config-layer-output { background: #edf7f2; }
@@ -398,4 +398,8 @@ tr.highlight { background: var(--lilac); }
     transform: none;
     line-height: 1.1rem;
   }
+}
+
+@media (max-width: 640px) {
+  #architecture-specs .config-architecture { margin-top: .1rem; }
 }

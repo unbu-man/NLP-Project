@@ -28,6 +28,7 @@ const speaker = {
   intro: 'Before I explain the model, take a look at the Khmer word on the right. How many tokens would you guess it takes? I’ll show the answer in the demo, then compare Khmer and English on the same set of articles.',
   architecture: 'I’ll follow one token. First the tokenizer gives it an ID. That ID picks a row in the embedding matrix. After the decoder, the output layer uses the same matrix to score the possible next tokens.',
   block: 'In the first equation, we add the attention result back to x. In the second, we do the same with the feed-forward result. In the GeGLU formula, the circled dot means we multiply the two vectors element by element.',
+  'decoder-workflow': 'I’ll click Start to follow one pass from Khmer token IDs to next-token probabilities. I can pause at RoPE or GeGLU. The dashed arrows show which vectors are added back. The decoder repeats this block structure 28 times before the final normalization.',
   attention: 'I’ll choose the second token. See the zero in the third row? The third token comes later, so this query can’t use it. If I move the scale to zero, the two tokens it can see get equal weight.',
   parameters: 'Let’s count just the embedding first. There are 256,000 rows and 3,072 numbers in each row. The output layer uses those same numbers, so we count them once. Then we add the decoder blocks and the final normalization.',
   training: 'The team started with Gemma and continued training on regional text, including Khmer. They then trained it to follow instructions and used preferences between answers. The sources describe those stages, but they leave the optimizer for this checkpoint unspecified.',
@@ -61,6 +62,7 @@ slideList.forEach((slide, index) => {
   slide.append(sources);
 });
 
+const workflowFrame = find('#decoder-workflow-frame');
 let index = 0;
 function show(target) {
   const next = Math.max(0, Math.min(slideList.length - 1, target));
@@ -68,6 +70,11 @@ function show(target) {
   index = next;
   slideList.forEach((slide, i) => { slide.hidden = i !== index; });
   const active = slideList[index];
+  if (active.id === 'decoder-workflow') {
+    if (!workflowFrame.hasAttribute('src')) workflowFrame.src = workflowFrame.dataset.src;
+  } else if (workflowFrame.hasAttribute('src')) {
+    workflowFrame.removeAttribute('src');
+  }
   jump.value = active.id;
   find('#prev').disabled = index === 0;
   find('#next').disabled = index === slideList.length - 1;

@@ -193,3 +193,18 @@ tr.highlight { background: var(--lilac); }
   .intro-visual { display: none; }
   .vocab-grid { max-height: none; overflow: visible; }
 }
+
+#decoder-workflow-frame {
+  display: block;
+  width: 100%;
+  height: clamp(18rem, 72vh, 47rem);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+#decoder-workflow .workflow-link {
+  margin: .45rem 0 .75rem;
+  font-size: .9rem;
+}
+@media (max-width: 640px) {
+  #decoder-workflow-frame { height: clamp(15rem, 70vw, 28rem); }
+}

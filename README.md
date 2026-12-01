@@ -9,9 +9,11 @@ Class project for the Department of Applied Mathematics and Statistics, Institut
 
 ## Interactive presentation
 
-[Open the live browser presentation](https://rawcdn.githack.com/unbu-man/NLP-Project/23da41057afaeed5493a84a15294b5d0cd2f613b/docs/index.html). If the preview shows a notice, choose **Open the page**.
+[Open the live browser presentation](https://rawcdn.githack.com/unbu-man/NLP-Project/0e5741ad8762120920ab9397e61481d4ed2ec2da/docs/index.html). If the preview shows a notice, choose **Open the page**.
 
 The slides show how SeaLLM predicts the next token, how we counted its parameters, and what we found when we ran the tokenizer on Khmer and three other languages. Use **Notes** for a short explanation of each slide.
+
+On slide 4, click **Start** to follow the [decoder workflow](https://rawcdn.githack.com/unbu-man/NLP-Project/0e5741ad8762120920ab9397e61481d4ed2ec2da/docs/index.html#decoder-workflow) one step at a time.
 
 On the training slide, choose the epoch limit and learning rate, then click **Start training** once. The graph adds one point per epoch. Click **Reset** to try different settings.
 

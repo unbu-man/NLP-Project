@@ -30,6 +30,36 @@
       </div>
     </section>
 
+    <section class="slide" id="architecture-specs" data-title="Model architecture" data-sources="config,code,gemma,weights" hidden>
+      <h2>SeaLLM 7B v2.5 architecture</h2>
+      <p class="model-specs-base">Decoder-only Transformer based on Gemma 7B</p>
+      <div class="model-specs-columns">
+        <section class="model-specs-group" aria-labelledby="model-specs-size">
+          <h3 id="model-specs-size">Model dimensions</h3>
+          <dl>
+            <div><dt>Vocabulary size</dt><dd>256,000 entries</dd></div>
+            <div><dt>Embedding width</dt><dd>3,072</dd></div>
+            <div><dt>Decoder blocks</dt><dd>28</dd></div>
+            <div><dt>Total parameters</dt><dd>8,537,680,896</dd></div>
+          </dl>
+          <h3>Output layer</h3>
+          <p>Final RMSNorm and a projection tied to the embedding table. One score for each of the 256,000 tokens.</p>
+        </section>
+        <section class="model-specs-group" aria-labelledby="model-specs-block">
+          <h3 id="model-specs-block">Inside each decoder block</h3>
+          <dl>
+            <div><dt>Query heads</dt><dd>16</dd></div>
+            <div><dt>Key/value heads</dt><dd>16</dd></div>
+            <div><dt>Head dimension</dt><dd>256</dd></div>
+            <div><dt>Positional encoding</dt><dd>RoPE on queries and keys</dd></div>
+            <div><dt>Normalization</dt><dd>RMSNorm before each sublayer</dd></div>
+            <div><dt>Feed-forward width</dt><dd>24,576</dd></div>
+            <div><dt>Feed-forward gate</dt><dd>GeGLU</dd></div>
+          </dl>
+        </section>
+      </div>
+    </section>
+
     <section class="slide" id="architecture" data-title="Architecture" data-sources="config,code,circuits" hidden>
       <p class="kicker">Architecture</p><h2>How the model predicts the next token</h2>
       <ol class="pipeline" aria-label="Prediction process">
@@ -348,7 +378,7 @@
   </main>
   <aside id="presenter-notes" hidden><strong>Speaker notes</strong><p id="notes-text"></p></aside>
   <footer class="controls">
-    <button id="prev" type="button">Previous</button><span id="position" aria-live="polite">1 / 15</span><button id="next" class="primary" type="button">Next</button>
+    <button id="prev" type="button">Previous</button><span id="position" aria-live="polite">1 / 16</span><button id="next" class="primary" type="button">Next</button>
     <p class="keyboard-tip">Use the left and right arrow keys to change slides.</p>
   </footer>
   <noscript><p>This presentation needs JavaScript for slide navigation and demos.</p></noscript>

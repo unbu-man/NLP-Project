@@ -26,6 +26,7 @@ const source = {
 };
 const speaker = {
   intro: 'Before I explain the model, take a look at the Khmer word on the right. How many tokens would you guess it takes? I’ll show the answer in the demo, then compare Khmer and English on the same set of articles.',
+  'architecture-specs': 'SeaLLM v2.5 uses the Gemma 7B decoder architecture. Every block has the same design and its own weights. A head is 256 dimensions wide, so concatenating 16 head outputs gives 4,096. The attention output projection maps that back to the model width of 3,072. The input and output share the embedding table. The parameter count counts that table once and agrees with the checkpoint index.',
   architecture: 'I’ll follow one token. First the tokenizer gives it an ID. That ID picks a row in the embedding matrix. After the decoder, the output layer uses the same matrix to score the possible next tokens.',
   block: 'In the first equation, we add the attention result back to x. In the second, we do the same with the feed-forward result. In the GeGLU formula, the circled dot means we multiply the two vectors element by element.',
   'architecture-workflow': 'Follow the diagram from left to right. The tokenizer gives five IDs for this example. The embedding table gives one vector per ID. Each decoder block updates those vectors and keeps their shape. After the last block, we score the vocabulary from the last position, then apply softmax. The same matrix serves as the input embedding table and the output projection.',

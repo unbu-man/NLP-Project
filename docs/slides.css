@@ -294,23 +294,32 @@ tr.highlight { background: var(--lilac); }
 
 #architecture-specs h2 { margin-bottom: .42rem; }
 .model-specs-base { color: var(--muted); margin: 0 0 1.5rem; }
-.model-specs-columns { display: grid; grid-template-columns: 1fr 1.12fr; gap: clamp(1rem, 4.6vw, 3.65rem); }
+.model-specs-columns { display: grid; grid-template-columns: 1fr 1.12fr; gap: clamp(1rem, 4.6vw, 3.65rem); margin-bottom: .85rem; }
 .model-specs-group { border-top: 2px solid var(--violet); min-width: 0; }
 .model-specs-group h3 { font-size: clamp(1.15rem, 2.5vw, 1.47rem); margin: .7rem 0 .58rem; }
-.model-specs-group dl { margin: 0; }
-.model-specs-group dl div {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(0,1.08fr);
-  align-items: baseline;
-  gap: .52rem;
-  padding: .49rem 0;
-  border-bottom: 1px solid var(--line);
+.spec-purpose-table { table-layout: fixed; }
+.spec-purpose-table th, .spec-purpose-table td {
+  padding: .41rem .39rem;
+  font-size: clamp(.82rem, 1.17vw, 1rem);
+  line-height: 1.28;
+  overflow-wrap: break-word;
 }
-.model-specs-group dt { color: var(--muted); }
-.model-specs-group dd { margin: 0; color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
-.model-specs-group dl + h3 { margin-top: 1.04rem; }
-.model-specs-group p { max-width: 26rem; margin: 0; font-size: .98rem; }
+.spec-purpose-table thead th { color: var(--violet-dark); background: var(--pale); }
+.spec-purpose-table thead th:nth-child(1) { width: 27%; }
+.spec-purpose-table thead th:nth-child(2) { width: 23%; }
+.spec-purpose-table thead th:nth-child(3) { width: 50%; }
+.spec-purpose-table tbody th { font-weight: 650; color: var(--ink); }
+.spec-purpose-table tbody td:nth-child(2) { font-weight: 700; }
+.spec-purpose-table tbody td:nth-child(3) { color: var(--muted); }
+#block .block-steps p { font-size: .96rem; line-height: 1.4; }
+#block .equation-strip { font-size: .94rem; }
 @media (max-width: 700px) {
   .model-specs-columns { grid-template-columns: 1fr; }
   .model-specs-base { margin-bottom: 1rem; }
+}
+@media (max-width: 700px) {
+  .spec-purpose-table thead th:nth-child(1) { width: 29%; }
+  .spec-purpose-table thead th:nth-child(2) { width: 28%; }
+  .spec-purpose-table thead th:nth-child(3) { width: 43%; }
+  .spec-purpose-table th, .spec-purpose-table td { padding-inline: .32rem; }
 }

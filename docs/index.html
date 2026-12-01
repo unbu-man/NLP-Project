@@ -36,26 +36,31 @@
       <div class="model-specs-columns">
         <section class="model-specs-group" aria-labelledby="model-specs-size">
           <h3 id="model-specs-size">Model dimensions</h3>
-          <dl>
-            <div><dt>Vocabulary size</dt><dd>256,000 entries</dd></div>
-            <div><dt>Embedding width</dt><dd>3,072</dd></div>
-            <div><dt>Decoder blocks</dt><dd>28</dd></div>
-            <div><dt>Total parameters</dt><dd>8,537,680,896</dd></div>
-          </dl>
-          <h3>Output layer</h3>
-          <p>Final RMSNorm and a projection tied to the embedding table. One score for each of the 256,000 tokens.</p>
+          <table class="spec-purpose-table" aria-labelledby="model-specs-size">
+            <thead><tr><th scope="col">Component</th><th scope="col">Value</th><th scope="col">What it’s used for</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Vocabulary size</th><td>256,000</td><td>Sets how many token IDs the model can score.</td></tr>
+              <tr><th scope="row">Embedding width</th><td>3,072</td><td>Sets the size of each token vector.</td></tr>
+              <tr><th scope="row">Decoder blocks</th><td>28</td><td>Update token vectors repeatedly to build context.</td></tr>
+              <tr><th scope="row">Total parameters</th><td>8,537,680,896</td><td>Counts the model’s learned values.</td></tr>
+              <tr><th scope="row">Output layer</th><td>Tied, 256,000 scores</td><td>Scores possible next tokens using the embedding table.</td></tr>
+            </tbody>
+          </table>
         </section>
         <section class="model-specs-group" aria-labelledby="model-specs-block">
           <h3 id="model-specs-block">Inside each decoder block</h3>
-          <dl>
-            <div><dt>Query heads</dt><dd>16</dd></div>
-            <div><dt>Key/value heads</dt><dd>16</dd></div>
-            <div><dt>Head dimension</dt><dd>256</dd></div>
-            <div><dt>Positional encoding</dt><dd>RoPE on queries and keys</dd></div>
-            <div><dt>Normalization</dt><dd>RMSNorm before each sublayer</dd></div>
-            <div><dt>Feed-forward width</dt><dd>24,576</dd></div>
-            <div><dt>Feed-forward gate</dt><dd>GeGLU</dd></div>
-          </dl>
+          <table class="spec-purpose-table" aria-labelledby="model-specs-block">
+            <thead><tr><th scope="col">Component</th><th scope="col">Value</th><th scope="col">What it’s used for</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Query heads</th><td>16</td><td>Look for relevant context in parallel.</td></tr>
+              <tr><th scope="row">Key/value heads</th><td>16 each</td><td>Keys guide matching. Values carry the information to combine.</td></tr>
+              <tr><th scope="row">Head dimension</th><td>256</td><td>Sets the width of each query, key, and value.</td></tr>
+              <tr><th scope="row">Position encoding</th><td>RoPE</td><td>Lets attention scores reflect relative position.</td></tr>
+              <tr><th scope="row">Normalization</th><td>RMSNorm</td><td>Rescales vectors before each sublayer and after the stack.</td></tr>
+              <tr><th scope="row">Feed-forward width</th><td>24,576</td><td>Expands each token’s features before projecting back.</td></tr>
+              <tr><th scope="row">Gate</th><td>GeGLU</td><td>Controls how strongly each feature passes through.</td></tr>
+            </tbody>
+          </table>
         </section>
       </div>
     </section>
@@ -103,7 +108,7 @@
               <mrow><mo>(</mo><mi>RMSNorm</mi><mo>&ApplyFunction;</mo><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>)</mo></mrow>
             </math>
           </div>
-          <p>RoPE rotates queries and keys by position (base <strong>10,000</strong>). The mask hides future tokens.</p>
+          <p><strong>Why attention?</strong> It mixes information from the current and earlier tokens. RoPE rotates queries and keys so scores reflect relative position (base <strong>10,000</strong>). The mask hides future tokens.</p>
           <h3>Feed-forward and residual</h3>
           <div class="formula">
             <math display="block">
@@ -111,7 +116,7 @@
               <mrow><mo>(</mo><mi>RMSNorm</mi><mo>&ApplyFunction;</mo><mrow><mo>(</mo><mi>y</mi><mo>)</mo></mrow><mo>)</mo></mrow>
             </math>
           </div>
-          <p>The down-projection restores the original width so we can add the result to <em>y</em>.</p>
+          <p><strong>Why feed-forward?</strong> GeGLU controls how strongly features pass through for each token. The down-projection restores the width to 3,072 so the block can add the update to <em>y</em> and carry the incoming vector forward.</p>
         </div>
         <dl class="specs">
           <div><dt>Query heads</dt><dd>16</dd></div><div><dt>Key/value heads</dt><dd>16</dd></div>
@@ -120,7 +125,7 @@
         </dl>
       </div>
       <div class="equation-strip">
-        <span>RMSNorm divides by <math><msqrt><mrow><mi>mean</mi><mo>&ApplyFunction;</mo><mrow><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></mrow><mo>+</mo><mi>ε</mi></mrow></msqrt></math>, then applies a learned scale.</span>
+        <span><strong>Why RMSNorm?</strong> It controls vector magnitudes before each sublayer by dividing by <math><msqrt><mrow><mi>mean</mi><mo>&ApplyFunction;</mo><mrow><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></mrow><mo>+</mo><mi>ε</mi></mrow></msqrt></math>, then applies a learned scale.</span>
         <span>
           <math>
             <mi>GeGLU</mi><mo>=</mo><mi>GELU</mi><mo>&ApplyFunction;</mo>

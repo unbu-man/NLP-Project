@@ -30,72 +30,9 @@
       </div>
     </section>
 
-    <section class="slide" id="architecture-specs" data-title="Model architecture" data-sources="config,code,gemma,weights" hidden>
-      <h2>SeaLLM 7B v2.5 architecture</h2>
-      <p class="model-specs-base">Decoder-only Transformer based on Gemma 7B</p>
-      <figure id="config-architecture-diagram" class="config-architecture" aria-label="SeaLLM decoder-only Transformer structure">
-        <div class="config-architecture-flow">
-          <div class="config-layer">
-            <strong>Token IDs</strong>
-            <span>Up to 8,192 positions in the configuration</span>
-          </div>
-          <div class="config-layer">
-            <strong>Token embeddings</strong>
-            <span>256,000 rows × 3,072 coordinates</span>
-          </div>
-          <section class="config-layer config-decoder" aria-label="Stack of 28 decoder blocks">
-            <strong>28 decoder blocks</strong>
-            <ol aria-label="Layers inside each block">
-              <li><strong>RMSNorm</strong></li>
-              <li><strong>Causal self-attention + residual</strong><span>RoPE on queries and keys<br>16 query heads · 16 key/value heads<br>256 dimensions per head</span></li>
-              <li><strong>RMSNorm</strong></li>
-              <li><strong>GeGLU feed-forward + residual</strong><span>3,072 → 24,576 → 3,072</span></li>
-            </ol>
-          </section>
-          <div class="config-layer">
-            <strong>Final RMSNorm</strong>
-            <span>3,072 coordinates per position</span>
-          </div>
-          <div class="config-layer config-layer-output">
-            <strong>Vocabulary projection</strong>
-            <span>256,000 logits per position</span>
-          </div>
-        </div>
-        <figcaption>The embedding and vocabulary projection layers share one weight matrix.</figcaption>
-      </figure>
-      <div class="model-specs-columns">
-        <section class="model-specs-group" aria-labelledby="model-specs-size">
-          <h3 id="model-specs-size">Model dimensions</h3>
-          <table class="spec-purpose-table" aria-labelledby="model-specs-size">
-            <thead><tr><th scope="col">Component</th><th scope="col">Value</th><th scope="col">What it’s used for</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Vocabulary size</th><td>256,000</td><td>Sets how many token IDs the model can score.</td></tr>
-              <tr><th scope="row">Embedding width</th><td>3,072</td><td>Sets the size of each token vector.</td></tr>
-              <tr><th scope="row">Decoder blocks</th><td>28</td><td>Update token vectors repeatedly to build context.</td></tr>
-              <tr><th scope="row">Total parameters</th><td>8,537,680,896</td><td>Counts the model’s learned values.</td></tr>
-              <tr><th scope="row">Output layer</th><td>Tied, 256,000 scores</td><td>Scores possible next tokens using the embedding table.</td></tr>
-            </tbody>
-          </table>
-        </section>
-        <section class="model-specs-group" aria-labelledby="model-specs-block">
-          <h3 id="model-specs-block">Inside each decoder block</h3>
-          <table class="spec-purpose-table" aria-labelledby="model-specs-block">
-            <thead><tr><th scope="col">Component</th><th scope="col">Value</th><th scope="col">What it’s used for</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Query heads</th><td>16</td><td>Look for relevant context in parallel.</td></tr>
-              <tr><th scope="row">Key/value heads</th><td>16 each</td><td>Keys guide matching. Values carry the information to combine.</td></tr>
-              <tr><th scope="row">Head dimension</th><td>256</td><td>Sets the width of each query, key, and value.</td></tr>
-              <tr><th scope="row">Position encoding</th><td>RoPE</td><td>Lets attention scores reflect relative position.</td></tr>
-              <tr><th scope="row">Normalization</th><td>RMSNorm</td><td>Rescales vectors before each sublayer and after the stack.</td></tr>
-              <tr><th scope="row">Feed-forward width</th><td>24,576</td><td>Expands each token’s features before projecting back.</td></tr>
-              <tr><th scope="row">Gate</th><td>GeGLU</td><td>Controls how strongly each feature passes through.</td></tr>
-            </tbody>
-          </table>
-        </section>
-      </div>
-      <details id="slide-model-config" class="model-config">
-        <summary>Full <code>config.json</code></summary>
-        <pre tabindex="0" aria-label="SeaLLM 7B v2.5 configuration"><code>{
+    <section class="slide" id="architecture-specs" data-title="Model configuration" data-sources="config" hidden>
+      <h2>SeaLLM 7B v2.5 config.json</h2>
+      <pre id="slide-model-config" tabindex="0" aria-label="SeaLLM 7B v2.5 configuration"><code>{
   "_name_or_path": "seallm-7b-v2.5-v1",
   "architectures": [
     "GemmaForCausalLM"
@@ -125,7 +62,6 @@
   "vocab_size": 256000
 }
 </code></pre>
-      </details>
     </section>
 
     <section class="slide" id="architecture" data-title="Architecture" data-sources="config,code,circuits" hidden>

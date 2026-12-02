@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SeaLLM-7B-v2.5 | Team Architecture Slides</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="slides.js" defer></script>
+</head>
+<body>
+  <header class="deck-header">
+    <h1>SeaLLM-7B-v2.5 <span>Team architecture</span></h1>
+    <div class="deck-links">
+      <a href="SeaLLM_Architecture_Team.pptx">PowerPoint</a>
+      <button id="fullscreen" type="button" hidden>Full screen</button>
+    </div>
+  </header>
+
+  <main class="stage" aria-label="Team presentation">
+    <div class="slide-frame">
+      <!-- Slide text is editable below. Box positions are percentages of the slide. -->
+      <!-- Slide 1: SeaLLM-7B-v2.5 -->
+      <article class="slide" id="slide-1" aria-labelledby="slide-1-title">
+        <div class="shape text-box" style="--x: 3.0001%; --y: 2.4000%; --w: 93.9775%; --h: 7.7333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><h2 id="slide-1-title" style="--font-size: 3.2293cqw; font-weight: 700">SeaLLM-7B-v2.5</h2></div>
+        <div class="shape text-box" style="--x: 3.7501%; --y: 11.0667%; --w: 92.4775%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; color: var(--muted)">Model architecture  |  Natural Language Processing</p></div>
+        <div class="line" aria-hidden="true" style="--x: 3.3751%; --y: 17.0667%; --length: 93.2275cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line" aria-hidden="true" style="--x: 3.3751%; --y: 93.6000%; --length: 93.2275cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 3.6001%; --y: 94.2667%; --w: 86.2523%; --h: 3.3333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.0417cqw; color: var(--muted); text-align: left">ITC · AMS | NLP   •   [1] Official model configuration</p></div>
+        <div class="shape text-box" style="--x: 91.5024%; --y: 94.1333%; --w: 4.8751%; --h: 3.4667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.1459cqw; font-weight: 700; text-align: right">01</p></div>
+        <div class="shape text-box" style="--x: 5.2501%; --y: 21.3333%; --w: 89.4774%; --h: 8.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.1876cqw; font-weight: 700">Institute of Technology of Cambodia · Department of Applied Mathematics and Statistics</p></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 22.5006%; --y: 34.0000%; --w: 54.9765%; --h: 51.6000%; --fill: var(--paper); --stroke: 0.0937cqw; --radius: 2.6123cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 22.5006%; --y: 34.0000%; --w: 54.9765%; --h: 6.5333%; --fill: var(--lavender); --stroke: 0.0937cqw; --radius: 0.3308cqw"></div>
+        <div class="shape text-box" style="--x: 22.8006%; --y: 34.2000%; --w: 54.3764%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.0834cqw; font-weight: 700">Team members</p></div>
+        <div class="shape text-box" style="--x: 25.1257%; --y: 42.0000%; --w: 49.7263%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.3959cqw">PRIM VEASNA</p></div>
+        <div class="shape text-box" style="--x: 25.1257%; --y: 49.4667%; --w: 49.7263%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.3959cqw">Vith Sum Devith</p></div>
+        <div class="shape text-box" style="--x: 25.1257%; --y: 56.9333%; --w: 49.7263%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.3959cqw">Doeun Bunheng</p></div>
+        <div class="shape text-box" style="--x: 25.1257%; --y: 64.4000%; --w: 49.7263%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.3959cqw">SIENG Lyheng</p></div>
+        <div class="shape text-box" style="--x: 25.1257%; --y: 71.8667%; --w: 49.7263%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.3959cqw">Phyrun Pichchhorda</p></div>
+      </article>
+
+      <!-- Slide 2: Complete model architecture -->
+      <article class="slide" id="slide-2" aria-labelledby="slide-2-title">
+        <div class="shape text-box" style="--x: 3.0001%; --y: 2.4000%; --w: 93.9775%; --h: 7.7333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><h2 id="slide-2-title" style="--font-size: 3.2293cqw; font-weight: 700">Complete model architecture</h2></div>
+        <div class="shape text-box" style="--x: 3.7501%; --y: 11.0667%; --w: 92.4775%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; color: var(--muted)">Decoder-only Transformer based on Gemma</p></div>
+        <div class="line" aria-hidden="true" style="--x: 3.3751%; --y: 17.0667%; --length: 93.2275cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line" aria-hidden="true" style="--x: 3.3751%; --y: 93.6000%; --length: 93.2275cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 3.6001%; --y: 94.2667%; --w: 86.2523%; --h: 3.3333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.0417cqw; color: var(--muted); text-align: left">ITC · AMS | NLP   •   [1] config.json; [2] Gemma code; calculated parameter total</p></div>
+        <div class="shape text-box" style="--x: 91.5024%; --y: 94.1333%; --w: 4.8751%; --h: 3.4667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.1459cqw; font-weight: 700; text-align: right">02</p></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 3.3751%; --y: 20.2667%; --w: 23.6256%; --h: 70.0000%; --fill: var(--paper); --stroke: 0.0937cqw; --radius: 2.1263cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 3.3751%; --y: 20.2667%; --w: 23.6256%; --h: 6.5333%; --fill: var(--lavender); --stroke: 0.0937cqw; --radius: 0.3308cqw"></div>
+        <div class="shape text-box" style="--x: 3.6751%; --y: 20.4667%; --w: 23.0256%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.0834cqw; font-weight: 700">Model specifications</p></div>
+        <div class="shape text-box" style="--x: 4.6501%; --y: 27.7333%; --w: 11.8023%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; text-align: left">Vocabulary</p></div>
+        <div class="shape text-box" style="--x: 16.4524%; --y: 27.7333%; --w: 9.2732%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; font-weight: 700; text-align: right">256,000</p></div>
+        <div class="line" aria-hidden="true" style="--x: 4.6501%; --y: 33.8667%; --length: 21.0756cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 4.6501%; --y: 33.8667%; --w: 11.8023%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; text-align: left">Hidden size</p></div>
+        <div class="shape text-box" style="--x: 16.4524%; --y: 33.8667%; --w: 9.2732%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; font-weight: 700; text-align: right">3,072</p></div>
+        <div class="line" aria-hidden="true" style="--x: 4.6501%; --y: 40.0000%; --length: 21.0756cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 4.6501%; --y: 40.0000%; --w: 11.8023%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; text-align: left">Blocks</p></div>
+        <div class="shape text-box" style="--x: 16.4524%; --y: 40.0000%; --w: 9.2732%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; font-weight: 700; text-align: right">28</p></div>
+        <div class="line" aria-hidden="true" style="--x: 4.6501%; --y: 46.1333%; --length: 21.0756cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 4.6501%; --y: 46.1333%; --w: 15.3006%; --h: 4.2170%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; text-align: left">Query / KV heads</p></div>
+        <div class="shape text-box" style="--x: 16.4524%; --y: 46.1333%; --w: 9.2732%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; font-weight: 700; text-align: right">16 / 16</p></div>
+        <div class="line" aria-hidden="true" style="--x: 4.6501%; --y: 52.2667%; --length: 21.0756cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 4.6501%; --y: 52.2667%; --w: 11.8023%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; text-align: left">Head size</p></div>
+        <div class="shape text-box" style="--x: 16.4524%; --y: 52.2667%; --w: 9.2732%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; font-weight: 700; text-align: right">256</p></div>
+        <div class="line" aria-hidden="true" style="--x: 4.6501%; --y: 58.4000%; --length: 21.0756cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 4.6501%; --y: 58.4000%; --w: 11.8023%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; text-align: left">FFN size</p></div>
+        <div class="shape text-box" style="--x: 16.4524%; --y: 58.4000%; --w: 9.2732%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; font-weight: 700; text-align: right">24,576</p></div>
+        <div class="line" aria-hidden="true" style="--x: 4.6501%; --y: 64.5333%; --length: 21.0756cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 4.6501%; --y: 64.5333%; --w: 11.8023%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; text-align: left">Position</p></div>
+        <div class="shape text-box" style="--x: 16.4524%; --y: 64.5333%; --w: 9.2732%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; font-weight: 700; text-align: right">RoPE</p></div>
+        <div class="line" aria-hidden="true" style="--x: 4.6501%; --y: 70.6667%; --length: 21.0756cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 4.6501%; --y: 70.6667%; --w: 11.8023%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; text-align: left">Normalization</p></div>
+        <div class="shape text-box" style="--x: 16.4524%; --y: 70.6667%; --w: 9.2732%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; font-weight: 700; text-align: right">RMSNorm</p></div>
+        <div class="line" aria-hidden="true" style="--x: 4.6501%; --y: 76.8000%; --length: 21.0756cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 4.6501%; --y: 76.8000%; --w: 11.8023%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; text-align: left">Gate</p></div>
+        <div class="shape text-box" style="--x: 16.4524%; --y: 76.8000%; --w: 9.2732%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; font-weight: 700; text-align: right">GeGLU</p></div>
+        <div class="line" aria-hidden="true" style="--x: 4.6501%; --y: 82.9333%; --length: 21.0756cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 31.8758%; --y: 83.4667%; --w: 18.6005%; --h: 5.0667%; --fill: var(--gray); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
+        <div class="shape text-box" style="--x: 32.1759%; --y: 83.6667%; --w: 18.0005%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.5625cqw">Token IDs: t₁ … tₙ</p></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 31.8758%; --y: 76.2667%; --w: 18.6005%; --h: 5.0667%; --fill: var(--peach); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
+        <div class="shape text-box" style="--x: 32.1759%; --y: 76.4667%; --w: 18.0005%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.5625cqw">Embedding × √3,072</p></div>
+        <div class="line arrow" aria-hidden="true" style="--x: 41.1011%; --y: 83.4667%; --length: 1.2000cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 28.9508%; --y: 35.7333%; --w: 26.8507%; --h: 38.0000%; --fill: var(--paper); --stroke: 0.0937cqw; --radius: 1.9238cqw"></div>
+        <div class="shape text-box" style="--x: 29.6258%; --y: 36.0000%; --w: 25.5007%; --h: 3.6000%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.3542cqw; font-weight: 700">Decoder block × 28</p></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 30.6008%; --y: 65.4667%; --w: 18.1505%; --h: 5.0667%; --fill: var(--lavender); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
+        <div class="shape text-box" style="--x: 30.9008%; --y: 65.6667%; --w: 17.5505%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.4584cqw; font-weight: 700">RMSNorm</p></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 30.6008%; --y: 57.6000%; --w: 18.1505%; --h: 5.0667%; --fill: var(--mint); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
+        <div class="shape text-box" style="--x: 30.9008%; --y: 57.8000%; --w: 17.5505%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.4584cqw; font-weight: 700">MHA (RoPE on Q, K)</p></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 30.6008%; --y: 49.7333%; --w: 18.1505%; --h: 5.0667%; --fill: var(--lavender); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
+        <div class="shape text-box" style="--x: 30.9008%; --y: 49.9333%; --w: 17.5505%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.4584cqw; font-weight: 700">RMSNorm</p></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 30.6008%; --y: 41.8667%; --w: 18.1505%; --h: 5.0667%; --fill: var(--yellow); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
+        <div class="shape text-box" style="--x: 30.9008%; --y: 42.0667%; --w: 17.5505%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.4584cqw; font-weight: 700">FFN · GeGLU gate</p></div>
+        <div class="line arrow" aria-hidden="true" style="--x: 41.1011%; --y: 76.2667%; --length: 3.2251cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line arrow" aria-hidden="true" style="--x: 41.1011%; --y: 65.4667%; --length: 1.5750cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line arrow" aria-hidden="true" style="--x: 41.1011%; --y: 57.6000%; --length: 1.5000cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line arrow" aria-hidden="true" style="--x: 41.1011%; --y: 49.7333%; --length: 1.5750cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 50.9264%; --y: 52.8000%; --w: 3.1501%; --h: 3.8667%; --fill: var(--peach); --stroke: 0.0937cqw; --radius: 0.1958cqw"></div>
+        <div class="shape text-box" style="--x: 51.2264%; --y: 53.0000%; --w: 2.5501%; --h: 3.4667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.6667cqw; font-weight: 700">+</p></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 50.9264%; --y: 37.8667%; --w: 3.1501%; --h: 3.8667%; --fill: var(--peach); --stroke: 0.0937cqw; --radius: 0.1958cqw"></div>
+        <div class="shape text-box" style="--x: 51.2264%; --y: 38.0667%; --w: 2.5501%; --h: 3.4667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.6667cqw; font-weight: 700">+</p></div>
+        <div class="line" aria-hidden="true" style="--x: 48.7513%; --y: 60.1333%; --length: 3.7501cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line arrow" aria-hidden="true" style="--x: 52.5014%; --y: 60.1333%; --length: 1.9501cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line" aria-hidden="true" style="--x: 41.1011%; --y: 73.0667%; --length: 11.4003cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line arrow" aria-hidden="true" style="--x: 52.5014%; --y: 73.0667%; --length: 9.2252cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line arrow" aria-hidden="true" style="--x: 52.5014%; --y: 52.8000%; --length: 6.3002cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line" aria-hidden="true" style="--x: 48.7513%; --y: 44.4000%; --length: 3.7501cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line arrow" aria-hidden="true" style="--x: 52.5014%; --y: 44.4000%; --length: 1.5750cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line" aria-hidden="true" style="--x: 52.5014%; --y: 40.0000%; --length: 3.2251cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line" aria-hidden="true" style="--x: 52.5014%; --y: 34.2667%; --length: 11.4003cqw; --angle: 180.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 31.8758%; --y: 28.1333%; --w: 18.6005%; --h: 5.0667%; --fill: var(--lavender); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
+        <div class="shape text-box" style="--x: 32.1759%; --y: 28.3333%; --w: 18.0005%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.5625cqw">Final RMSNorm</p></div>
+        <div class="line arrow" aria-hidden="true" style="--x: 41.1011%; --y: 34.2667%; --length: 0.6000cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 31.8758%; --y: 20.6667%; --w: 18.6005%; --h: 5.0667%; --fill: var(--peach); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
+        <div class="shape text-box" style="--x: 32.1759%; --y: 20.8667%; --w: 18.0005%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.5625cqw">Tied LM head → logits</p></div>
+        <div class="line arrow" aria-hidden="true" style="--x: 41.1011%; --y: 28.1333%; --length: 1.3500cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 57.9015%; --y: 20.2667%; --w: 38.7010%; --h: 51.3333%; --fill: var(--paper); --stroke: 0.0937cqw; --radius: 2.5988cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 57.9015%; --y: 20.2667%; --w: 38.7010%; --h: 6.5333%; --fill: var(--mint); --stroke: 0.0937cqw; --radius: 0.3308cqw"></div>
+        <div class="shape text-box" style="--x: 58.2016%; --y: 20.4667%; --w: 38.1010%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.0834cqw; font-weight: 700">Internal information flow</p></div>
+        <div class="shape text-box" style="--x: 59.4016%; --y: 27.4667%; --w: 12.3753%; --h: 7.6000%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.5625cqw; font-weight: 700; text-align: left">Embedding</p></div>
+        <div class="shape text-box" style="--x: 72.0019%; --y: 27.4667%; --w: 22.6506%; --h: 7.6000%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.5625cqw; text-align: left">Map IDs to hidden vectors.</p></div>
+        <div class="shape text-box" style="--x: 59.4016%; --y: 35.7333%; --w: 12.3753%; --h: 7.6000%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.5625cqw; font-weight: 700; text-align: left">Attention + RoPE</p></div>
+        <div class="shape text-box" style="--x: 72.0019%; --y: 35.7333%; --w: 22.6506%; --h: 7.6000%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.5625cqw; text-align: left">Collect context using rotated Q and K.</p></div>
+        <div class="shape text-box" style="--x: 59.4016%; --y: 44.0000%; --w: 12.3753%; --h: 7.6000%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.5625cqw; font-weight: 700; text-align: left">RMSNorm</p></div>
+        <div class="shape text-box" style="--x: 72.0019%; --y: 44.0000%; --w: 22.6506%; --h: 7.6000%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.5625cqw; text-align: left">Control feature scale before each sublayer.</p></div>
+        <div class="shape text-box" style="--x: 59.4016%; --y: 52.2667%; --w: 12.3753%; --h: 7.6000%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.5625cqw; font-weight: 700; text-align: left">FFN + gate</p></div>
+        <div class="shape text-box" style="--x: 72.0019%; --y: 52.2667%; --w: 22.6506%; --h: 7.6000%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.5625cqw; text-align: left">Transform features with GeGLU.</p></div>
+        <div class="shape text-box" style="--x: 59.4016%; --y: 60.5333%; --w: 12.3753%; --h: 7.6000%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.5625cqw; font-weight: 700; text-align: left">Output</p></div>
+        <div class="shape text-box" style="--x: 72.0019%; --y: 60.5333%; --w: 22.6506%; --h: 7.6000%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.5625cqw; text-align: left">Final norm, tied projection, then softmax.</p></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 57.9015%; --y: 74.6667%; --w: 38.7010%; --h: 15.6000%; --fill: var(--peach); --stroke: 0.0937cqw; --radius: 0.7898cqw"></div>
+        <div class="shape text-box" style="--x: 58.2016%; --y: 74.8667%; --w: 38.1010%; --h: 15.2000%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 2.3959cqw; font-weight: 700">8,537,680,896 parameters</p>
+          <p style="--font-size: 2.3959cqw; font-weight: 700">≈ 8.54 billion (calculated)</p>
+        </div>
+      </article>
+
+      <!-- Slide 3: 01 — Vocabulary and embedding -->
+      <article class="slide" id="slide-3" aria-labelledby="slide-3-title">
+        <div class="shape shadow text-box" style="--x: 3.0001%; --y: 1.6000%; --w: 93.9764%; --h: 8.0009%; --inset: 0.0000cqw 0.2083cqw 0.0000cqw 0.2083cqw"><h2 id="slide-3-title" style="--font-size: 3.3334cqw; color: #202020; font-weight: 700; font-family: var(--math-font)">01 — Vocabulary and embedding</h2></div>
+        <div class="shape shadow text-box" style="--x: 3.0001%; --y: 10.4000%; --w: 93.9764%; --h: 5.3325%; --inset: 0.0000cqw 0.2083cqw 0.0000cqw 0.2083cqw"><p style="--font-size: 2.0834cqw; color: #202020; font-family: var(--math-font)">From discrete token IDs to continuous vectors</p></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 3.0001%; --y: 16.0000%; --w: 93.9764%; --h: 0.2406%; --fill: #343434; --stroke: 0.0781cqw; --color: #343434"></div>
+        <div class="shape shadow text-box" style="--x: 6.3752%; --y: 22.6667%; --w: 27.3752%; --h: 13.3333%; --fill: #eeeeec; --stroke: 0.0781cqw; --color: #343434; --radius: 1.2501cqw; --inset: 0.0000cqw 0.2083cqw 0.0000cqw 0.2083cqw">
+          <p style="--font-size: 2.1876cqw; color: #202020; font-weight: 700; font-family: var(--math-font)">Token IDs</p>
+          <p style="--font-size: 2.1876cqw; color: #202020; font-weight: 700; font-family: var(--math-font)">t₁, t₂, …, tₙ</p>
+        </div>
+        <div class="shape shadow text-box" style="--x: 36.3760%; --y: 22.6667%; --w: 27.3752%; --h: 13.3333%; --fill: var(--peach); --stroke: 0.0781cqw; --color: #343434; --radius: 1.2501cqw; --inset: 0.0000cqw 0.2083cqw 0.0000cqw 0.2083cqw">
+          <p style="--font-size: 2.1876cqw; color: #202020; font-weight: 700; font-family: var(--math-font)">Embedding table E</p>
+          <p style="--font-size: 2.1876cqw; color: #202020; font-weight: 700; font-family: var(--math-font)">256,000 × 3,072</p>
+        </div>
+        <div class="shape shadow text-box" style="--x: 66.3768%; --y: 22.6667%; --w: 27.3752%; --h: 13.3333%; --fill: var(--mint); --stroke: 0.0781cqw; --color: #343434; --radius: 1.2501cqw; --inset: 0.0000cqw 0.2083cqw 0.0000cqw 0.2083cqw">
+          <p style="--font-size: 2.1876cqw; color: #202020; font-weight: 700; font-family: var(--math-font)">Hidden states X</p>
+          <p style="--font-size: 2.1876cqw; color: #202020; font-weight: 700; font-family: var(--math-font)">n × 3,072</p>
+        </div>
+        <div class="shape shadow text-box" style="--x: 33.7509%; --y: 26.9333%; --w: 2.6256%; --h: 4.6675%; --inset: 0.0000cqw 0.2083cqw 0.0000cqw 0.2083cqw"><p style="--font-size: 2.3959cqw; color: #202020; font-weight: 700; font-family: var(--math-font)">→</p></div>
+        <div class="shape shadow text-box" style="--x: 63.7517%; --y: 26.9333%; --w: 2.6256%; --h: 4.6675%; --inset: 0.0000cqw 0.2083cqw 0.0000cqw 0.2083cqw"><p style="--font-size: 2.3959cqw; color: #202020; font-weight: 700; font-family: var(--math-font)">→</p></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 3.0001%; --y: 93.0667%; --w: 93.9764%; --h: 0.2406%; --fill: #343434; --stroke: 0.0781cqw; --color: #343434"></div>
+        <div class="shape shadow text-box" style="--x: 3.0001%; --y: 93.7333%; --w: 51.0004%; --h: 3.9983%; --inset: 0.0000cqw 0.2083cqw 0.0000cqw 0.2083cqw"><p style="--font-size: 1.1459cqw; color: #202020; font-family: var(--math-font)">ITC · AMS | NLP  •  [1] config.json; [2] Gemma implementation</p></div>
+        <div class="shape shadow text-box" style="--x: 93.0025%; --y: 93.7333%; --w: 3.7501%; --h: 3.9983%; --inset: 0.0000cqw 0.2083cqw 0.0000cqw 0.2083cqw"><p style="--font-size: 1.2500cqw; color: #202020; font-weight: 700; font-family: var(--math-font)">03</p></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 25.5757%; --y: 47.8667%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 30.8258%; --y: 47.8667%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 36.0760%; --y: 47.8667%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 41.3261%; --y: 47.8667%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 25.5757%; --y: 54.4000%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 30.8258%; --y: 54.4000%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 36.0760%; --y: 54.4000%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 41.3261%; --y: 54.4000%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 25.5757%; --y: 60.9333%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 30.8258%; --y: 60.9333%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 36.0760%; --y: 60.9333%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 41.3261%; --y: 60.9333%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 25.5757%; --y: 67.4667%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 30.8258%; --y: 67.4667%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 36.0760%; --y: 67.4667%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 41.3261%; --y: 67.4667%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 23.4756%; --y: 50.9333%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 28.7258%; --y: 50.9333%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 33.9759%; --y: 50.9333%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 39.2260%; --y: 50.9333%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 23.4756%; --y: 57.4667%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 28.7258%; --y: 57.4667%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 33.9759%; --y: 57.4667%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 39.2260%; --y: 57.4667%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 23.4756%; --y: 64.0000%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 28.7258%; --y: 64.0000%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 33.9759%; --y: 64.0000%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 39.2260%; --y: 64.0000%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 23.4756%; --y: 70.5333%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 28.7258%; --y: 70.5333%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 33.9759%; --y: 70.5333%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 39.2260%; --y: 70.5333%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444"></div>
+        <div class="shape shadow text-box" style="--x: 21.3756%; --y: 54.0000%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.9792cqw; color: #232323">x₁₁</p></div>
+        <div class="shape shadow text-box" style="--x: 26.6257%; --y: 54.0000%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.9792cqw; color: #232323">x₁₂</p></div>
+        <div class="shape shadow text-box" style="--x: 31.8758%; --y: 54.0000%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.9792cqw; color: #232323">x₁₃</p></div>
+        <div class="shape shadow text-box" style="--x: 37.1260%; --y: 54.0000%; --w: 5.2511%; --h: 6.5354%; --fill: var(--yellow); --stroke: 0.0833cqw; --color: #444444; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.9792cqw; color: #232323">x₁₄</p></div>
+        <div class="shape shadow text-box" style="--x: 21.3756%; --y: 60.5333%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.9792cqw; color: #232323">x₂₁</p></div>
+        <div class="shape shadow text-box" style="--x: 26.6257%; --y: 60.5333%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.9792cqw; color: #232323">x₂₂</p></div>
+        <div class="shape shadow text-box" style="--x: 31.8758%; --y: 60.5333%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.9792cqw; color: #232323">x₂₃</p></div>
+        <div class="shape shadow text-box" style="--x: 37.1260%; --y: 60.5333%; --w: 5.2511%; --h: 6.5354%; --fill: #f9dfd0; --stroke: 0.0833cqw; --color: #444444; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.9792cqw; color: #232323">x₂₄</p></div>
+        <div class="shape shadow text-box" style="--x: 21.3756%; --y: 67.0667%; --w: 5.2511%; --h: 6.5354%; --fill: var(--lavender); --stroke: 0.0833cqw; --color: #444444; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.9792cqw; color: #232323">x₃₁</p></div>
+        <div class="shape shadow text-box" style="--x: 26.6257%; --y: 67.0667%; --w: 5.2511%; --h: 6.5354%; --fill: var(--lavender); --stroke: 0.0833cqw; --color: #444444; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.9792cqw; color: #232323">x₃₂</p></div>
+        <div class="shape shadow text-box" style="--x: 31.8758%; --y: 67.0667%; --w: 5.2511%; --h: 6.5354%; --fill: var(--lavender); --stroke: 0.0833cqw; --color: #444444; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.9792cqw; color: #232323">x₃₃</p></div>
+        <div class="shape shadow text-box" style="--x: 37.1260%; --y: 67.0667%; --w: 5.2511%; --h: 6.5354%; --fill: var(--lavender); --stroke: 0.0833cqw; --color: #444444; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.9792cqw; color: #232323">x₃₄</p></div>
+        <div class="shape shadow text-box" style="--x: 21.3756%; --y: 73.6000%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.9792cqw; color: #232323">x₄₁</p></div>
+        <div class="shape shadow text-box" style="--x: 26.6257%; --y: 73.6000%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.9792cqw; color: #232323">x₄₂</p></div>
+        <div class="shape shadow text-box" style="--x: 31.8758%; --y: 73.6000%; --w: 5.2511%; --h: 6.5354%; --fill: #ffffff; --stroke: 0.0833cqw; --color: #444444; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.9792cqw; color: #232323">x₄₃</p></div>
+        <div class="shape shadow text-box" style="--x: 37.1260%; --y: 73.6000%; --w: 5.2511%; --h: 6.5354%; --fill: var(--yellow); --stroke: 0.0833cqw; --color: #444444; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.9792cqw; color: #232323">x₄₄</p></div>
+        <div class="shape shadow text-box" style="--x: 23.6256%; --y: 41.3333%; --w: 28.8763%; --h: 5.2012%; --fill: var(--yellow); --stroke: 0.0833cqw; --color: #444444; --radius: 0.3511cqw; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.3542cqw; color: #232323; font-weight: 700">Column j = one hidden dimension</p></div>
+        <div class="shape shadow text-box" style="--x: 38.2510%; --y: 46.5333%; --w: 2.3992%; --h: 6.6667%; --fill: #f8f6f2; --stroke: 0.0833cqw; --color: #f8f6f2; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 2.0834cqw; color: #232323">↓</p></div>
+        <div class="shape shadow text-box" style="--x: 4.5001%; --y: 66.0000%; --w: 15.0004%; --h: 9.1995%; --fill: var(--lavender); --stroke: 0.0833cqw; --color: #444444; --radius: 0.6210cqw; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw">
+          <p style="--font-size: 1.3542cqw; color: #232323; font-weight: 700">Row i = one token</p>
+          <p style="--font-size: 1.3542cqw; color: #232323; font-weight: 700">embedding vector</p>
+        </div>
+        <div class="shape shadow text-box" style="--x: 19.5005%; --y: 67.0667%; --w: 1.8750%; --h: 3.9983%; --fill: #f8f6f2; --stroke: 0.0833cqw; --color: #f8f6f2; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.8750cqw; color: #232323">→</p></div>
+        <div class="shape shadow text-box" style="--x: 45.3762%; --y: 60.0000%; --w: 13.8759%; --h: 9.0682%; --fill: #f9dfd0; --stroke: 0.0833cqw; --color: #444444; --radius: 0.6121cqw; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw">
+          <p style="--font-size: 1.3542cqw; color: #232323; font-weight: 700">xᵢⱼ = one scalar</p>
+          <p style="--font-size: 1.3542cqw; color: #232323; font-weight: 700">embedding value</p>
+        </div>
+        <div class="shape shadow text-box" style="--x: 42.3761%; --y: 61.0667%; --w: 2.9996%; --h: 3.9983%; --fill: #f8f6f2; --stroke: 0.0833cqw; --color: #f8f6f2; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.8750cqw; color: #232323">←</p></div>
+        <div class="shape shadow text-box" style="--x: 5.7752%; --y: 82.4000%; --w: 30.3748%; --h: 5.7349%; --fill: var(--mint); --stroke: 0.0833cqw; --color: #444444; --radius: 0.3871cqw; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.2500cqw; color: #232323; font-weight: 700">Each token becomes a vector of 3,072 numbers</p></div>
+        <div class="shape shadow text-box" style="--x: 37.6510%; --y: 82.4000%; --w: 20.8495%; --h: 5.7349%; --fill: var(--lavender); --stroke: 0.0833cqw; --color: #444444; --radius: 0.3871cqw; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.5625cqw; color: #232323; font-weight: 700">X ∈ ℝⁿ × ³⁰⁷²</p></div>
+        <div class="shape shadow text-box" style="--x: 63.6767%; --y: 41.0667%; --w: 31.2016%; --h: 7.3316%; --fill: #f8f6f2; --stroke: 0.0833cqw; --color: #f8f6f2; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.7709cqw; color: #232323; text-align: left">•  Each token ID selects one row from the embedding table E.</p></div>
+        <div class="shape shadow text-box" style="--x: 63.6767%; --y: 48.9333%; --w: 31.2016%; --h: 7.3316%; --fill: #f8f6f2; --stroke: 0.0833cqw; --color: #f8f6f2; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.7709cqw; color: #232323; text-align: left">•  That row is the token’s embedding vector.</p></div>
+        <div class="shape shadow text-box" style="--x: 63.6767%; --y: 56.8000%; --w: 31.2016%; --h: 7.3316%; --fill: #f8f6f2; --stroke: 0.0833cqw; --color: #f8f6f2; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.7709cqw; color: #232323; text-align: left">•  Rows of X correspond to token positions in the sequence.</p></div>
+        <div class="shape shadow text-box" style="--x: 63.6767%; --y: 64.6667%; --w: 31.2016%; --h: 7.3316%; --fill: #f8f6f2; --stroke: 0.0833cqw; --color: #f8f6f2; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.7709cqw; color: #232323; text-align: left">•  Columns correspond to hidden dimensions.</p></div>
+        <div class="shape shadow text-box" style="--x: 63.6767%; --y: 72.5333%; --w: 31.2016%; --h: 7.3316%; --fill: #f8f6f2; --stroke: 0.0833cqw; --color: #f8f6f2; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.7709cqw; color: #232323; text-align: left">•  x₂₄ is the value at row 2, column 4.</p></div>
+        <div class="shape shadow text-box" style="--x: 63.6767%; --y: 80.4000%; --w: 31.2016%; --h: 7.3316%; --fill: #f8f6f2; --stroke: 0.0833cqw; --color: #f8f6f2; --inset: 0.2625cqw 0.4499cqw 0.2625cqw 0.4499cqw"><p style="--font-size: 1.7709cqw; color: #232323; text-align: left">•  After lookup, X has shape n × 3,072.</p></div>
+      </article>
+
+      <!-- Slide 4: 02 — Decoder blocks -->
+      <article class="slide" id="slide-4" aria-labelledby="slide-4-title">
+        <div class="shape text-box" style="--x: 3.0001%; --y: 2.4000%; --w: 93.9775%; --h: 7.7333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><h2 id="slide-4-title" style="--font-size: 3.2293cqw; font-weight: 700">02 — Decoder blocks</h2></div>
+        <div class="shape text-box" style="--x: 3.7501%; --y: 11.0667%; --w: 92.4775%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; color: var(--muted)">A repeated pre-normalized Transformer block</p></div>
+        <div class="line" aria-hidden="true" style="--x: 3.3751%; --y: 17.0667%; --length: 93.2275cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line" aria-hidden="true" style="--x: 3.3751%; --y: 93.6000%; --length: 93.2275cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 3.6001%; --y: 94.2667%; --w: 86.2523%; --h: 3.3333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.0417cqw; color: var(--muted); text-align: left">ITC · AMS | NLP   •   [1] config.json; [2] Gemma implementation</p></div>
+        <div class="shape text-box" style="--x: 91.5024%; --y: 94.1333%; --w: 4.8751%; --h: 3.4667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.1459cqw; font-weight: 700; text-align: right">04</p></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 6.0002%; --y: 27.3333%; --w: 10.2860%; --h: 16.0000%; --fill: var(--gray); --stroke: 0.0937cqw; --radius: 0.8100cqw"></div>
+        <div class="shape text-box" style="--x: 6.3002%; --y: 27.5333%; --w: 9.6860%; --h: 15.6000%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; font-weight: 700">Input X</p></div>
+        <div class="line arrow" aria-hidden="true" style="--x: 16.2861%; --y: 35.3333%; --length: 2.6251cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 18.9112%; --y: 27.3333%; --w: 10.2860%; --h: 16.0000%; --fill: var(--lavender); --stroke: 0.0937cqw; --radius: 0.8100cqw"></div>
+        <div class="shape text-box" style="--x: 19.2112%; --y: 27.5333%; --w: 9.6860%; --h: 15.6000%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; font-weight: 700">RMSNorm</p></div>
+        <div class="line arrow" aria-hidden="true" style="--x: 29.1972%; --y: 35.3333%; --length: 2.6251cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 31.8223%; --y: 27.3333%; --w: 10.2860%; --h: 16.0000%; --fill: var(--mint); --stroke: 0.0937cqw; --radius: 0.8100cqw"></div>
+        <div class="shape text-box" style="--x: 32.1223%; --y: 27.5333%; --w: 9.6860%; --h: 15.6000%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.7709cqw; font-weight: 700">Causal MHA</p>
+          <p style="--font-size: 1.7709cqw; font-weight: 700">with RoPE</p>
+        </div>
+        <div class="line arrow" aria-hidden="true" style="--x: 42.1083%; --y: 35.3333%; --length: 2.6251cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 44.7333%; --y: 27.3333%; --w: 10.2860%; --h: 16.0000%; --fill: var(--peach); --stroke: 0.0937cqw; --radius: 0.8100cqw"></div>
+        <div class="shape text-box" style="--x: 45.0333%; --y: 27.5333%; --w: 9.6860%; --h: 15.6000%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; font-weight: 700">Residual +</p></div>
+        <div class="line arrow" aria-hidden="true" style="--x: 55.0193%; --y: 35.3333%; --length: 2.6251cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 57.6444%; --y: 27.3333%; --w: 10.2860%; --h: 16.0000%; --fill: var(--lavender); --stroke: 0.0937cqw; --radius: 0.8100cqw"></div>
+        <div class="shape text-box" style="--x: 57.9444%; --y: 27.5333%; --w: 9.6860%; --h: 15.6000%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; font-weight: 700">RMSNorm</p></div>
+        <div class="line arrow" aria-hidden="true" style="--x: 67.9304%; --y: 35.3333%; --length: 2.6251cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 70.5554%; --y: 27.3333%; --w: 10.2860%; --h: 16.0000%; --fill: var(--yellow); --stroke: 0.0937cqw; --radius: 0.8100cqw"></div>
+        <div class="shape text-box" style="--x: 70.8555%; --y: 27.5333%; --w: 9.6860%; --h: 15.6000%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; font-weight: 700">GeGLU FFN</p></div>
+        <div class="line arrow" aria-hidden="true" style="--x: 80.8414%; --y: 35.3333%; --length: 2.6251cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 83.4665%; --y: 27.3333%; --w: 10.2860%; --h: 16.0000%; --fill: var(--peach); --stroke: 0.0937cqw; --radius: 0.8100cqw"></div>
+        <div class="shape text-box" style="--x: 83.7665%; --y: 27.5333%; --w: 9.6860%; --h: 15.6000%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; font-weight: 700">Residual +</p></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 4.8751%; --y: 52.0000%; --w: 90.2274%; --h: 35.3333%; --fill: var(--paper); --stroke: 0.0937cqw; --radius: 1.7888cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 4.8751%; --y: 52.0000%; --w: 90.2274%; --h: 6.5333%; --fill: var(--lavender); --stroke: 0.0937cqw; --radius: 0.3308cqw"></div>
+        <div class="shape text-box" style="--x: 5.1751%; --y: 52.2000%; --w: 89.6274%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.0834cqw; font-weight: 700">28 independent blocks</p></div>
+        <div class="shape text-box" style="--x: 7.1252%; --y: 59.7333%; --w: 85.7273%; --h: 11.0667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.0834cqw; text-align: left">Each block preserves the hidden dimension while enriching contextual features. Residual connections add the sublayer result back to the stream.</p></div>
+        <div class="shape text-box" style="--x: 7.1252%; --y: 72.4000%; --w: 85.7273%; --h: 10.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.3959cqw; font-weight: 700">Y = X + Attn(RMSNorm(X))    •    X′ = Y + FFN(RMSNorm(Y))</p></div>
+      </article>
+
+      <!-- Slide 5: 03 — Multi-head attention -->
+      <article class="slide" id="slide-5" aria-labelledby="slide-5-title">
+        <div class="shape text-box" style="--x: 3.0001%; --y: 2.4000%; --w: 93.9775%; --h: 7.7333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><h2 id="slide-5-title" style="--font-size: 3.2293cqw; font-weight: 700">03 — Multi-head attention</h2></div>
+        <div class="shape text-box" style="--x: 3.7501%; --y: 11.0667%; --w: 92.4775%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; color: var(--muted)">16 query heads and 16 key/value heads — conventional MHA</p></div>
+        <div class="line" aria-hidden="true" style="--x: 3.3751%; --y: 17.0667%; --length: 93.2275cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line" aria-hidden="true" style="--x: 3.3751%; --y: 93.6000%; --length: 93.2275cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 3.6001%; --y: 94.2667%; --w: 86.2523%; --h: 3.3333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.0417cqw; color: var(--muted); text-align: left">ITC · AMS | NLP   •   [1] config.json; [2] Gemma implementation</p></div>
+        <div class="shape text-box" style="--x: 91.5024%; --y: 94.1333%; --w: 4.8751%; --h: 3.4667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.1459cqw; font-weight: 700; text-align: right">05</p></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 6.0002%; --y: 26.6667%; --w: 19.9693%; --h: 16.6667%; --fill: var(--gray); --stroke: 0.0937cqw; --radius: 0.8438cqw"></div>
+        <div class="shape text-box" style="--x: 6.3002%; --y: 26.8667%; --w: 19.3693%; --h: 16.2667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.7709cqw; font-weight: 700">X</p>
+          <p style="--font-size: 1.7709cqw; font-weight: 700">n × 3,072</p>
+        </div>
+        <div class="line arrow" aria-hidden="true" style="--x: 25.9694%; --y: 35.0000%; --length: 2.6251cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 28.5945%; --y: 26.6667%; --w: 19.9693%; --h: 16.6667%; --fill: var(--mint); --stroke: 0.0937cqw; --radius: 0.8438cqw"></div>
+        <div class="shape text-box" style="--x: 28.8945%; --y: 26.8667%; --w: 19.3693%; --h: 16.2667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.7709cqw; font-weight: 700">Q, K, V projections</p>
+          <p style="--font-size: 1.7709cqw; font-weight: 700">n × 4,096 each</p>
+        </div>
+        <div class="line arrow" aria-hidden="true" style="--x: 48.5638%; --y: 35.0000%; --length: 2.6251cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 51.1889%; --y: 26.6667%; --w: 19.9693%; --h: 16.6667%; --fill: var(--mint); --stroke: 0.0937cqw; --radius: 0.8438cqw"></div>
+        <div class="shape text-box" style="--x: 51.4889%; --y: 26.8667%; --w: 19.3693%; --h: 16.2667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.7709cqw; font-weight: 700">16 heads</p>
+          <p style="--font-size: 1.7709cqw; font-weight: 700">256 features each</p>
+        </div>
+        <div class="line arrow" aria-hidden="true" style="--x: 71.1581%; --y: 35.0000%; --length: 2.6251cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 73.7832%; --y: 26.6667%; --w: 19.9693%; --h: 16.6667%; --fill: var(--peach); --stroke: 0.0937cqw; --radius: 0.8438cqw"></div>
+        <div class="shape text-box" style="--x: 74.0832%; --y: 26.8667%; --w: 19.3693%; --h: 16.2667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.7709cqw; font-weight: 700">Concatenate + Wₒ</p>
+          <p style="--font-size: 1.7709cqw; font-weight: 700">n × 3,072</p>
+        </div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 4.8751%; --y: 52.0000%; --w: 90.2274%; --h: 35.3333%; --fill: var(--paper); --stroke: 0.0937cqw; --radius: 1.7888cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 4.8751%; --y: 52.0000%; --w: 90.2274%; --h: 6.5333%; --fill: var(--mint); --stroke: 0.0937cqw; --radius: 0.3308cqw"></div>
+        <div class="shape text-box" style="--x: 5.1751%; --y: 52.2000%; --w: 89.6274%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.0834cqw; font-weight: 700">Causal scaled dot-product attention</p></div>
+        <div class="shape text-box" style="--x: 7.1252%; --y: 59.7333%; --w: 85.7273%; --h: 11.0667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.0834cqw; text-align: left">The causal mask prevents access to future tokens. Head size is explicitly configured: 16 × 256 = 4,096, not 3,072.</p></div>
+        <div class="shape text-box" style="--x: 7.1252%; --y: 72.4000%; --w: 85.7273%; --h: 10.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.3959cqw; font-weight: 700">Attention = Softmax(Q̃K̃ᵀ / √256 + M) V</p></div>
+      </article>
+
+      <!-- Slide 6: 04 — Rotary positional embedding -->
+      <article class="slide" id="slide-6" aria-labelledby="slide-6-title">
+        <div class="shape text-box" style="--x: 3.0001%; --y: 2.4000%; --w: 93.9775%; --h: 7.7333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><h2 id="slide-6-title" style="--font-size: 3.2293cqw; font-weight: 700">04 — Rotary positional embedding</h2></div>
+        <div class="shape text-box" style="--x: 3.7501%; --y: 11.0667%; --w: 92.4775%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; color: var(--muted)">RoPE rotates query and key coordinates inside attention</p></div>
+        <div class="line" aria-hidden="true" style="--x: 3.3751%; --y: 17.0667%; --length: 93.2275cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line" aria-hidden="true" style="--x: 3.3751%; --y: 93.6000%; --length: 93.2275cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 3.6001%; --y: 94.2667%; --w: 86.2523%; --h: 3.3333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.0417cqw; color: var(--muted); text-align: left">ITC · AMS | NLP   •   [1] config.json; [2] Gemma implementation</p></div>
+        <div class="shape text-box" style="--x: 91.5024%; --y: 94.1333%; --w: 4.8751%; --h: 3.4667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.1459cqw; font-weight: 700; text-align: right">06</p></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 6.0002%; --y: 26.6667%; --w: 27.5007%; --h: 16.6667%; --fill: var(--mint); --stroke: 0.0937cqw; --radius: 0.8438cqw"></div>
+        <div class="shape text-box" style="--x: 6.3002%; --y: 26.8667%; --w: 26.9007%; --h: 16.2667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.7709cqw; font-weight: 700">Q and K</p>
+          <p style="--font-size: 1.7709cqw; font-weight: 700">256 features per head</p>
+        </div>
+        <div class="line arrow" aria-hidden="true" style="--x: 33.5009%; --y: 35.0000%; --length: 2.6251cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 36.1260%; --y: 26.6667%; --w: 27.5007%; --h: 16.6667%; --fill: var(--lavender); --stroke: 0.0937cqw; --radius: 0.8438cqw"></div>
+        <div class="shape text-box" style="--x: 36.4260%; --y: 26.8667%; --w: 26.9007%; --h: 16.2667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.7709cqw; font-weight: 700">Rotate by position</p>
+          <p style="--font-size: 1.7709cqw; font-weight: 700">RoPE</p>
+        </div>
+        <div class="line arrow" aria-hidden="true" style="--x: 63.6267%; --y: 35.0000%; --length: 2.6251cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 66.2518%; --y: 26.6667%; --w: 27.5007%; --h: 16.6667%; --fill: var(--mint); --stroke: 0.0937cqw; --radius: 0.8438cqw"></div>
+        <div class="shape text-box" style="--x: 66.5518%; --y: 26.8667%; --w: 26.9007%; --h: 16.2667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.7709cqw; font-weight: 700">Q̃ and K̃</p>
+          <p style="--font-size: 1.7709cqw; font-weight: 700">position-aware vectors</p>
+        </div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 4.8751%; --y: 52.0000%; --w: 90.2274%; --h: 35.3333%; --fill: var(--paper); --stroke: 0.0937cqw; --radius: 1.7888cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 4.8751%; --y: 52.0000%; --w: 90.2274%; --h: 6.5333%; --fill: var(--mint); --stroke: 0.0937cqw; --radius: 0.3308cqw"></div>
+        <div class="shape text-box" style="--x: 5.1751%; --y: 52.2000%; --w: 89.6274%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.0834cqw; font-weight: 700">Position information without X + P</p></div>
+        <div class="shape text-box" style="--x: 7.1252%; --y: 59.7333%; --w: 85.7273%; --h: 11.0667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.0834cqw; text-align: left">The rotation angle depends on token position p and frequency index i. RoPE base = 10,000; configured maximum positions = 8,192.</p></div>
+        <div class="shape text-box" style="--x: 7.1252%; --y: 72.4000%; --w: 85.7273%; --h: 10.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.3959cqw; font-weight: 700">θₚ,ᵢ = p × 10,000^(−2i/256)</p></div>
+      </article>
+
+      <!-- Slide 7: 05 — RMS normalization -->
+      <article class="slide" id="slide-7" aria-labelledby="slide-7-title">
+        <div class="shape text-box" style="--x: 3.0001%; --y: 2.4000%; --w: 93.9775%; --h: 7.7333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><h2 id="slide-7-title" style="--font-size: 3.2293cqw; font-weight: 700">05 — RMS normalization</h2></div>
+        <div class="shape text-box" style="--x: 3.7501%; --y: 11.0667%; --w: 92.4775%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; color: var(--muted)">Control numerical scale before attention and FFN</p></div>
+        <div class="line" aria-hidden="true" style="--x: 3.3751%; --y: 17.0667%; --length: 93.2275cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line" aria-hidden="true" style="--x: 3.3751%; --y: 93.6000%; --length: 93.2275cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 3.6001%; --y: 94.2667%; --w: 86.2523%; --h: 3.3333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.0417cqw; color: var(--muted); text-align: left">ITC · AMS | NLP   •   [1] config.json; [2] Gemma implementation</p></div>
+        <div class="shape text-box" style="--x: 91.5024%; --y: 94.1333%; --w: 4.8751%; --h: 3.4667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.1459cqw; font-weight: 700; text-align: right">07</p></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 6.0002%; --y: 26.6667%; --w: 27.5007%; --h: 16.6667%; --fill: var(--gray); --stroke: 0.0937cqw; --radius: 0.8438cqw"></div>
+        <div class="shape text-box" style="--x: 6.3002%; --y: 26.8667%; --w: 26.9007%; --h: 16.2667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.7709cqw; font-weight: 700">Hidden vector x</p>
+          <p style="--font-size: 1.7709cqw; font-weight: 700">3,072 features</p>
+        </div>
+        <div class="line arrow" aria-hidden="true" style="--x: 33.5009%; --y: 35.0000%; --length: 2.6251cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 36.1260%; --y: 26.6667%; --w: 27.5007%; --h: 16.6667%; --fill: var(--lavender); --stroke: 0.0937cqw; --radius: 0.8438cqw"></div>
+        <div class="shape text-box" style="--x: 36.4260%; --y: 26.8667%; --w: 26.9007%; --h: 16.2667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.7709cqw; font-weight: 700">Divide by RMS</p>
+          <p style="--font-size: 1.7709cqw; font-weight: 700">√(mean(x²) + ε)</p>
+        </div>
+        <div class="line arrow" aria-hidden="true" style="--x: 63.6267%; --y: 35.0000%; --length: 2.6251cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 66.2518%; --y: 26.6667%; --w: 27.5007%; --h: 16.6667%; --fill: var(--lavender); --stroke: 0.0937cqw; --radius: 0.8438cqw"></div>
+        <div class="shape text-box" style="--x: 66.5518%; --y: 26.8667%; --w: 26.9007%; --h: 16.2667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.7709cqw; font-weight: 700">Learned scale</p>
+          <p style="--font-size: 1.7709cqw; font-weight: 700">⊙ (1 + w)</p>
+        </div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 4.8751%; --y: 52.0000%; --w: 90.2274%; --h: 35.3333%; --fill: var(--paper); --stroke: 0.0937cqw; --radius: 1.7888cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 4.8751%; --y: 52.0000%; --w: 90.2274%; --h: 6.5333%; --fill: var(--lavender); --stroke: 0.0937cqw; --radius: 0.3308cqw"></div>
+        <div class="shape text-box" style="--x: 5.1751%; --y: 52.2000%; --w: 89.6274%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.0834cqw; font-weight: 700">RMSNorm</p></div>
+        <div class="shape text-box" style="--x: 7.1252%; --y: 59.7333%; --w: 85.7273%; --h: 11.0667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.0834cqw; text-align: left">Unlike LayerNorm, RMSNorm does not subtract the mean. Gemma uses ε = 10⁻⁶ and a learned scale. There are two norms per block and one final norm.</p></div>
+        <div class="shape text-box" style="--x: 7.1252%; --y: 72.4000%; --w: 85.7273%; --h: 10.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.3959cqw; font-weight: 700">RMSNorm(x) = x / √(mean(x²) + ε) ⊙ (1 + w)</p></div>
+      </article>
+
+      <!-- Slide 8: 06 — Feed-forward network and gate -->
+      <article class="slide" id="slide-8" aria-labelledby="slide-8-title">
+        <div class="shape text-box" style="--x: 3.0001%; --y: 2.4000%; --w: 93.9775%; --h: 7.7333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><h2 id="slide-8-title" style="--font-size: 3.2293cqw; font-weight: 700">06 — Feed-forward network and gate</h2></div>
+        <div class="shape text-box" style="--x: 3.7501%; --y: 11.0667%; --w: 92.4775%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; color: var(--muted)">GeGLU: GELU-gated feature transformation</p></div>
+        <div class="line" aria-hidden="true" style="--x: 3.3751%; --y: 17.0667%; --length: 93.2275cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line" aria-hidden="true" style="--x: 3.3751%; --y: 93.6000%; --length: 93.2275cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 3.6001%; --y: 94.2667%; --w: 86.2523%; --h: 3.3333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.0417cqw; color: var(--muted); text-align: left">ITC · AMS | NLP   •   [1] config.json; [2] Gemma implementation</p></div>
+        <div class="shape text-box" style="--x: 91.5024%; --y: 94.1333%; --w: 4.8751%; --h: 3.4667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.1459cqw; font-weight: 700; text-align: right">08</p></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 5.6251%; --y: 32.8000%; --w: 12.3753%; --h: 10.6667%; --fill: var(--gray); --stroke: 0.0937cqw; --radius: 0.5400cqw"></div>
+        <div class="shape text-box" style="--x: 5.9252%; --y: 33.0000%; --w: 11.7753%; --h: 10.2667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.8750cqw; font-weight: 700">Input x</p>
+          <p style="--font-size: 1.8750cqw; font-weight: 700">3,072</p>
+        </div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 23.2506%; --y: 22.9333%; --w: 19.8755%; --h: 11.3333%; --fill: var(--yellow); --stroke: 0.0937cqw; --radius: 0.5738cqw"></div>
+        <div class="shape text-box" style="--x: 23.5506%; --y: 23.1333%; --w: 19.2755%; --h: 10.9333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.8750cqw; font-weight: 700">Gate projection + GELU</p>
+          <p style="--font-size: 1.8750cqw; font-weight: 700">24,576</p>
+        </div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 23.2506%; --y: 40.0000%; --w: 19.8755%; --h: 11.3333%; --fill: var(--yellow); --stroke: 0.0937cqw; --radius: 0.5738cqw"></div>
+        <div class="shape text-box" style="--x: 23.5506%; --y: 40.2000%; --w: 19.2755%; --h: 10.9333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.8750cqw; font-weight: 700">Up projection</p>
+          <p style="--font-size: 1.8750cqw; font-weight: 700">24,576</p>
+        </div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 48.0013%; --y: 32.8000%; --w: 10.8753%; --h: 10.6667%; --fill: var(--peach); --stroke: 0.0937cqw; --radius: 0.5400cqw"></div>
+        <div class="shape text-box" style="--x: 48.3013%; --y: 33.0000%; --w: 10.2753%; --h: 10.2667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.8750cqw; font-weight: 700">⊙</p>
+          <p style="--font-size: 1.8750cqw; font-weight: 700">Multiply</p>
+        </div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 63.3767%; --y: 32.8000%; --w: 29.6258%; --h: 10.6667%; --fill: var(--yellow); --stroke: 0.0937cqw; --radius: 0.5400cqw"></div>
+        <div class="shape text-box" style="--x: 63.6767%; --y: 33.0000%; --w: 29.0258%; --h: 10.2667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.8750cqw; font-weight: 700">Down projection</p>
+          <p style="--font-size: 1.8750cqw; font-weight: 700">24,576 → 3,072</p>
+        </div>
+        <div class="line arrow" aria-hidden="true" style="--x: 18.0005%; --y: 38.1333%; --length: 7.5048cqw; --angle: -45.607deg; --stroke: 0.1302cqw"></div>
+        <div class="line arrow" aria-hidden="true" style="--x: 18.0005%; --y: 38.1333%; --length: 6.7469cqw; --angle: 38.908deg; --stroke: 0.1302cqw"></div>
+        <div class="line arrow" aria-hidden="true" style="--x: 43.1261%; --y: 28.6000%; --length: 7.2474cqw; --angle: 47.726deg; --stroke: 0.1302cqw"></div>
+        <div class="line arrow" aria-hidden="true" style="--x: 43.1261%; --y: 45.6667%; --length: 6.4594cqw; --angle: -40.998deg; --stroke: 0.1302cqw"></div>
+        <div class="line arrow" aria-hidden="true" style="--x: 58.8766%; --y: 38.1333%; --length: 4.5001cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 4.8751%; --y: 52.0000%; --w: 90.2274%; --h: 35.3333%; --fill: var(--paper); --stroke: 0.0937cqw; --radius: 1.7888cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 4.8751%; --y: 52.0000%; --w: 90.2274%; --h: 6.5333%; --fill: var(--yellow); --stroke: 0.0937cqw; --radius: 0.3308cqw"></div>
+        <div class="shape text-box" style="--x: 5.1751%; --y: 52.2000%; --w: 89.6274%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.0834cqw; font-weight: 700">Three learned projection matrices</p></div>
+        <div class="shape text-box" style="--x: 7.1252%; --y: 59.7333%; --w: 85.7273%; --h: 11.0667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.0834cqw; text-align: left">The gate modulates features through element-wise multiplication. The intermediate dimension is eight times the hidden dimension.</p></div>
+        <div class="shape text-box" style="--x: 7.1252%; --y: 72.4000%; --w: 85.7273%; --h: 10.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.3959cqw; font-weight: 700">FFN(x) = Wd [GELU(Wg x) ⊙ Wu x]</p></div>
+      </article>
+
+      <!-- Slide 9: 07 — Output layer -->
+      <article class="slide" id="slide-9" aria-labelledby="slide-9-title">
+        <div class="shape text-box" style="--x: 3.0001%; --y: 2.4000%; --w: 93.9775%; --h: 7.7333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><h2 id="slide-9-title" style="--font-size: 3.2293cqw; font-weight: 700">07 — Output layer</h2></div>
+        <div class="shape text-box" style="--x: 3.7501%; --y: 11.0667%; --w: 92.4775%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; color: var(--muted)">Predict the next token using the shared embedding matrix</p></div>
+        <div class="line" aria-hidden="true" style="--x: 3.3751%; --y: 17.0667%; --length: 93.2275cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line" aria-hidden="true" style="--x: 3.3751%; --y: 93.6000%; --length: 93.2275cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 3.6001%; --y: 94.2667%; --w: 86.2523%; --h: 3.3333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.0417cqw; color: var(--muted); text-align: left">ITC · AMS | NLP   •   [1] config.json; [2] Gemma implementation</p></div>
+        <div class="shape text-box" style="--x: 91.5024%; --y: 94.1333%; --w: 4.8751%; --h: 3.4667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.1459cqw; font-weight: 700; text-align: right">09</p></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 6.0002%; --y: 26.6667%; --w: 19.9693%; --h: 17.3333%; --fill: var(--gray); --stroke: 0.0937cqw; --radius: 0.8775cqw"></div>
+        <div class="shape text-box" style="--x: 6.3002%; --y: 26.8667%; --w: 19.3693%; --h: 16.9333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.7709cqw; font-weight: 700">Final hidden state</p>
+          <p style="--font-size: 1.7709cqw; font-weight: 700">3,072</p>
+        </div>
+        <div class="line arrow" aria-hidden="true" style="--x: 25.9694%; --y: 35.3333%; --length: 2.6251cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 28.5945%; --y: 26.6667%; --w: 19.9693%; --h: 17.3333%; --fill: var(--lavender); --stroke: 0.0937cqw; --radius: 0.8775cqw"></div>
+        <div class="shape text-box" style="--x: 28.8945%; --y: 26.8667%; --w: 19.3693%; --h: 16.9333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; font-weight: 700">Final RMSNorm</p></div>
+        <div class="line arrow" aria-hidden="true" style="--x: 48.5638%; --y: 35.3333%; --length: 2.6251cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 51.1889%; --y: 26.6667%; --w: 19.9693%; --h: 17.3333%; --fill: var(--peach); --stroke: 0.0937cqw; --radius: 0.8775cqw"></div>
+        <div class="shape text-box" style="--x: 51.4889%; --y: 26.8667%; --w: 19.3693%; --h: 16.9333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.7709cqw; font-weight: 700">Tied LM head E</p>
+          <p style="--font-size: 1.7709cqw; font-weight: 700">256,000 × 3,072</p>
+        </div>
+        <div class="line arrow" aria-hidden="true" style="--x: 71.1581%; --y: 35.3333%; --length: 2.6251cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 73.7832%; --y: 26.6667%; --w: 19.9693%; --h: 17.3333%; --fill: var(--mint); --stroke: 0.0937cqw; --radius: 0.8775cqw"></div>
+        <div class="shape text-box" style="--x: 74.0832%; --y: 26.8667%; --w: 19.3693%; --h: 16.9333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.7709cqw; font-weight: 700">Logits + softmax</p>
+          <p style="--font-size: 1.7709cqw; font-weight: 700">256,000 scores</p>
+        </div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 4.8751%; --y: 52.0000%; --w: 90.2274%; --h: 35.3333%; --fill: var(--paper); --stroke: 0.0937cqw; --radius: 1.7888cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 4.8751%; --y: 52.0000%; --w: 90.2274%; --h: 6.5333%; --fill: var(--peach); --stroke: 0.0937cqw; --radius: 0.3308cqw"></div>
+        <div class="shape text-box" style="--x: 5.1751%; --y: 52.2000%; --w: 89.6274%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.0834cqw; font-weight: 700">Weight tying</p></div>
+        <div class="shape text-box" style="--x: 7.1252%; --y: 59.7333%; --w: 85.7273%; --h: 11.0667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.0834cqw; text-align: left">The same matrix is used for input embeddings and output projection. Softmax converts logits into a probability distribution during prediction.</p></div>
+        <div class="shape text-box" style="--x: 7.1252%; --y: 72.4000%; --w: 85.7273%; --h: 10.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.3959cqw; font-weight: 700">z = E h    •    P(next token) = Softmax(z)</p></div>
+      </article>
+
+      <!-- Slide 10: 08 — Total parameter count -->
+      <article class="slide" id="slide-10" aria-labelledby="slide-10-title">
+        <div class="shape text-box" style="--x: 3.0001%; --y: 2.4000%; --w: 93.9775%; --h: 7.7333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><h2 id="slide-10-title" style="--font-size: 3.2293cqw; font-weight: 700">08 — Total parameter count</h2></div>
+        <div class="shape text-box" style="--x: 3.7501%; --y: 11.0667%; --w: 92.4775%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; color: var(--muted)">Calculated from the official dimensions and bias-free projections</p></div>
+        <div class="line" aria-hidden="true" style="--x: 3.3751%; --y: 17.0667%; --length: 93.2275cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line" aria-hidden="true" style="--x: 3.3751%; --y: 93.6000%; --length: 93.2275cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 3.6001%; --y: 94.2667%; --w: 86.2523%; --h: 3.3333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.0417cqw; color: var(--muted); text-align: left">ITC · AMS | NLP   •   [1] config.json; [2] Gemma code; arithmetic calculation</p></div>
+        <div class="shape text-box" style="--x: 91.5024%; --y: 94.1333%; --w: 4.8751%; --h: 3.4667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.1459cqw; font-weight: 700; text-align: right">10</p></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 5.2501%; --y: 20.6667%; --w: 89.4774%; --h: 60.0000%; --fill: var(--paper); --stroke: 0.0937cqw; --radius: 3.0376cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 5.2501%; --y: 20.6667%; --w: 89.4774%; --h: 6.5333%; --fill: var(--lavender); --stroke: 0.0937cqw; --radius: 0.3308cqw"></div>
+        <div class="shape text-box" style="--x: 5.5501%; --y: 20.8667%; --w: 88.8774%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.0834cqw; font-weight: 700">Parameter calculation</p></div>
+        <div class="shape text-box" style="--x: 7.5002%; --y: 28.5333%; --w: 47.5873%; --h: 7.8667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; text-align: left">Embedding: 256,000 × 3,072</p></div>
+        <div class="shape text-box" style="--x: 55.0875%; --y: 28.5333%; --w: 37.3900%; --h: 7.8667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; font-weight: 700; text-align: right">786,432,000</p></div>
+        <div class="line" aria-hidden="true" style="--x: 7.5002%; --y: 36.4000%; --length: 84.9773cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 7.5002%; --y: 36.4000%; --w: 47.5873%; --h: 7.8667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; text-align: left">Attention / block: 4 × 3,072 × 4,096</p></div>
+        <div class="shape text-box" style="--x: 55.0875%; --y: 36.4000%; --w: 37.3900%; --h: 7.8667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; font-weight: 700; text-align: right">50,331,648</p></div>
+        <div class="line" aria-hidden="true" style="--x: 7.5002%; --y: 44.2667%; --length: 84.9773cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 7.5002%; --y: 44.2667%; --w: 47.5873%; --h: 7.8667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; text-align: left">FFN / block: 3 × 3,072 × 24,576</p></div>
+        <div class="shape text-box" style="--x: 55.0875%; --y: 44.2667%; --w: 37.3900%; --h: 7.8667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; font-weight: 700; text-align: right">226,492,416</p></div>
+        <div class="line" aria-hidden="true" style="--x: 7.5002%; --y: 52.1333%; --length: 84.9773cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 7.5002%; --y: 52.1333%; --w: 47.5873%; --h: 7.8667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; text-align: left">RMSNorm / block: 2 × 3,072</p></div>
+        <div class="shape text-box" style="--x: 55.0875%; --y: 52.1333%; --w: 37.3900%; --h: 7.8667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; font-weight: 700; text-align: right">6,144</p></div>
+        <div class="line" aria-hidden="true" style="--x: 7.5002%; --y: 60.0000%; --length: 84.9773cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 7.5002%; --y: 60.0000%; --w: 47.5873%; --h: 7.8667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; text-align: left">All blocks: 28 × 276,830,208</p></div>
+        <div class="shape text-box" style="--x: 55.0875%; --y: 60.0000%; --w: 37.3900%; --h: 7.8667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; font-weight: 700; text-align: right">7,751,245,824</p></div>
+        <div class="line" aria-hidden="true" style="--x: 7.5002%; --y: 67.8667%; --length: 84.9773cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 7.5002%; --y: 67.8667%; --w: 47.5873%; --h: 7.8667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; text-align: left">Final RMSNorm; tied output adds no weights</p></div>
+        <div class="shape text-box" style="--x: 55.0875%; --y: 67.8667%; --w: 37.3900%; --h: 7.8667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; font-weight: 700; text-align: right">3,072</p></div>
+        <div class="line" aria-hidden="true" style="--x: 7.5002%; --y: 75.7333%; --length: 84.9773cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 7.5002%; --y: 82.5333%; --w: 84.9773%; --h: 8.2667%; --fill: var(--peach); --stroke: 0.0937cqw; --radius: 0.4185cqw"></div>
+        <div class="shape text-box" style="--x: 7.8002%; --y: 82.7333%; --w: 84.3772%; --h: 7.8667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.6042cqw; font-weight: 700">TOTAL = 8,537,680,896  ≈  8.54B</p></div>
+      </article>
+
+      <!-- Slide 11: Architecture summary -->
+      <article class="slide" id="slide-11" aria-labelledby="slide-11-title">
+        <div class="shape text-box" style="--x: 3.0001%; --y: 2.4000%; --w: 93.9775%; --h: 7.7333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><h2 id="slide-11-title" style="--font-size: 3.2293cqw; font-weight: 700">Architecture summary</h2></div>
+        <div class="shape text-box" style="--x: 3.7501%; --y: 11.0667%; --w: 92.4775%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; color: var(--muted)">What to remember for the presentation</p></div>
+        <div class="line" aria-hidden="true" style="--x: 3.3751%; --y: 17.0667%; --length: 93.2275cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line" aria-hidden="true" style="--x: 3.3751%; --y: 93.6000%; --length: 93.2275cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 3.6001%; --y: 94.2667%; --w: 86.2523%; --h: 3.3333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.0417cqw; color: var(--muted); text-align: left">ITC · AMS | NLP   •   [1] config.json; [2] Gemma implementation; derived arithmetic</p></div>
+        <div class="shape text-box" style="--x: 91.5024%; --y: 94.1333%; --w: 4.8751%; --h: 3.4667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.1459cqw; font-weight: 700; text-align: right">11</p></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 6.0002%; --y: 26.6667%; --w: 15.4504%; --h: 17.3333%; --fill: var(--gray); --stroke: 0.0937cqw; --radius: 0.8775cqw"></div>
+        <div class="shape text-box" style="--x: 6.3002%; --y: 26.8667%; --w: 14.8504%; --h: 16.9333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.7709cqw; font-weight: 700">Vocabulary</p>
+          <p style="--font-size: 1.7709cqw; font-weight: 700">256,000</p>
+        </div>
+        <div class="line arrow" aria-hidden="true" style="--x: 21.4506%; --y: 35.3333%; --length: 2.6251cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 24.0756%; --y: 26.6667%; --w: 15.4504%; --h: 17.3333%; --fill: var(--peach); --stroke: 0.0937cqw; --radius: 0.8775cqw"></div>
+        <div class="shape text-box" style="--x: 24.3756%; --y: 26.8667%; --w: 14.8504%; --h: 16.9333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.7709cqw; font-weight: 700">Embedding</p>
+          <p style="--font-size: 1.7709cqw; font-weight: 700">3,072</p>
+        </div>
+        <div class="line arrow" aria-hidden="true" style="--x: 39.5261%; --y: 35.3333%; --length: 2.6251cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 42.1511%; --y: 26.6667%; --w: 15.4504%; --h: 17.3333%; --fill: var(--mint); --stroke: 0.0937cqw; --radius: 0.8775cqw"></div>
+        <div class="shape text-box" style="--x: 42.4511%; --y: 26.8667%; --w: 14.8504%; --h: 16.9333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.7709cqw; font-weight: 700">Decoder × 28</p>
+          <p style="--font-size: 1.7709cqw; font-weight: 700">MHA + RoPE</p>
+        </div>
+        <div class="line arrow" aria-hidden="true" style="--x: 57.6015%; --y: 35.3333%; --length: 2.6251cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 60.2266%; --y: 26.6667%; --w: 15.4504%; --h: 17.3333%; --fill: var(--yellow); --stroke: 0.0937cqw; --radius: 0.8775cqw"></div>
+        <div class="shape text-box" style="--x: 60.5266%; --y: 26.8667%; --w: 14.8504%; --h: 16.9333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.7709cqw; font-weight: 700">RMSNorm</p>
+          <p style="--font-size: 1.7709cqw; font-weight: 700">GeGLU FFN</p>
+        </div>
+        <div class="line arrow" aria-hidden="true" style="--x: 75.6770%; --y: 35.3333%; --length: 2.6251cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 78.3021%; --y: 26.6667%; --w: 15.4504%; --h: 17.3333%; --fill: var(--peach); --stroke: 0.0937cqw; --radius: 0.8775cqw"></div>
+        <div class="shape text-box" style="--x: 78.6021%; --y: 26.8667%; --w: 14.8504%; --h: 16.9333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw">
+          <p style="--font-size: 1.7709cqw; font-weight: 700">Tied output</p>
+          <p style="--font-size: 1.7709cqw; font-weight: 700">256,000</p>
+        </div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 4.8751%; --y: 52.0000%; --w: 90.2274%; --h: 35.3333%; --fill: var(--paper); --stroke: 0.0937cqw; --radius: 1.7888cqw"></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 4.8751%; --y: 52.0000%; --w: 90.2274%; --h: 6.5333%; --fill: var(--lavender); --stroke: 0.0937cqw; --radius: 0.3308cqw"></div>
+        <div class="shape text-box" style="--x: 5.1751%; --y: 52.2000%; --w: 89.6274%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.0834cqw; font-weight: 700">Key takeaway</p></div>
+        <div class="shape text-box" style="--x: 7.1252%; --y: 59.7333%; --w: 85.7273%; --h: 11.0667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.0834cqw; text-align: left">SeaLLM is a dense decoder-only Transformer. Attention gathers context, the gated FFN transforms features, and the tied output head scores the vocabulary.</p></div>
+        <div class="shape text-box" style="--x: 7.1252%; --y: 72.4000%; --w: 85.7273%; --h: 10.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.3959cqw; font-weight: 700">8.54 billion calculated unique parameters</p></div>
+      </article>
+
+      <!-- Slide 12: References &amp; verification -->
+      <article class="slide" id="slide-12" aria-labelledby="slide-12-title">
+        <div class="shape text-box" style="--x: 3.0001%; --y: 2.4000%; --w: 93.9775%; --h: 7.7333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><h2 id="slide-12-title" style="--font-size: 3.2293cqw; font-weight: 700">References &amp; verification</h2></div>
+        <div class="shape text-box" style="--x: 3.7501%; --y: 11.0667%; --w: 92.4775%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; color: var(--muted)">Sources for the architectural measurements</p></div>
+        <div class="line" aria-hidden="true" style="--x: 3.3751%; --y: 17.0667%; --length: 93.2275cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line" aria-hidden="true" style="--x: 3.3751%; --y: 93.6000%; --length: 93.2275cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape text-box" style="--x: 3.6001%; --y: 94.2667%; --w: 86.2523%; --h: 3.3333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.0417cqw; color: var(--muted); text-align: left">ITC · AMS | NLP   •   Source links and verification status</p></div>
+        <div class="shape text-box" style="--x: 91.5024%; --y: 94.1333%; --w: 4.8751%; --h: 3.4667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.1459cqw; font-weight: 700; text-align: right">12</p></div>
+        <div class="shape text-box" style="--x: 5.6251%; --y: 20.9333%; --w: 88.5024%; --h: 4.2667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.0834cqw; font-weight: 700; text-align: left">[1] Official SeaLLM configuration</p></div>
+        <div class="shape text-box" style="--x: 5.6251%; --y: 25.6000%; --w: 88.5024%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.5625cqw; color: var(--muted); text-align: left"><a href="https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5/blob/main/config.json">https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5/blob/main/config.json</a></p></div>
+        <div class="shape text-box" style="--x: 5.6251%; --y: 33.4667%; --w: 88.5024%; --h: 4.2667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.0834cqw; font-weight: 700; text-align: left">[2] Gemma modeling implementation</p></div>
+        <div class="shape text-box" style="--x: 5.6251%; --y: 38.1333%; --w: 88.5024%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.5625cqw; color: var(--muted); text-align: left"><a href="https://github.com/huggingface/transformers/blob/v4.40.0/src/transformers/models/gemma/modeling_gemma.py">https://github.com/huggingface/transformers/blob/v4.40.0/src/transformers/models/gemma/modeling_gemma.py</a></p></div>
+        <div class="shape text-box" style="--x: 5.6251%; --y: 46.0000%; --w: 88.5024%; --h: 4.2667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.0834cqw; font-weight: 700; text-align: left">[3] Model card</p></div>
+        <div class="shape text-box" style="--x: 5.6251%; --y: 50.6667%; --w: 88.5024%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.5625cqw; color: var(--muted); text-align: left"><a href="https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5">https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5</a></p></div>
+        <div class="shape text-box" style="--x: 5.6251%; --y: 58.5333%; --w: 88.5024%; --h: 4.2667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.0834cqw; font-weight: 700; text-align: left">[4] Gemma technical report</p></div>
+        <div class="shape text-box" style="--x: 5.6251%; --y: 63.2000%; --w: 88.5024%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.5625cqw; color: var(--muted); text-align: left"><a href="https://arxiv.org/abs/2403.08295">https://arxiv.org/abs/2403.08295</a></p></div>
+        <div class="shape shadow" aria-hidden="true" style="--x: 5.6251%; --y: 75.0667%; --w: 88.5024%; --h: 13.7333%; --fill: var(--gray); --stroke: 0.0937cqw; --radius: 0.6953cqw"></div>
+        <div class="shape text-box" style="--x: 5.9252%; --y: 75.2667%; --w: 87.9023%; --h: 13.3333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.8750cqw">Parameter count is derived from configuration and code; independent model execution is not claimed. All diagrams are explanatory.</p></div>
+      </article>
+    </div>
+    <nav class="slide-controls" aria-label="Slide controls" hidden>
+      <button id="previous" type="button">Previous</button>
+      <label class="slide-picker">
+        <span class="sr-only">Go to slide</span>
+        <select id="slide-picker">
+        <option value="slide-1">1. SeaLLM-7B-v2.5</option>
+        <option value="slide-2">2. Complete model architecture</option>
+        <option value="slide-3">3. 01 — Vocabulary and embedding</option>
+        <option value="slide-4">4. 02 — Decoder blocks</option>
+        <option value="slide-5">5. 03 — Multi-head attention</option>
+        <option value="slide-6">6. 04 — Rotary positional embedding</option>
+        <option value="slide-7">7. 05 — RMS normalization</option>
+        <option value="slide-8">8. 06 — Feed-forward network and gate</option>
+        <option value="slide-9">9. 07 — Output layer</option>
+        <option value="slide-10">10. 08 — Total parameter count</option>
+        <option value="slide-11">11. Architecture summary</option>
+        <option value="slide-12">12. References &amp; verification</option>
+        </select>
+      </label>
+      <button id="next" type="button">Next</button>
+      <span class="sr-only" id="slide-status" role="status"></span>
+    </nav>
+  </main>
+</body>
+</html>

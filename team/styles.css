@@ -155,6 +155,85 @@ button:disabled { cursor: default; opacity: 0.5; }
 .slide-picker { flex: 1; min-width: 0; }
 .slide-picker select { width: 100%; text-overflow: ellipsis; }
 
+.flow-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.85rem;
+  width: min(100%, 58rem);
+  margin: 0.75rem auto 0;
+  color: var(--ink);
+}
+
+.flow-controls p {
+  flex: 1 1 18rem;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.flow-counter {
+  border-radius: 0.3rem;
+  padding: 0.4rem 0.6rem;
+  background: var(--lavender);
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage:has(.flow-controls:not([hidden])) .slide-frame {
+  width: min(100%, 1440px, calc((100dvh - 11rem) * 1.777778));
+}
+
+.stage:fullscreen:has(.flow-controls:not([hidden])) .slide-frame {
+  width: min(100%, calc((100dvh - 9rem) * 1.777778));
+}
+
+.stage:fullscreen .flow-controls {
+  color: var(--paper);
+  margin-top: 0;
+}
+
+.stage:fullscreen .flow-counter { color: var(--ink); }
+
+#slide-2 { --flow-accent: #146988; }
+
+.shape.flow-active {
+  outline: max(1px, 0.24cqw) solid var(--flow-accent);
+  outline-offset: max(0.5px, 0.1cqw);
+}
+
+.line.flow-active { background: var(--flow-accent); }
+
+.line.flow-active::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: 1;
+  width: max(3px, 0.64cqw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--flow-accent);
+  animation: trace-arrow var(--flow-duration) ease-out both;
+  content: "";
+}
+
+.flow-paused .line.flow-active::before { animation-play-state: paused; }
+
+@keyframes trace-arrow {
+  to { left: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line.flow-active::before { animation: none; }
+}
+
+@media (max-width: 540px) {
+  .flow-controls p { order: 1; flex-basis: 100%; text-align: center; }
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

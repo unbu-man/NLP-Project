@@ -76,44 +76,44 @@
         <div class="shape text-box" style="--x: 4.6501%; --y: 76.8000%; --w: 11.8023%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; text-align: left">Gate</p></div>
         <div class="shape text-box" style="--x: 16.4524%; --y: 76.8000%; --w: 9.2732%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.7709cqw; font-weight: 700; text-align: right">GeGLU</p></div>
         <div class="line" aria-hidden="true" style="--x: 4.6501%; --y: 82.9333%; --length: 21.0756cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
-        <div class="shape shadow" aria-hidden="true" style="--x: 31.8758%; --y: 83.4667%; --w: 18.6005%; --h: 5.0667%; --fill: var(--gray); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
+        <div class="shape shadow" data-flow="tokens" aria-hidden="true" style="--x: 31.8758%; --y: 83.4667%; --w: 18.6005%; --h: 5.0667%; --fill: var(--gray); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
         <div class="shape text-box" style="--x: 32.1759%; --y: 83.6667%; --w: 18.0005%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.5625cqw">Token IDs: t₁ … tₙ</p></div>
-        <div class="shape shadow" aria-hidden="true" style="--x: 31.8758%; --y: 76.2667%; --w: 18.6005%; --h: 5.0667%; --fill: var(--peach); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
+        <div class="shape shadow" data-flow="embedding" aria-hidden="true" style="--x: 31.8758%; --y: 76.2667%; --w: 18.6005%; --h: 5.0667%; --fill: var(--peach); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
         <div class="shape text-box" style="--x: 32.1759%; --y: 76.4667%; --w: 18.0005%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.5625cqw">Embedding × √3,072</p></div>
-        <div class="line arrow" aria-hidden="true" style="--x: 41.1011%; --y: 83.4667%; --length: 1.2000cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
-        <div class="shape shadow" aria-hidden="true" style="--x: 28.9508%; --y: 35.7333%; --w: 26.8507%; --h: 38.0000%; --fill: var(--paper); --stroke: 0.0937cqw; --radius: 1.9238cqw"></div>
+        <div class="line arrow" data-flow="to-embedding" aria-hidden="true" style="--x: 41.1011%; --y: 83.4667%; --length: 1.2000cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" data-flow="decoder" aria-hidden="true" style="--x: 28.9508%; --y: 35.7333%; --w: 26.8507%; --h: 38.0000%; --fill: var(--paper); --stroke: 0.0937cqw; --radius: 1.9238cqw"></div>
         <div class="shape text-box" style="--x: 29.6258%; --y: 36.0000%; --w: 25.5007%; --h: 3.6000%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.3542cqw; font-weight: 700">Decoder block × 28</p></div>
-        <div class="shape shadow" aria-hidden="true" style="--x: 30.6008%; --y: 65.4667%; --w: 18.1505%; --h: 5.0667%; --fill: var(--lavender); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
+        <div class="shape shadow" data-flow="norm-attention" aria-hidden="true" style="--x: 30.6008%; --y: 65.4667%; --w: 18.1505%; --h: 5.0667%; --fill: var(--lavender); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
         <div class="shape text-box" style="--x: 30.9008%; --y: 65.6667%; --w: 17.5505%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.4584cqw; font-weight: 700">RMSNorm</p></div>
-        <div class="shape shadow" aria-hidden="true" style="--x: 30.6008%; --y: 57.6000%; --w: 18.1505%; --h: 5.0667%; --fill: var(--mint); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
+        <div class="shape shadow" data-flow="attention" aria-hidden="true" style="--x: 30.6008%; --y: 57.6000%; --w: 18.1505%; --h: 5.0667%; --fill: var(--mint); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
         <div class="shape text-box" style="--x: 30.9008%; --y: 57.8000%; --w: 17.5505%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.4584cqw; font-weight: 700">MHA (RoPE on Q, K)</p></div>
-        <div class="shape shadow" aria-hidden="true" style="--x: 30.6008%; --y: 49.7333%; --w: 18.1505%; --h: 5.0667%; --fill: var(--lavender); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
+        <div class="shape shadow" data-flow="norm-ffn" aria-hidden="true" style="--x: 30.6008%; --y: 49.7333%; --w: 18.1505%; --h: 5.0667%; --fill: var(--lavender); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
         <div class="shape text-box" style="--x: 30.9008%; --y: 49.9333%; --w: 17.5505%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.4584cqw; font-weight: 700">RMSNorm</p></div>
-        <div class="shape shadow" aria-hidden="true" style="--x: 30.6008%; --y: 41.8667%; --w: 18.1505%; --h: 5.0667%; --fill: var(--yellow); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
+        <div class="shape shadow" data-flow="ffn" aria-hidden="true" style="--x: 30.6008%; --y: 41.8667%; --w: 18.1505%; --h: 5.0667%; --fill: var(--yellow); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
         <div class="shape text-box" style="--x: 30.9008%; --y: 42.0667%; --w: 17.5505%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.4584cqw; font-weight: 700">FFN · GeGLU gate</p></div>
-        <div class="line arrow" aria-hidden="true" style="--x: 41.1011%; --y: 76.2667%; --length: 3.2251cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
-        <div class="line arrow" aria-hidden="true" style="--x: 41.1011%; --y: 65.4667%; --length: 1.5750cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
-        <div class="line arrow" aria-hidden="true" style="--x: 41.1011%; --y: 57.6000%; --length: 1.5000cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
-        <div class="line arrow" aria-hidden="true" style="--x: 41.1011%; --y: 49.7333%; --length: 1.5750cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
-        <div class="shape shadow" aria-hidden="true" style="--x: 50.9264%; --y: 52.8000%; --w: 3.1501%; --h: 3.8667%; --fill: var(--peach); --stroke: 0.0937cqw; --radius: 0.1958cqw"></div>
+        <div class="line arrow" data-flow="to-decoder" aria-hidden="true" style="--x: 41.1011%; --y: 76.2667%; --length: 3.2251cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line arrow" data-flow="to-attention" aria-hidden="true" style="--x: 41.1011%; --y: 65.4667%; --length: 1.5750cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line arrow" data-flow="to-ffn-norm" aria-hidden="true" style="--x: 41.1011%; --y: 57.6000%; --length: 1.5000cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line arrow" data-flow="to-ffn" aria-hidden="true" style="--x: 41.1011%; --y: 49.7333%; --length: 1.5750cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" data-flow="attention-add" aria-hidden="true" style="--x: 50.9264%; --y: 52.8000%; --w: 3.1501%; --h: 3.8667%; --fill: var(--peach); --stroke: 0.0937cqw; --radius: 0.1958cqw"></div>
         <div class="shape text-box" style="--x: 51.2264%; --y: 53.0000%; --w: 2.5501%; --h: 3.4667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.6667cqw; font-weight: 700">+</p></div>
-        <div class="shape shadow" aria-hidden="true" style="--x: 50.9264%; --y: 37.8667%; --w: 3.1501%; --h: 3.8667%; --fill: var(--peach); --stroke: 0.0937cqw; --radius: 0.1958cqw"></div>
+        <div class="shape shadow" data-flow="ffn-add" aria-hidden="true" style="--x: 50.9264%; --y: 37.8667%; --w: 3.1501%; --h: 3.8667%; --fill: var(--peach); --stroke: 0.0937cqw; --radius: 0.1958cqw"></div>
         <div class="shape text-box" style="--x: 51.2264%; --y: 38.0667%; --w: 2.5501%; --h: 3.4667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.6667cqw; font-weight: 700">+</p></div>
-        <div class="line" aria-hidden="true" style="--x: 48.7513%; --y: 60.1333%; --length: 3.7501cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
-        <div class="line arrow" aria-hidden="true" style="--x: 52.5014%; --y: 60.1333%; --length: 1.9501cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
-        <div class="line" aria-hidden="true" style="--x: 41.1011%; --y: 73.0667%; --length: 11.4003cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
-        <div class="line arrow" aria-hidden="true" style="--x: 52.5014%; --y: 73.0667%; --length: 9.2252cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
-        <div class="line arrow" aria-hidden="true" style="--x: 52.5014%; --y: 52.8000%; --length: 6.3002cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
-        <div class="line" aria-hidden="true" style="--x: 48.7513%; --y: 44.4000%; --length: 3.7501cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
-        <div class="line arrow" aria-hidden="true" style="--x: 52.5014%; --y: 44.4000%; --length: 1.5750cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
-        <div class="line" aria-hidden="true" style="--x: 52.5014%; --y: 40.0000%; --length: 3.2251cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
-        <div class="line" aria-hidden="true" style="--x: 52.5014%; --y: 34.2667%; --length: 11.4003cqw; --angle: 180.000deg; --stroke: 0.1302cqw"></div>
-        <div class="shape shadow" aria-hidden="true" style="--x: 31.8758%; --y: 28.1333%; --w: 18.6005%; --h: 5.0667%; --fill: var(--lavender); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
+        <div class="line" data-flow="attention-branch" aria-hidden="true" style="--x: 48.7513%; --y: 60.1333%; --length: 3.7501cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line arrow" data-flow="attention-branch" aria-hidden="true" style="--x: 52.5014%; --y: 60.1333%; --length: 1.9501cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line" data-flow="attention-residual" aria-hidden="true" style="--x: 41.1011%; --y: 73.0667%; --length: 11.4003cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line arrow" data-flow="attention-residual" aria-hidden="true" style="--x: 52.5014%; --y: 73.0667%; --length: 9.2252cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line arrow" data-flow="ffn-residual" aria-hidden="true" style="--x: 52.5014%; --y: 52.8000%; --length: 6.3002cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line" data-flow="ffn-branch" aria-hidden="true" style="--x: 48.7513%; --y: 44.4000%; --length: 3.7501cqw; --angle: 0.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line arrow" data-flow="ffn-branch" aria-hidden="true" style="--x: 52.5014%; --y: 44.4000%; --length: 1.5750cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line" data-flow="to-final-norm" aria-hidden="true" style="--x: 52.5014%; --y: 40.0000%; --length: 3.2251cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line" data-flow="to-final-norm" aria-hidden="true" style="--x: 52.5014%; --y: 34.2667%; --length: 11.4003cqw; --angle: 180.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" data-flow="final-norm" aria-hidden="true" style="--x: 31.8758%; --y: 28.1333%; --w: 18.6005%; --h: 5.0667%; --fill: var(--lavender); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
         <div class="shape text-box" style="--x: 32.1759%; --y: 28.3333%; --w: 18.0005%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.5625cqw">Final RMSNorm</p></div>
-        <div class="line arrow" aria-hidden="true" style="--x: 41.1011%; --y: 34.2667%; --length: 0.6000cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
-        <div class="shape shadow" aria-hidden="true" style="--x: 31.8758%; --y: 20.6667%; --w: 18.6005%; --h: 5.0667%; --fill: var(--peach); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
+        <div class="line arrow" data-flow="to-final-norm" aria-hidden="true" style="--x: 41.1011%; --y: 34.2667%; --length: 0.6000cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="shape shadow" data-flow="output" aria-hidden="true" style="--x: 31.8758%; --y: 20.6667%; --w: 18.6005%; --h: 5.0667%; --fill: var(--peach); --stroke: 0.0937cqw; --radius: 0.2565cqw"></div>
         <div class="shape text-box" style="--x: 32.1759%; --y: 20.8667%; --w: 18.0005%; --h: 4.6667%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 1.5625cqw">Tied LM head → logits</p></div>
-        <div class="line arrow" aria-hidden="true" style="--x: 41.1011%; --y: 28.1333%; --length: 1.3500cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
+        <div class="line arrow" data-flow="to-output" aria-hidden="true" style="--x: 41.1011%; --y: 28.1333%; --length: 1.3500cqw; --angle: -90.000deg; --stroke: 0.1302cqw"></div>
         <div class="shape shadow" aria-hidden="true" style="--x: 57.9015%; --y: 20.2667%; --w: 38.7010%; --h: 51.3333%; --fill: var(--paper); --stroke: 0.0937cqw; --radius: 2.5988cqw"></div>
         <div class="shape shadow" aria-hidden="true" style="--x: 57.9015%; --y: 20.2667%; --w: 38.7010%; --h: 6.5333%; --fill: var(--mint); --stroke: 0.0937cqw; --radius: 0.3308cqw"></div>
         <div class="shape text-box" style="--x: 58.2016%; --y: 20.4667%; --w: 38.1010%; --h: 6.1333%; --inset: 0.1124cqw 0.3000cqw 0.1124cqw 0.3000cqw"><p style="--font-size: 2.0834cqw; font-weight: 700">Internal information flow</p></div>
@@ -565,6 +565,11 @@
       <button id="next" type="button">Next</button>
       <span class="sr-only" id="slide-status" role="status"></span>
     </nav>
+    <section class="flow-controls" id="architecture-demo" aria-label="Architecture animation" hidden>
+      <button id="flow-toggle" type="button">Start animation</button>
+      <p id="flow-description" role="status">Follow the diagram from token IDs at the bottom to logits at the top.</p>
+      <span class="flow-counter" id="flow-counter" hidden></span>
+    </section>
   </main>
 </body>
 </html>

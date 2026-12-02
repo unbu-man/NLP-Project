@@ -201,7 +201,7 @@ tr.highlight { background: var(--lilac); }
 #decoder-workflow-frame {
   display: block;
   width: 100%;
-  height: clamp(18rem, 72vh, 47rem);
+  height: clamp(26rem, 76vh, 50rem);
   border: 1px solid var(--line);
   border-radius: .5rem;
 }
@@ -210,7 +210,7 @@ tr.highlight { background: var(--lilac); }
   font-size: .9rem;
 }
 @media (max-width: 640px) {
-  #decoder-workflow-frame { height: clamp(15rem, 70vw, 28rem); }
+  #decoder-workflow-frame { height: clamp(33rem, 121vw, 43rem); }
 }
 
 .arch-flow {

@@ -28,7 +28,10 @@ const lookupSteps = [
   { parts: ["token-2"], message: "Now take t₂, the token ID at the second position." },
   { parts: ["token-2", "to-table", "table"], formula: "E[t₂, :]  ·  3,072 values", message: "Use t₂ to select its row of E. The token ID determines which row to read." },
   { parts: ["to-output", "output", "row-2"], formula: "E[t₂, :] → X[2, :]", message: "Place that vector in the second row of X because the token came second." },
-  { parts: ["output", "row-1", "row-2", "dimensions"], formula: "2 tokens → 2 × 3,072", message: "Each token position contributes one vector. For n tokens, X has shape n × 3,072." },
+  { parts: ["token-last"], general: true, message: "Skip the middle positions in the diagram and take tₙ, the last token ID. Every middle token uses the same lookup." },
+  { parts: ["token-last", "to-table", "table"], general: true, formula: "E[tₙ, :]  ·  3,072 values", message: "Use the value of tₙ to select its row in the embedding table E." },
+  { parts: ["to-output", "output", "row-last"], general: true, formula: "E[tₙ, :] → X[n, :]", message: "Place the vector in row n of X because tₙ is at position n." },
+  { parts: ["output", "row-1", "row-2", "row-last", "dimensions"], general: true, formula: "n tokens → n × 3,072", message: "One vector per token gives n rows and 3,072 columns in X." },
 ];
 const blockCount = 28;
 const flowIntro = flowDescription.textContent;
@@ -78,6 +81,7 @@ function showLookupStep(index) {
   lookupStep = index;
   const step = lookupSteps[index];
   const last = lookupSteps.length - 1;
+  vocabulary.classList.toggle("lookup-general", Boolean(step.general));
   lookupParts.forEach((part) => {
     part.classList.toggle("lookup-active", step.parts.includes(part.dataset.lookup));
   });

@@ -4,6 +4,7 @@ Class project for the Department of Applied Mathematics and Statistics, Institut
 
 - [Class presentation (PowerPoint)](docs/SeaLLM_7B_v2.5_Presentation.pptx)
 - [Report (Word)](docs/SeaLLM_7B_v2.5_Report.docx)
+- [Colab notebook (parameter count, training-loss demo, and interactive tokenizer)](experiment/SeaLLM_Parameter_Count_Colab.ipynb)
 - [Tokenizer study (notebook with saved results)](experiment/SeaLLM_Tokenizer_Study.ipynb)
 - [Reproduction script](experiment/tokenizer_study.py)
 

@@ -571,6 +571,7 @@
     </nav>
     <section class="flow-controls" id="architecture-demo" aria-label="Architecture animation" hidden>
       <button id="flow-toggle" type="button">Start animation</button>
+      <button id="view-config" type="button" aria-haspopup="dialog">View config.json</button>
       <p id="flow-description" role="status">Follow the diagram from token IDs at the bottom to logits at the top.</p>
       <span class="flow-counter" id="flow-counter" hidden></span>
     </section>
@@ -580,6 +581,42 @@
       <p id="lookup-description" role="status">Follow the first two token IDs and the last token ID through the embedding lookup.</p>
       <span class="flow-counter" id="lookup-counter" hidden></span>
     </section>
+    <dialog id="model-config" aria-labelledby="model-config-title">
+      <div class="config-header">
+        <h2 id="model-config-title">SeaLLM config.json</h2>
+        <form method="dialog"><button type="submit" autofocus>Close</button></form>
+      </div>
+      <pre tabindex="0" aria-label="Model configuration"><code>{
+  &quot;_name_or_path&quot;: &quot;seallm-7b-v2.5-v1&quot;,
+  &quot;architectures&quot;: [
+    &quot;GemmaForCausalLM&quot;
+  ],
+  &quot;attention_bias&quot;: false,
+  &quot;attention_dropout&quot;: 0.0,
+  &quot;bos_token_id&quot;: 2,
+  &quot;eos_token_id&quot;: 1,
+  &quot;head_dim&quot;: 256,
+  &quot;hidden_act&quot;: &quot;gelu&quot;,
+  &quot;hidden_activation&quot;: null,
+  &quot;hidden_size&quot;: 3072,
+  &quot;initializer_range&quot;: 0.02,
+  &quot;intermediate_size&quot;: 24576,
+  &quot;max_position_embeddings&quot;: 8192,
+  &quot;model_type&quot;: &quot;gemma&quot;,
+  &quot;num_attention_heads&quot;: 16,
+  &quot;num_hidden_layers&quot;: 28,
+  &quot;num_key_value_heads&quot;: 16,
+  &quot;pad_token_id&quot;: 0,
+  &quot;rms_norm_eps&quot;: 1e-06,
+  &quot;rope_scaling&quot;: null,
+  &quot;rope_theta&quot;: 10000.0,
+  &quot;torch_dtype&quot;: &quot;bfloat16&quot;,
+  &quot;transformers_version&quot;: &quot;4.40.0.dev0&quot;,
+  &quot;use_cache&quot;: true,
+  &quot;vocab_size&quot;: 256000
+}</code></pre>
+      <a href="../config.json" target="_blank" rel="noopener">Open JSON file</a>
+    </dialog>
   </main>
 </body>
 </html>

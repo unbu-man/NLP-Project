@@ -197,6 +197,41 @@ button:disabled { cursor: default; opacity: 0.5; }
 
 .stage:fullscreen .flow-counter { color: var(--ink); }
 
+#model-config {
+  width: min(42rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  padding: 1rem;
+  border: 1px solid #8c8785;
+  border-radius: 0.65rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+#model-config::backdrop { background: rgb(20 20 20 / 65%); }
+
+.config-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.config-header h2 { margin: 0; font-size: clamp(1rem, 3vw, 1.35rem); }
+
+#model-config pre {
+  max-height: min(60dvh, 30rem);
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  overflow: auto;
+  border: 1px solid #d4d0cc;
+  border-radius: 0.4rem;
+  background: white;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+#model-config a { color: #146988; }
+
 #slide-2, #slide-3 { --flow-accent: #146988; }
 
 .shape.flow-active, .shape.lookup-active {

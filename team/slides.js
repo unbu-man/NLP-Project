@@ -10,6 +10,8 @@ const flowControls = document.querySelector("#architecture-demo");
 const flowToggle = document.querySelector("#flow-toggle");
 const flowDescription = document.querySelector("#flow-description");
 const flowCounter = document.querySelector("#flow-counter");
+const configButton = document.querySelector("#view-config");
+const configDialog = document.querySelector("#model-config");
 const diagram = document.querySelector("#slide-2");
 const diagramParts = Array.from(diagram.querySelectorAll("[data-flow]"));
 const vocabulary = document.querySelector("#slide-3");
@@ -62,6 +64,7 @@ let paused = false;
 
 function showSlide(index) {
   if (index !== current) {
+    if (configDialog.open) configDialog.close();
     resetFlow();
     showLookupStep(0);
   }
@@ -148,6 +151,7 @@ previous.addEventListener("click", () => jumpTo(current - 1));
 next.addEventListener("click", () => jumpTo(current + 1));
 picker.addEventListener("change", () => jumpTo(picker.selectedIndex));
 window.addEventListener("hashchange", readSlideLink);
+configButton.addEventListener("click", () => configDialog.showModal());
 lookupBack.addEventListener("click", () => showLookupStep(lookupStep - 1));
 lookupNext.addEventListener("click", () => {
   const nextStep = lookupStep === lookupSteps.length - 1 ? 1 : lookupStep + 1;
@@ -175,7 +179,7 @@ flowToggle.addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.altKey || event.ctrlKey || event.metaKey || event.target === picker) return;
+  if (configDialog.open || event.altKey || event.ctrlKey || event.metaKey || event.target === picker) return;
   const offset = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
   if (!offset) return;
   event.preventDefault();

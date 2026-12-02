@@ -14,6 +14,10 @@ button#start{background:#5a3e9c;border-color:#5a3e9c;color:#fff}
 button:disabled{opacity:.5;cursor:default}
 button:focus-visible{outline:3px solid #8a66c7;outline-offset:2px}
 #status{color:#493865;font-size:15px;margin-left:4px}
+.narrow-detail{display:none;width:calc(100% - 28px);margin:0 0 10px;padding:12px;border:1px solid #d5c7ed;border-top:4px solid #51378f;border-radius:8px;background:#faf8fd}
+.narrow-detail h1{position:static;margin:0 0 10px;font-size:19px;letter-spacing:normal}
+.narrow-detail h2{margin:0 0 4px;color:#3f2a74;font-size:15px}
+.narrow-detail p{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
 #viewport{position:relative;overflow:hidden}
 #slide{width:1280px;height:750px;position:absolute;transform-origin:top left;background:#faf8fd;border-top:7px solid #51378f}
 h1,p{margin:0}
@@ -38,11 +42,18 @@ h1{position:absolute;left:56px;top:23px;font-size:39px;letter-spacing:-1px}
 .edge.skip{stroke-dasharray:7 5;stroke:#9175b8}
 .edge.passed{stroke:#65459e;stroke-width:2.4;marker-end:url(#arrow-done)}
 .edge.now{stroke:#5e38aa;stroke-width:3;marker-end:url(#arrow-on)}
+.edge.is-omitted{visibility:hidden}
 #signal{fill:#663caa;stroke:#fff;stroke-width:1.2}
 .legend{position:absolute;font-size:12px;color:#5a457d;z-index:1;background:#efebf8;padding:1px 4px}
 .note{position:absolute;left:56px;top:711px;font-size:13px;color:#635b73}
 .note a{color:#583b89}
-@media(max-width:620px){.controls{gap:5px}.controls button{padding:7px 8px;font-size:13px}#status{font-size:13px}}
+@media(max-width:620px){
+  .controls{gap:5px}
+  .controls button{padding:7px 8px;font-size:13px}
+  #status{font-size:13px}
+  .narrow-detail{display:block}
+  #viewport{display:none}
+}
 </style>
 </head>
 <body>
@@ -50,12 +61,17 @@ h1{position:absolute;left:56px;top:23px;font-size:39px;letter-spacing:-1px}
   <button id="start">Start</button><button id="back">Back</button><button id="next">Next</button><button id="reset">Reset</button><button id="full">Full screen</button>
   <span id="status" role="status">Ready</span>
 </nav>
+<section class="narrow-detail" aria-labelledby="narrow-workflow-title">
+  <h1 id="narrow-workflow-title">SeaLLM 7B v2.5 decoder workflow</h1>
+  <h2 id="narrow-title">Inside a decoder block</h2>
+  <p id="narrow-operation">RMSNorm → causal attention → residual add → RMSNorm → GeGLU → residual add</p>
+</section>
 <div id="viewport">
 <main id="slide" aria-label="SeaLLM decoder workflow">
   <h1>SeaLLM 7B v2.5 decoder workflow</h1>
-  <p class="subtitle">Khmer text through one forward pass</p>
+  <p class="subtitle">Illustrated forward pass for the Khmer input</p>
   <div class="region" aria-hidden="true"></div>
-  <div class="group" style="left:73px;top:200px">DECODER BLOCK <span>· 28 blocks in sequence</span></div>
+  <div class="group" style="left:73px;top:200px"><strong id="block-heading">DECODER BLOCK</strong> <span>· RMSNorm, attention and GeGLU</span></div>
   <div class="group" style="left:112px;top:223px">CAUSAL ATTENTION</div>
   <div class="group" style="left:729px;top:223px">FEED-FORWARD NETWORK</div>
   <svg class="lines" width="1280" height="743" viewBox="0 0 1280 743" aria-hidden="true">
@@ -65,7 +81,7 @@ h1{position:absolute;left:56px;top:23px;font-size:39px;letter-spacing:-1px}
       <marker id="arrow-on" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#5e38aa"/></marker>
     </defs>
     <path class="edge" data-to="E" d="M456 133 H514"/>
-    <path class="edge" data-to="X" d="M895 165 V177 H634 V258 H620"/>
+    <path class="edge" id="embedding-to-block" data-to="X" d="M895 165 V177 H634 V258 H620"/>
     <path class="edge" data-to="N" d="M365 275 V287"/>
     <path class="edge" data-to="Q" d="M365 322 V334"/>
     <path class="edge" data-to="R" d="M365 375 V388"/>
@@ -77,7 +93,7 @@ h1{position:absolute;left:56px;top:23px;font-size:39px;letter-spacing:-1px}
     <path class="edge" data-to="G" d="M957 287 V346"/>
     <path class="edge" data-to="H" d="M957 409 V543"/>
     <path class="edge skip" data-to="H" d="M618 575 H727"/>
-    <path class="edge" data-to="F" d="M957 587 V632 H223 V650"/>
+    <path class="edge" id="block-to-final-norm" data-to="F" d="M957 587 V632 H223 V650"/>
     <path class="edge" data-to="L" d="M391 673 H422"/>
     <path class="edge" data-to="S" d="M783 673 H814"/>
     <circle id="signal" r="5.5" visibility="hidden"/>
@@ -86,7 +102,7 @@ h1{position:absolute;left:56px;top:23px;font-size:39px;letter-spacing:-1px}
   <span class="legend" style="left:636px;top:580px">Carry y</span>
   <div class="node" data-step="T" style="left:56px;top:105px;width:400px;height:60px"><strong>Tokenizer</strong><span class="math"><span class="kh" lang="km">ខ្មែរ</span> → 5 token IDs</span></div>
   <div class="node" data-step="E" style="left:516px;top:105px;width:710px;height:60px"><strong>Embedding lookup</strong><span class="math">xᵢ = √d × E[idᵢ] <span class="muted">with d = 3,072</span></span></div>
-  <div class="node" data-step="X" style="left:112px;top:243px;width:506px;height:32px"><strong>Block input</strong><span class="math">x</span></div>
+  <div class="node" data-step="X" style="left:112px;top:243px;width:506px;height:32px"><strong id="block-input-label">Block input</strong><span class="math">x</span></div>
   <div class="node" data-step="N" style="left:112px;top:288px;width:506px;height:34px"><strong>Normalize</strong><span class="math">u = RMSNorm(x)</span></div>
   <div class="node" data-step="Q" style="left:112px;top:335px;width:506px;height:40px"><strong>Project each token</strong><span class="math">qᵢ = W<sub>Q</sub>uᵢ, kᵢ = W<sub>K</sub>uᵢ, vᵢ = W<sub>V</sub>uᵢ</span></div>
   <div class="node" data-step="R" style="left:112px;top:389px;width:506px;height:31px"><strong>Apply RoPE</strong><span class="math">Rotate Q and K by position</span></div>
@@ -95,40 +111,85 @@ h1{position:absolute;left:56px;top:23px;font-size:39px;letter-spacing:-1px}
   <div class="node add" data-step="Y" style="left:112px;top:544px;width:506px;height:43px"><strong>Residual add</strong><span class="math">y = x + Attention(u)</span></div>
   <div class="node" data-step="U" style="left:729px;top:243px;width:455px;height:44px"><strong>Normalize</strong><span class="math">v = RMSNorm(y)</span></div>
   <div class="node" data-step="G" style="left:729px;top:347px;width:455px;height:62px"><strong>GeGLU</strong><span class="math long">g = GELU(W<sub>gate</sub>v) ⊙ (W<sub>up</sub>v)</span></div>
-  <div class="node add" data-step="H" style="left:729px;top:544px;width:455px;height:43px"><strong>Project and add</strong><span class="math">x′ = y + W<sub>down</sub>g</span></div>
-  <div class="node output" data-step="F" style="left:56px;top:651px;width:335px;height:45px"><strong>Final normalization</strong><span class="math long">h = RMSNorm(x′)</span></div>
+  <div class="node add" data-step="H" style="left:729px;top:544px;width:455px;height:43px"><strong id="block-output-label">Project and add</strong><span class="math">x′ = y + W<sub>down</sub>g</span></div>
+  <div class="node output" data-step="F" style="left:56px;top:651px;width:335px;height:45px"><strong>Final normalization</strong><span class="math long">h = RMSNorm(x₂₈)</span></div>
   <div class="node output" data-step="L" style="left:424px;top:651px;width:359px;height:45px"><strong>Vocabulary scores</strong><span class="math">z = Eh <span class="muted">· 256,000 logits</span></span></div>
   <div class="node output" data-step="S" style="left:816px;top:651px;width:410px;height:45px"><strong>Next-token probabilities</strong><span class="math long">pᵢ = exp(zᵢ) / Σⱼ exp(zⱼ)</span></div>
-  <p class="note">Dashed arrows carry residuals. Q′ and K′ are the rotated matrices. M hides future tokens. The final normalization follows block 28. <a href="https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5/blob/main/config.json">Model config</a></p>
+  <p class="note">Dashed arrows carry residuals. Q′ and K′ are the rotated matrices. M hides future tokens. The final normalization reads the output of block 28. <a href="https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5/blob/main/config.json">Model config</a></p>
 </main>
 </div>
 <script>
-const steps=[
- ["T","Tokenizer"],["E","Embedding lookup"],["X","Decoder block input"],
- ["N","First RMSNorm"],["Q","Query, key and value projections"],["R","RoPE"],
- ["A","Attention weights"],["O","Weighted values"],["Y","Attention residual"],
- ["U","Second RMSNorm"],["G","GeGLU"],["H","Feed-forward residual"],
- ["F","Final normalization after block 28"],["L","Vocabulary scores"],["S","Next-token probabilities"]
+const blockCount=28;
+const beforeStack=[
+  {key:"T",label:"Tokenizer"},
+  {key:"E",label:"Embedding lookup"}
+];
+const blockOperations=[
+  {key:"X",label:"Read incoming hidden states"},
+  {key:"N",label:"First RMSNorm"},
+  {key:"Q",label:"Query, key and value projections"},
+  {key:"R",label:"RoPE"},
+  {key:"A",label:"Attention weights"},
+  {key:"O",label:"Weighted values"},
+  {key:"Y",label:"Attention residual"},
+  {key:"U",label:"Second RMSNorm"},
+  {key:"G",label:"GeGLU"},
+  {key:"H",label:"Feed-forward residual"}
+];
+const afterStack=[
+  {key:"F",label:"Final normalization after block 28"},
+  {key:"L",label:"Vocabulary scores"},
+  {key:"S",label:"Next-token probabilities"}
 ];
 const get=id=>document.getElementById(id);
-const rank=new Map(steps.map(([key],i)=>[key,i]));
+const rank=new Map([...beforeStack,...blockOperations,...afterStack].map(({key},i)=>[key,i]));
 const nodes=[...document.querySelectorAll("[data-step]")];
+const nodesByKey=new Map(nodes.map(node=>[node.dataset.step,node]));
 const edges=[...document.querySelectorAll("[data-to]")];
 const reduced=matchMedia("(prefers-reduced-motion:reduce)");
+const operationSummary=get("narrow-operation").textContent;
+const steps=[
+  ...beforeStack,
+  ...Array.from({length:blockCount},(_,index)=>index+1)
+    .flatMap(block=>blockOperations.map(operation=>({...operation,block}))),
+  ...afterStack
+];
 let current=-1;
 let timer=null;
 let pulse=null;
+
+function renderBlock(step,position){
+  const stackComplete=position>rank.get("H");
+  const diagramBlock=step?.block??(stackComplete ? blockCount : null);
+  get("block-heading").textContent=diagramBlock ? `INSIDE BLOCK ${diagramBlock}` : "DECODER BLOCK";
+  get("block-input-label").textContent=diagramBlock>1 ? `Input from Block ${diagramBlock-1}` : "Block input";
+  get("block-output-label").textContent=diagramBlock&&diagramBlock<blockCount ? `Output to Block ${diagramBlock+1}` : "Project and add";
+  get("embedding-to-block").classList.toggle("is-omitted",diagramBlock>1);
+  get("block-to-final-norm").classList.toggle("is-omitted",!stackComplete);
+}
+function renderNarrowDetail(step){
+  const node=nodesByKey.get(step?.key);
+  const title=get("narrow-title");
+  const operation=get("narrow-operation");
+  if(node){
+    title.textContent=node.querySelector("strong").textContent;
+    operation.replaceChildren(node.querySelector(".math").cloneNode(true));
+  }else{
+    title.textContent="Inside a decoder block";
+    operation.textContent=operationSummary;
+  }
+}
 function stopPulse(){
   if(pulse!==null)cancelAnimationFrame(pulse);
   pulse=null;
   get("signal").setAttribute("visibility","hidden");
 }
-function animateSignal(edge){
+function animateSignal(edge,durationLimit){
   stopPulse();
   if(!edge||reduced.matches)return;
   const signal=get("signal");
   const length=edge.getTotalLength();
-  const duration=Math.min(540,Math.max(230,length*1.08));
+  const duration=Math.min(durationLimit,Math.max(230,length*1.08));
   const begin=performance.now();
   signal.setAttribute("visibility","visible");
   function move(now){
@@ -142,29 +203,40 @@ function animateSignal(edge){
   pulse=requestAnimationFrame(move);
 }
 function render(animate=false){
+  const step=steps[current];
+  const position=rank.get(step?.key)??-1;
+  renderBlock(step,position);
+  renderNarrowDetail(step);
   nodes.forEach(node=>{
     const i=rank.get(node.dataset.step);
-    node.classList.toggle("active",i===current);
-    node.classList.toggle("done",i<current);
-    if(i===current)node.setAttribute("aria-current","step");
+    const active=i===position;
+    node.classList.toggle("active",active);
+    node.classList.toggle("done",i<position);
+    if(active)node.setAttribute("aria-current","step");
     else node.removeAttribute("aria-current");
   });
   edges.forEach(edge=>{
     const i=rank.get(edge.dataset.to);
-    edge.classList.toggle("now",i===current);
-    edge.classList.toggle("passed",i<current);
+    edge.classList.toggle("now",i===position);
+    edge.classList.toggle("passed",i<position);
   });
   get("back").disabled=current<0;
   get("next").disabled=current===steps.length-1;
   get("reset").disabled=current<0;
   get("start").textContent=timer!==null?"Pause":current<0?"Start":current===steps.length-1?"Replay":"Resume";
-  get("status").textContent=current<0?"Ready":(current+1)+" / "+steps.length+" · "+steps[current][1];
-  if(animate)animateSignal(edges.find(edge=>rank.get(edge.dataset.to)===current&&!edge.classList.contains("skip")));
-  else stopPulse();
+  const label=step?.block ? `Block ${step.block} of ${blockCount} · ${step.label}` : step?.label;
+  get("status").textContent=label??"Ready";
+  if(animate){
+    const edge=edges.find(edge=>rank.get(edge.dataset.to)===position&&!edge.matches(".skip, .is-omitted"));
+    animateSignal(edge,timer===null?540:delayFor(step)-20);
+  }else stopPulse();
 }
 function pause(){
   if(timer!==null)clearTimeout(timer);
   timer=null;
+}
+function delayFor(step){
+  return step?.block>1 ? 180 : 850;
 }
 function schedule(){
   timer=setTimeout(()=>{
@@ -172,11 +244,11 @@ function schedule(){
     if(current===steps.length-1)pause();
     else schedule();
     render(true);
-  },current===4||current===7||current===10?1650:1080);
+  },delayFor(steps[current]));
 }
 function toggle(){
   if(timer!==null){pause();render();return;}
-  if(current<0||current===steps.length-1){current=0;}
+  if(current<0||current===steps.length-1)current=0;
   schedule();
   render(true);
 }
@@ -188,20 +260,26 @@ function manual(offset){
 get("start").onclick=toggle;
 get("back").onclick=()=>manual(-1);
 get("next").onclick=()=>manual(1);
-get("reset").onclick=()=>{pause();current=-1;render();};
+get("reset").onclick=()=>{
+  pause();
+  current=-1;
+  render();
+};
 get("full").onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{});};
 document.addEventListener("keydown",event=>{
   if(event.key==="ArrowRight"){event.preventDefault();manual(1);}
   if(event.key==="ArrowLeft"){event.preventDefault();manual(-1);}
 });
 function fit(){
-  const controls=document.querySelector(".controls").offsetHeight+10;
-  const scale=Math.min(innerWidth/1280,Math.max(1,innerHeight-controls)/750,1.4);
+  const available=innerHeight-get("viewport").offsetTop;
+  const scale=Math.min(innerWidth/1280,Math.max(1,available)/750,1.4);
   get("slide").style.transform="scale("+scale+")";
   get("viewport").style.width=1280*scale+"px";
   get("viewport").style.height=750*scale+"px";
 }
 window.addEventListener("resize",fit);
+const resizeObserver=new ResizeObserver(fit);
+resizeObserver.observe(document.querySelector(".controls"));
 fit();
 render();
 </script>

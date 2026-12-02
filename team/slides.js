@@ -12,6 +12,24 @@ const flowDescription = document.querySelector("#flow-description");
 const flowCounter = document.querySelector("#flow-counter");
 const diagram = document.querySelector("#slide-2");
 const diagramParts = Array.from(diagram.querySelectorAll("[data-flow]"));
+const vocabulary = document.querySelector("#slide-3");
+const lookupParts = Array.from(vocabulary.querySelectorAll("[data-lookup]"));
+const lookupControls = document.querySelector("#vocabulary-demo");
+const lookupBack = document.querySelector("#lookup-back");
+const lookupNext = document.querySelector("#lookup-next");
+const lookupDescription = document.querySelector("#lookup-description");
+const lookupCounter = document.querySelector("#lookup-counter");
+const lookupFormula = document.querySelector("#lookup-formula");
+const lookupSteps = [
+  { parts: [], message: lookupDescription.textContent },
+  { parts: ["token-1"], message: "Start with t₁, the token ID at the first position." },
+  { parts: ["token-1", "to-table", "table"], formula: "E[t₁, :]  ·  3,072 values", message: "Use t₁ to select one row of the embedding table E." },
+  { parts: ["to-output", "output", "row-1"], formula: "E[t₁, :] → X[1, :]", message: "Place that vector in the first row of X because the token came first." },
+  { parts: ["token-2"], message: "Now take t₂, the token ID at the second position." },
+  { parts: ["token-2", "to-table", "table"], formula: "E[t₂, :]  ·  3,072 values", message: "Use t₂ to select its row of E. The token ID determines which row to read." },
+  { parts: ["to-output", "output", "row-2"], formula: "E[t₂, :] → X[2, :]", message: "Place that vector in the second row of X because the token came second." },
+  { parts: ["output", "row-1", "row-2", "dimensions"], formula: "2 tokens → 2 × 3,072", message: "Each token position contributes one vector. For n tokens, X has shape n × 3,072." },
+];
 const blockCount = 28;
 const flowIntro = flowDescription.textContent;
 const flowFrames = [
@@ -33,13 +51,17 @@ const flowFrames = [
 ];
 let current = 0;
 let flowStep = -1;
+let lookupStep = 0;
 let timer;
 let deadline;
 let remaining;
 let paused = false;
 
 function showSlide(index) {
-  if (index !== current) resetFlow();
+  if (index !== current) {
+    resetFlow();
+    showLookupStep(0);
+  }
   current = index;
   slides.forEach((slide, position) => {
     slide.hidden = position !== index;
@@ -49,6 +71,23 @@ function showSlide(index) {
   previous.disabled = index === 0;
   next.disabled = index === slides.length - 1;
   flowControls.hidden = slides[index] !== diagram;
+  lookupControls.hidden = slides[index] !== vocabulary;
+}
+
+function showLookupStep(index) {
+  lookupStep = index;
+  const step = lookupSteps[index];
+  const last = lookupSteps.length - 1;
+  lookupParts.forEach((part) => {
+    part.classList.toggle("lookup-active", step.parts.includes(part.dataset.lookup));
+  });
+  lookupDescription.textContent = step.message;
+  lookupFormula.textContent = step.formula ?? "";
+  lookupFormula.hidden = !step.formula;
+  lookupCounter.textContent = `Step ${index} / ${last}`;
+  lookupCounter.hidden = index === 0;
+  lookupBack.disabled = index === 0;
+  lookupNext.textContent = index === last ? "Replay lookup" : index === 0 ? "Start lookup" : "Next step";
 }
 
 function resetFlow() {
@@ -105,6 +144,11 @@ previous.addEventListener("click", () => jumpTo(current - 1));
 next.addEventListener("click", () => jumpTo(current + 1));
 picker.addEventListener("change", () => jumpTo(picker.selectedIndex));
 window.addEventListener("hashchange", readSlideLink);
+lookupBack.addEventListener("click", () => showLookupStep(lookupStep - 1));
+lookupNext.addEventListener("click", () => {
+  const nextStep = lookupStep === lookupSteps.length - 1 ? 1 : lookupStep + 1;
+  showLookupStep(nextStep);
+});
 
 flowToggle.addEventListener("click", () => {
   if (timer !== undefined && !paused) {

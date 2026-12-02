@@ -197,11 +197,54 @@ button:disabled { cursor: default; opacity: 0.5; }
 
 .stage:fullscreen .flow-counter { color: var(--ink); }
 
-#slide-2 { --flow-accent: #146988; }
+#slide-2, #slide-3 { --flow-accent: #146988; }
 
-.shape.flow-active {
+.shape.flow-active, .shape.lookup-active {
   outline: max(1px, 0.24cqw) solid var(--flow-accent);
   outline-offset: max(0.5px, 0.1cqw);
+}
+
+[data-lookup^="token-"].lookup-active {
+  padding-inline: 0.2em;
+  border-radius: 0.18em;
+  background: var(--flow-accent);
+  color: white;
+}
+
+.lookup-row {
+  position: absolute;
+  top: var(--row-top);
+  left: 21.3756%;
+  width: 21.0015%;
+  height: 6.5354%;
+  visibility: hidden;
+  border: max(1px, 0.24cqw) solid var(--flow-accent);
+  background: #14698819;
+  pointer-events: none;
+}
+
+.lookup-row.lookup-active { visibility: visible; }
+
+.lookup-formula {
+  position: absolute;
+  top: 36.8%;
+  left: 28%;
+  width: 44%;
+  margin: 0;
+  color: var(--flow-accent);
+  font-size: 1.45cqw;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  white-space: pre-wrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lookup-active { animation: reveal-lookup 320ms ease-out; }
+}
+
+@keyframes reveal-lookup {
+  from { opacity: 0.55; }
 }
 
 .line.flow-active { background: var(--flow-accent); }

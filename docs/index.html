@@ -337,22 +337,61 @@
     <section class="slide" id="parameters" data-title="Parameter count" data-sources="config,code,weights" hidden>
       <p class="kicker">Architecture</p><h2>How we counted the 8,537,680,896 parameters</h2>
       <div class="split">
-        <div class="table-scroll"><table><thead><tr><th>Component</th><th>Calculation</th><th>Parameters</th></tr></thead><tbody>
-          <tr><th>Shared embedding</th><td>V × d</td><td>786,432,000</td></tr><tr><th>Attention per block</th><td>4 × d × h</td><td>50,331,648</td></tr>
-          <tr><th>Feed-forward per block</th><td>3 × d × f</td><td>226,492,416</td></tr><tr><th>RMSNorm per block</th><td>2 × d</td><td>6,144</td></tr>
-          <tr><th>Final RMSNorm</th><td>d</td><td>3,072</td></tr>
-        </tbody></table></div>
-        <div><h3>Count the shared matrix once</h3>
-          <div class="formula">
-            <math display="block">
-              <mi>P</mi><mo>=</mo><mi>V</mi><mo>&InvisibleTimes;</mo><mi>d</mi><mo>+</mo><mi>L</mi><mo>&InvisibleTimes;</mo>
-              <mrow><mo>(</mo><mn>4</mn><mi>d</mi><mi>h</mi><mo>+</mo><mn>3</mn><mi>d</mi><mi>f</mi><mo>+</mo><mn>2</mn><mi>d</mi><mo>)</mo></mrow>
-              <mo>+</mo><mi>d</mi>
-            </math>
+        <div>
+          <h3>Count one decoder block</h3>
+          <p>The attention heads combine to give <strong>16 × 256 = 4,096</strong> features.</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Component</th><th scope="col">Calculation</th><th scope="col">Parameters</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Attention</th><td>4 × 3,072 × 4,096</td><td>50,331,648</td></tr>
+                <tr><th scope="row">GeGLU feed-forward</th><td>3 × 3,072 × 24,576</td><td>226,492,416</td></tr>
+                <tr><th scope="row">RMSNorm</th><td>2 × 3,072</td><td>6,144</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row" colspan="2">Total per block</th><td><strong>276,830,208</strong></td></tr></tfoot>
+            </table>
           </div>
-          <p>Vocabulary <em>V</em> = 256,000, embedding width <em>d</em> = 3,072, combined head width <em>h</em> = 16 × 256, feed-forward width <em>f</em> = 24,576, and blocks <em>L</em> = 28.</p>
-          <p>We checked the total against the checkpoint. It lists <strong>17,075,361,792 bytes</strong>, at two bytes per bfloat16 parameter.</p></div>
+        </div>
+        <div>
+          <h3>Add the full model</h3>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Component</th><th scope="col">Calculation</th><th scope="col">Parameters</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Decoder stack</th><td>28 × 276,830,208</td><td>7,751,245,824</td></tr>
+                <tr><th scope="row">Shared embedding and output</th><td>256,000 × 3,072</td><td>786,432,000</td></tr>
+                <tr><th scope="row">Final RMSNorm</th><td>1 × 3,072</td><td>3,072</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row" colspan="2">Total</th><td><strong>8,537,680,896</strong></td></tr></tfoot>
+            </table>
+          </div>
+          <p>The output layer reuses the embedding matrix, so we count it once.</p>
+          <p><strong>Checkpoint check.</strong> 17,075,361,792 bytes ÷ 2 bytes per BF16 parameter = 8,537,680,896 parameters.</p>
+        </div>
       </div>
+      <details class="model-config" id="parameter-breakdown">
+        <summary>Show the projection shapes and exact source fields</summary>
+        <div class="split">
+          <div>
+            <h3>Where the multipliers come from</h3>
+            <ul>
+              <li><strong>Attention.</strong> Q, K, and V each map 3,072 → 4,096. The output projection maps 4,096 → 3,072. Each of these four matrices has 12,582,912 weights.</li>
+              <li><strong>Feed-forward.</strong> The gate and up projections map 3,072 → 24,576. The down projection maps 24,576 → 3,072. Each of these three matrices has 75,497,472 weights.</li>
+              <li><strong>Normalization.</strong> Each block has two RMSNorm layers. Each learns one scale per feature. One more RMSNorm follows the stack.</li>
+            </ul>
+            <p class="fine">The Gemma implementation shows the layer layout, weight sharing, and bias-free projections. RoPE uses fixed frequencies and adds no learned weights.</p>
+          </div>
+          <div>
+            <h3>Where the numbers come from</h3>
+            <ul>
+              <li><code>vocab_size</code> = 256,000 and <code>hidden_size</code> = 3,072</li>
+              <li><code>num_hidden_layers</code> = 28 and <code>intermediate_size</code> = 24,576</li>
+              <li><code>num_attention_heads</code> = 16, <code>num_key_value_heads</code> = 16, and <code>head_dim</code> = 256</li>
+            </ul>
+            <p class="fine">These fields come from <code>config.json</code>. The checkpoint index gives the byte count in <code>metadata.total_size</code>, and the checkpoint uses BF16 weights.</p>
+          </div>
+        </div>
+      </details>
     </section>
 
     <section class="slide" id="training" data-title="Training process" data-sources="card,paper,loss" hidden>

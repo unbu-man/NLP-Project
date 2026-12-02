@@ -12,7 +12,7 @@ Class project for the Department of Applied Mathematics and Statistics, Institut
 
 [Open the live browser presentation](https://rawcdn.githack.com/unbu-man/NLP-Project/f731796c238f532b42877ddace9f7ffa63307059/docs/index.html). If the preview shows a notice, choose **Open the page**.
 
-[Open the team’s architecture slides in your browser](https://rawcdn.githack.com/unbu-man/NLP-Project/f731796c238f532b42877ddace9f7ffa63307059/docs/SeaLLM_Architecture_Team.pdf) · [Download the original PowerPoint](docs/SeaLLM_Architecture_Team.pptx).
+[Open the team’s architecture slides in your browser](https://rawcdn.githack.com/unbu-man/NLP-Project/b24d3334715a3056aaed27a40f3f2ac2542cc778/team/index.html) · [PDF copy](https://rawcdn.githack.com/unbu-man/NLP-Project/f731796c238f532b42877ddace9f7ffa63307059/docs/SeaLLM_Architecture_Team.pdf) · [Original PowerPoint](team/SeaLLM_Architecture_Team.pptx). The editable web files are in the [team folder](team/).
 
 The slides show how SeaLLM predicts the next token, how we counted its parameters, and what we found when we ran the tokenizer on Khmer and three other languages. Use **Notes** for a short explanation of each slide.
 

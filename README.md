@@ -10,17 +10,17 @@ Class project for the Department of Applied Mathematics and Statistics, Institut
 
 ## Interactive presentation
 
-[Open the live browser presentation](https://rawcdn.githack.com/unbu-man/NLP-Project/df1e5422218e6678617652cafa1c185bcb660853/docs/index.html). If the preview shows a notice, choose **Open the page**.
+[Open the live browser presentation](https://rawcdn.githack.com/unbu-man/NLP-Project/0124888d1ed3c736bafaafedaa935c38ec5b0687/docs/index.html). If the preview shows a notice, choose **Open the page**.
 
 The slides show how SeaLLM predicts the next token, how we counted its parameters, and what we found when we ran the tokenizer on Khmer and three other languages. Use **Notes** for a short explanation of each slide.
 
-[Slide 2 introduces the math behind SeaLLM](https://rawcdn.githack.com/unbu-man/NLP-Project/df1e5422218e6678617652cafa1c185bcb660853/docs/index.html#math-foundations). [Slide 3 shows the model architecture](https://rawcdn.githack.com/unbu-man/NLP-Project/df1e5422218e6678617652cafa1c185bcb660853/docs/index.html#architecture-specs). Expand **Full config.json** to see all the released settings. Slide 5 explains [why each decoder block uses attention, RMSNorm and GeGLU](https://rawcdn.githack.com/unbu-man/NLP-Project/df1e5422218e6678617652cafa1c185bcb660853/docs/index.html#block).
+[Slide 2 introduces the math behind SeaLLM](https://rawcdn.githack.com/unbu-man/NLP-Project/0124888d1ed3c736bafaafedaa935c38ec5b0687/docs/index.html#math-foundations). [Slide 3 shows the model architecture](https://rawcdn.githack.com/unbu-man/NLP-Project/0124888d1ed3c736bafaafedaa935c38ec5b0687/docs/index.html#architecture-specs). Expand **Full config.json** to see all the released settings. Slide 5 explains [why each decoder block uses attention, RMSNorm and GeGLU](https://rawcdn.githack.com/unbu-man/NLP-Project/0124888d1ed3c736bafaafedaa935c38ec5b0687/docs/index.html#block).
 
-Slide 6 shows the [architecture workflow](https://rawcdn.githack.com/unbu-man/NLP-Project/df1e5422218e6678617652cafa1c185bcb660853/docs/index.html#architecture-workflow) from Khmer input to next-token probabilities.
+Slide 6 shows the [architecture workflow](https://rawcdn.githack.com/unbu-man/NLP-Project/0124888d1ed3c736bafaafedaa935c38ec5b0687/docs/index.html#architecture-workflow) from Khmer input to next-token probabilities.
 
-On Slide 7, click **Start** to watch the [decoder workflow](https://rawcdn.githack.com/unbu-man/NLP-Project/df1e5422218e6678617652cafa1c185bcb660853/docs/index.html#decoder-workflow) repeat the full sequence of operations in all 28 blocks. After Block 28 finishes, its output goes to final RMSNorm.
+On Slide 7, click **Start** to watch the [decoder workflow](https://rawcdn.githack.com/unbu-man/NLP-Project/0124888d1ed3c736bafaafedaa935c38ec5b0687/docs/index.html#decoder-workflow) repeat the full sequence of operations in all 28 blocks. After Block 28 finishes, its output goes to final RMSNorm.
 
-[Slide 9 shows the full parameter calculation](https://rawcdn.githack.com/unbu-man/NLP-Project/df1e5422218e6678617652cafa1c185bcb660853/docs/index.html#parameters). Expand **Show the projection shapes and exact source fields** for the matrix dimensions and configuration fields.
+[Slide 9 shows the full parameter calculation](https://rawcdn.githack.com/unbu-man/NLP-Project/0124888d1ed3c736bafaafedaa935c38ec5b0687/docs/index.html#parameters). Expand **Show the projection shapes and exact source fields** for the matrix dimensions and configuration fields.
 
 On the training slide, choose the epoch limit and learning rate, then click **Start training** once. The graph adds one point per epoch. Click **Reset** to try different settings.
 

@@ -184,75 +184,70 @@
       </details>
     </section>
 
-    <section class="slide" id="architecture" data-title="Architecture" data-sources="config,code,circuits" hidden>
-      <p class="kicker">Architecture</p><h2>How the model predicts the next token</h2>
-      <ol class="pipeline" aria-label="Prediction process">
-        <li><strong>Tokenizer</strong><span>Text becomes token IDs</span></li>
-        <li><strong>Embedding</strong><span>One vector of 3,072 numbers per token</span></li>
-        <li><strong>Decoder stack</strong><span>28 causal blocks</span></li>
-        <li><strong>Final RMSNorm</strong><span>Rescales each hidden state</span></li>
-        <li><strong>Output layer</strong><span>256,000 scores per position</span></li>
+    <section class="slide" id="architecture" data-title="Vocabulary and embedding" data-sources="config,code" hidden>
+      <p class="kicker">Architecture</p><h2>Vocabulary and embedding</h2>
+      <ol class="component-flow" aria-label="Embedding lookup and scaling">
+        <li><strong>Token IDs</strong><span><em>n</em> positions in the input</span></li>
+        <li><strong>Lookup table <em>E</em></strong><span>256,000 rows × 3,072 features</span></li>
+        <li><strong>Hidden states <em>X</em></strong><span><em>n</em> rows × 3,072 features after scaling</span></li>
       </ol>
       <div class="split">
+        <figure class="feature-matrix">
+          <table>
+            <caption>Example rows and columns in <em>X</em></caption>
+            <thead>
+              <tr><th scope="col">Position</th><th scope="col">Feature 1</th><th scope="col">Feature 2</th><th scope="col">Feature 3</th><th scope="col">…</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Token 1</th><td><em>x</em><sub>1,1</sub></td><td><em>x</em><sub>1,2</sub></td><td><em>x</em><sub>1,3</sub></td><td>…</td></tr>
+              <tr><th scope="row">Token 2</th><td><em>x</em><sub>2,1</sub></td><td><em>x</em><sub>2,2</sub></td><td class="example-entry"><em>x</em><sub>2,3</sub></td><td>…</td></tr>
+              <tr><th scope="row">⋮</th><td>⋮</td><td>⋮</td><td>⋮</td><td>⋱</td></tr>
+            </tbody>
+          </table>
+          <figcaption>Each row is one token’s vector. The highlighted value is feature 3 of the second token.</figcaption>
+        </figure>
         <div>
-          <h3>Look up the token</h3>
+          <h3>Look up a row and scale it</h3>
           <div class="formula">
-            <math display="block">
-              <msub><mi>x</mi><mi>t</mi></msub><mo>=</mo><msqrt><mi>d</mi></msqrt><mo>×</mo>
+            <math display="block" aria-label="x sub t equals the square root of 3,072 times the embedding row for token ID t">
+              <msub><mi>x</mi><mi>t</mi></msub><mo>=</mo><msqrt><mn>3072</mn></msqrt><mo>×</mo>
               <mi>E</mi><mrow><mo>[</mo><msub><mi>id</mi><mi>t</mi></msub><mo>]</mo></mrow>
             </math>
           </div>
-          <p>At position <em>t</em>, take the token’s row from <em>E</em>, then scale it by the square root of the embedding width <em>d</em>.</p>
-        </div>
-        <div>
-          <h3>Score the next token</h3>
-          <div class="formula">
-            <math display="block">
-              <msub><mi>logits</mi><mi>t</mi></msub><mo>=</mo><mi>E</mi><mo>&InvisibleTimes;</mo><msub><mi>h</mi><mi>t</mi></msub>
-            </math>
-          </div>
-          <p><em>h<sub>t</sub></em> is the final vector at that position. Each row of <em>E</em> gives one score. Softmax turns the scores into probabilities.</p>
+          <p>At position <em>t</em>, the token ID selects a row of <em>E</em>. Scaling the row keeps its width at 3,072.</p>
+          <p class="fine"><code>vocab_size</code> and <code>hidden_size</code> give the dimensions. The embedding scale comes from the Gemma implementation.</p>
         </div>
       </div>
     </section>
 
     <section class="slide" id="block" data-title="Decoder block" data-sources="config,code,gemma" hidden>
-      <p class="kicker">Architecture</p><h2>What happens in one decoder block?</h2>
-      <div class="split">
-        <div class="block-steps">
-          <h3>Attention and residual</h3>
+      <p class="kicker">Architecture</p><h2>Inside one decoder block</h2>
+      <div class="split component-pair">
+        <section class="architecture-panel">
+          <h3>Gather context</h3>
+          <p class="component-path">RMSNorm → causal attention with RoPE → add the input</p>
           <div class="formula">
             <math display="block">
-              <mi>y</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>Attention</mi><mo>&ApplyFunction;</mo>
-              <mrow><mo>(</mo><mi>RMSNorm</mi><mo>&ApplyFunction;</mo><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>)</mo></mrow>
+              <mi>Y</mi><mo>=</mo><mi>X</mi><mo>+</mo><mi mathvariant="normal">Attn</mi><mo>⁡</mo>
+              <mrow><mo>(</mo><mi mathvariant="normal">RMSNorm</mi><mo>⁡</mo><mrow><mo>(</mo><mi>X</mi><mo>)</mo></mrow><mo>)</mo></mrow>
             </math>
           </div>
-          <p><strong>Why attention?</strong> It mixes information from the current and earlier tokens. RoPE rotates queries and keys so scores reflect relative position (base <strong>10,000</strong>). The mask hides future tokens.</p>
-          <h3>Feed-forward and residual</h3>
+          <p>Each position can use itself and earlier positions.</p>
+        </section>
+        <section class="architecture-panel">
+          <h3>Transform each token’s features</h3>
+          <p class="component-path">RMSNorm → GeGLU feed-forward → add the input</p>
           <div class="formula">
             <math display="block">
-              <mi>z</mi><mo>=</mo><mi>y</mi><mo>+</mo><mi>MLP</mi><mo>&ApplyFunction;</mo>
-              <mrow><mo>(</mo><mi>RMSNorm</mi><mo>&ApplyFunction;</mo><mrow><mo>(</mo><mi>y</mi><mo>)</mo></mrow><mo>)</mo></mrow>
+              <msup><mi>X</mi><mo>′</mo></msup><mo>=</mo><mi>Y</mi><mo>+</mo><mi mathvariant="normal">FFN</mi><mo>⁡</mo>
+              <mrow><mo>(</mo><mi mathvariant="normal">RMSNorm</mi><mo>⁡</mo><mrow><mo>(</mo><mi>Y</mi><mo>)</mo></mrow><mo>)</mo></mrow>
             </math>
           </div>
-          <p><strong>Why feed-forward?</strong> GeGLU controls how strongly features pass through for each token. The down-projection restores the width to 3,072 so the block can add the update to <em>y</em> and carry the incoming vector forward.</p>
-        </div>
-        <dl class="specs">
-          <div><dt>Query heads</dt><dd>16</dd></div><div><dt>Key/value heads</dt><dd>16</dd></div>
-          <div><dt>Head size</dt><dd>256</dd></div><div><dt>Concatenated width</dt><dd>4,096</dd></div>
-          <div><dt>Feed-forward width</dt><dd>24,576</dd></div><div><dt>RMSNorm epsilon</dt><dd>10<sup>−6</sup></dd></div>
-        </dl>
+          <p>The feed-forward network updates each token vector, and the residual connection adds that update to <em>Y</em>.</p>
+        </section>
       </div>
-      <div class="equation-strip">
-        <span><strong>Why RMSNorm?</strong> It controls vector magnitudes before each sublayer by dividing by <math><msqrt><mrow><mi>mean</mi><mo>&ApplyFunction;</mo><mrow><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></mrow><mo>+</mo><mi>ε</mi></mrow></msqrt></math>, then applies a learned scale.</span>
-        <span>
-          <math>
-            <mi>GeGLU</mi><mo>=</mo><mi>GELU</mi><mo>&ApplyFunction;</mo>
-            <mrow><mo>(</mo><msub><mi>W</mi><mi>g</mi></msub><mo>&InvisibleTimes;</mo><mi>u</mi><mo>)</mo></mrow><mo>⊙</mo>
-            <msub><mi>W</mi><mi>up</mi></msub><mo>&InvisibleTimes;</mo><mi>u</mi>
-          </math>, with <math><mi>u</mi><mo>=</mo><mi>RMSNorm</mi><mo>&ApplyFunction;</mo><mrow><mo>(</mo><mi>y</mi><mo>)</mo></mrow></math>.
-        </span>
-      </div>
+      <p class="callout"><strong>28 sequential blocks, each with its own weights.</strong> The output of one block becomes the input to the next. Each block keeps the shape <em>n</em> × 3,072.</p>
+      <p class="fine"><code>num_hidden_layers</code> gives the block count, and <code>hidden_size</code> gives the width.</p>
     </section>
 
     <section class="slide" id="architecture-workflow" data-title="Architecture workflow" data-sources="config,code,run" hidden>
@@ -299,8 +294,13 @@
       <p class="workflow-link"><a href="decoder-workflow.html" target="_blank" rel="noopener">Open diagram in a new tab</a></p>
     </section>
 
-    <section class="slide" id="attention" data-title="Attention demo" data-sources="config,attentionMath,circuits,demoCode" hidden>
-      <p class="kicker">Live demo</p><h2>Which tokens can attention see?</h2>
+    <section class="slide" id="attention" data-title="Multi-head attention" data-sources="config,code,attentionMath,demoCode" hidden>
+      <p class="kicker">Architecture</p><h2>Multi-head attention</h2>
+      <ol class="component-flow" aria-label="Attention tensor shapes">
+        <li><strong>Project Q, K, and V</strong><span><em>n</em> × 4,096 for each projection</span></li>
+        <li><strong>Split into 16 heads</strong><span>256 features per head</span></li>
+        <li><strong>Concatenate and project</strong><span>4,096 → 3,072 features per token</span></li>
+      </ol>
       <div class="split demo-layout">
         <div>
           <div class="formula">
@@ -319,8 +319,8 @@
           <div class="formula">
             <math display="block"><mi>output</mi><mo>=</mo><mi>A</mi><mo>&InvisibleTimes;</mo><mi>V</mi></math>
           </div>
-          <p><em>Q</em> holds the queries, <em>K</em> the keys, and <em>V</em> the values. The mask <em>M</em> makes future tokens get zero weight.</p>
-          <p class="fine">The demo head has width <em>d<sub>h</sub></em> = 2. SeaLLM’s head width is 256, so its divisor is √256 = 16.</p>
+          <p>In SeaLLM, the queries <em>Q</em> and keys <em>K</em> used here have already been rotated by RoPE. The mask <em>M</em> gives future tokens zero weight. <em>V</em> holds the values to combine.</p>
+          <p class="fine"><code>num_attention_heads</code> and <code>num_key_value_heads</code> are both 16. With <code>head_dim</code> = 256, each projection has width 16 × 256 = 4,096, and each head uses the divisor √256 = 16. The demo uses head width 2.</p>
           <label for="query-position">Choose the query token</label>
           <select id="query-position"><option value="0">First token</option><option value="1" selected>Second token</option><option value="2">Third token</option></select>
           <label for="query-strength">Query scale <output id="query-value" for="query-strength">1.0</output></label>
@@ -330,6 +330,115 @@
           <p id="attention-query" class="fine"></p>
           <div class="table-scroll"><table><thead><tr><th>Position</th><th>Key</th><th>Value</th><th>Score</th><th>Weight</th></tr></thead><tbody id="attention-rows"></tbody></table></div>
           <div id="attention-output" class="result-emphasis" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="rope" data-title="Rotary position encoding" data-sources="config,code,gemma" hidden>
+      <p class="kicker">Architecture</p><h2>Rotary position encoding</h2>
+      <ol class="component-flow" aria-label="RoPE inside attention">
+        <li><strong>Queries and keys</strong><span>256 features per head</span></li>
+        <li><strong>Rotate pairs of features</strong><span>The angle depends on the token position and feature pair</span></li>
+        <li><strong>Compare rotated vectors</strong><span>The query–key score can reflect relative position</span></li>
+      </ol>
+      <div class="split">
+        <div>
+          <h3>Angle for pair <em>i</em> at position <em>p</em></h3>
+          <div class="formula">
+            <math display="block" aria-label="theta p i equals p times 10,000 to the power of negative 2 i divided by 256">
+              <msub><mi>θ</mi><mrow><mi>p</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><mi>p</mi><mo>×</mo>
+              <msup><mn>10000</mn><mrow><mo>−</mo><mfrac><mrow><mn>2</mn><mi>i</mi></mrow><mn>256</mn></mfrac></mrow></msup>
+            </math>
+          </div>
+          <p>At position 0, the angle is zero. For a fixed feature pair, the formula scales the angle with the position.</p>
+        </div>
+        <div>
+          <h3>Where it happens</h3>
+          <p>Apply RoPE to <em>Q</em> and <em>K</em> before forming attention scores. The value vectors still carry the information that attention combines.</p>
+          <p class="fine"><code>rope_theta</code> = 10,000 and <code>head_dim</code> = 256.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="rmsnorm" data-title="RMS normalization" data-sources="config,code,gemma" hidden>
+      <p class="kicker">Architecture</p><h2>RMS normalization</h2>
+      <ol class="component-flow" aria-label="RMSNorm operations">
+        <li><strong>One token vector</strong><span>3,072 features</span></li>
+        <li><strong>Divide by the RMS</strong><span>Compute one scale from all features of the token</span></li>
+        <li><strong>Apply learned scales</strong><span>Multiply each feature by its own <em>1 + w<sub>i</sub></em></span></li>
+      </ol>
+      <div class="split">
+        <div>
+          <h3>Normalize feature <em>i</em></h3>
+          <div class="formula">
+            <math display="block" aria-label="s equals the square root of mean x squared plus epsilon">
+              <mi>s</mi><mo>=</mo><msqrt><mrow><mi mathvariant="normal">mean</mi><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo><mo>+</mo><mi>ε</mi></mrow></msqrt>
+            </math>
+            <math display="block" aria-label="y i equals x i divided by s, times 1 plus w i">
+              <msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mfrac><msub><mi>x</mi><mi>i</mi></msub><mi>s</mi></mfrac>
+              <mo>×</mo><mrow><mo>(</mo><mn>1</mn><mo>+</mo><msub><mi>w</mi><mi>i</mi></msub><mo>)</mo></mrow>
+            </math>
+          </div>
+          <p class="fine"><code>hidden_size</code> = 3,072 and <code>rms_norm_eps</code> = 10<sup>−6</sup>. Gemma applies the effective scale <em>1 + w<sub>i</sub></em>.</p>
+        </div>
+        <div>
+          <h3>Where the model uses it</h3>
+          <p>RMSNorm controls the size of the features before attention and before the feed-forward network. A final RMSNorm follows the decoder stack.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="feed-forward" data-title="GeGLU feed-forward network" data-sources="config,code,gemma" hidden>
+      <p class="kicker">Architecture</p><h2>GeGLU feed-forward network</h2>
+      <ol class="component-flow" aria-label="Feed-forward projections and gate">
+        <li><strong>Project the same token twice</strong><span>Gate projection with GELU and a separate up projection. Each maps 3,072 → 24,576.</span></li>
+        <li><strong>Multiply element by element</strong><span>The GELU branch controls the contribution of each feature in the up branch.</span></li>
+        <li><strong>Down-project the result</strong><span>24,576 → 3,072, ready for the residual addition</span></li>
+      </ol>
+      <div class="split">
+        <div>
+          <h3>One token’s update</h3>
+          <div class="formula">
+            <math display="block" aria-label="g is GELU of the gate projection times the up projection element by element">
+              <mi>g</mi><mo>=</mo>
+              <mi mathvariant="normal">GELU</mi><mo>(</mo><msub><mi>W</mi><mtext>gate</mtext></msub><mi>u</mi><mo>)</mo>
+              <mo>⊙</mo><mo>(</mo><msub><mi>W</mi><mtext>up</mtext></msub><mi>u</mi><mo>)</mo>
+            </math>
+            <math display="block" aria-label="FFN of u is the down projection of g">
+              <mi mathvariant="normal">FFN</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><msub><mi>W</mi><mtext>down</mtext></msub><mi>g</mi>
+            </math>
+          </div>
+        </div>
+        <div>
+          <h3>Why expand and project back?</h3>
+          <p>The wider layer gives the gate more features to work with. The down-projection restores the width so the block can add the update to its input.</p>
+          <p class="fine"><code>hidden_size</code> = 3,072 and <code>intermediate_size</code> = 24,576. The three projections come from the Gemma implementation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="output" data-title="Tied output layer" data-sources="config,code,gemma" hidden>
+      <p class="kicker">Architecture</p><h2>Tied output layer</h2>
+      <ol class="component-flow" aria-label="Output projection and probabilities">
+        <li><strong>Final RMSNorm</strong><span>After Block 28, take the final vector of width 3,072 at the last position</span></li>
+        <li><strong>Reuse the embedding matrix</strong><span>Each of its 256,000 rows gives one dot-product score</span></li>
+        <li><strong>Apply softmax</strong><span>Convert the scores into probabilities over the vocabulary</span></li>
+      </ol>
+      <div class="split">
+        <div>
+          <h3>Score every possible next token</h3>
+          <div class="formula">
+            <math display="block">
+              <mi>z</mi><mo>=</mo><mi>E</mi><mi>h</mi><mo>,</mo>
+              <mi>p</mi><mo>=</mo><mi mathvariant="normal">softmax</mi><mo>(</mo><mi>z</mi><mo>)</mo>
+            </math>
+          </div>
+          <p>The last position’s vector is <em>h</em>. Each entry of <em>p</em> gives the probability of one token ID.</p>
+        </div>
+        <div>
+          <h3>One matrix, two uses</h3>
+          <p>The embedding layer looks up rows of <em>E</em>. The output layer uses those same rows to score the next token. This is weight tying.</p>
+          <p class="fine"><code>vocab_size</code> and <code>hidden_size</code> give the shape of <em>E</em>. Weight tying is defined in the Gemma implementation.</p>
         </div>
       </div>
     </section>

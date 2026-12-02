@@ -12,9 +12,9 @@ Class project for the Department of Applied Mathematics and Statistics, Institut
 
 [Open the live browser presentation](https://rawcdn.githack.com/unbu-man/NLP-Project/f731796c238f532b42877ddace9f7ffa63307059/docs/index.html). If the preview shows a notice, choose **Open the page**.
 
-[Open the team’s architecture slides in your browser](https://rawcdn.githack.com/unbu-man/NLP-Project/285b3771274040306148dd17caf6da1c59a62cf7/team/index.html) · [PDF copy](https://rawcdn.githack.com/unbu-man/NLP-Project/f731796c238f532b42877ddace9f7ffa63307059/docs/SeaLLM_Architecture_Team.pdf) · [Original PowerPoint](team/SeaLLM_Architecture_Team.pptx). The editable web files are in the [team folder](team/).
+[Open the team’s architecture slides in your browser](https://rawcdn.githack.com/unbu-man/NLP-Project/d8066cd13571dbffb7ecfa443e8024806d1bac3f/team/index.html) · [PDF copy](https://rawcdn.githack.com/unbu-man/NLP-Project/f731796c238f532b42877ddace9f7ffa63307059/docs/SeaLLM_Architecture_Team.pdf) · [Original PowerPoint](team/SeaLLM_Architecture_Team.pptx). The editable web files are in the [team folder](team/).
 
-On [Slide 2](https://rawcdn.githack.com/unbu-man/NLP-Project/285b3771274040306148dd17caf6da1c59a62cf7/team/index.html#slide-2), choose **Start animation** to follow the diagram from token IDs through all 28 decoder blocks to the output head. On [Slide 3](https://rawcdn.githack.com/unbu-man/NLP-Project/285b3771274040306148dd17caf6da1c59a62cf7/team/index.html#slide-3), choose **Start lookup** to see two token IDs become two embedding vectors.
+On [Slide 2](https://rawcdn.githack.com/unbu-man/NLP-Project/d8066cd13571dbffb7ecfa443e8024806d1bac3f/team/index.html#slide-2), choose **Start animation** to follow the diagram from token IDs through all 28 decoder blocks to the output head. On [Slide 3](https://rawcdn.githack.com/unbu-man/NLP-Project/d8066cd13571dbffb7ecfa443e8024806d1bac3f/team/index.html#slide-3), choose **Start lookup** to follow the first two token IDs and the last token ID through the embedding lookup.
 
 The slides show how SeaLLM predicts the next token, how we counted its parameters, and what we found when we ran the tokenizer on Khmer and three other languages. Use **Notes** for a short explanation of each slide.
 

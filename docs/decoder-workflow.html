@@ -14,17 +14,10 @@ button#start{background:#5a3e9c;border-color:#5a3e9c;color:#fff}
 button:disabled{opacity:.5;cursor:default}
 button:focus-visible{outline:3px solid #8a66c7;outline-offset:2px}
 #status{color:#493865;font-size:15px;margin-left:4px}
-.stack{width:min(1170px,calc(100% - 28px));margin:0 0 10px;padding:10px 12px;border:1px solid #d5c7ed;border-radius:10px;background:#faf8fd}
-.stack-header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
-.stack h2{margin:0;font-size:16px;color:#3f2a74}
-.stack p{font-size:13px;line-height:1.35;color:#514764}
-.block-grid{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin:7px 0}
-.block-grid button{padding:5px 0;min-height:30px;font-size:13px}
-.block-grid button.is-complete{background:#e8ddf7;border-color:#af9ad2}
-.block-grid button[aria-current="step"]{background:#5a3e9c;border-color:#5a3e9c;color:#fff}
-#block-transfer{font-weight:700}
-.narrow-detail{display:none;margin-top:8px;padding-top:8px;border-top:1px solid #d5c7ed}
-.narrow-detail h3{margin:0 0 4px;color:#3f2a74;font-size:14px}
+.narrow-detail{display:none;width:calc(100% - 28px);margin:0 0 10px;padding:12px;border:1px solid #d5c7ed;border-top:4px solid #51378f;border-radius:8px;background:#faf8fd}
+.narrow-detail h1{position:static;margin:0 0 10px;font-size:19px;letter-spacing:normal}
+.narrow-detail h2{margin:0 0 4px;color:#3f2a74;font-size:15px}
+.narrow-detail p{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
 #viewport{position:relative;overflow:hidden}
 #slide{width:1280px;height:750px;position:absolute;transform-origin:top left;background:#faf8fd;border-top:7px solid #51378f}
 h1,p{margin:0}
@@ -58,7 +51,6 @@ h1{position:absolute;left:56px;top:23px;font-size:39px;letter-spacing:-1px}
   .controls{gap:5px}
   .controls button{padding:7px 8px;font-size:13px}
   #status{font-size:13px}
-  .block-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
   .narrow-detail{display:block}
   #viewport{display:none}
 }
@@ -69,18 +61,10 @@ h1{position:absolute;left:56px;top:23px;font-size:39px;letter-spacing:-1px}
   <button id="start">Start</button><button id="back">Back</button><button id="next">Next</button><button id="reset">Reset</button><button id="full">Full screen</button>
   <span id="status" role="status">Ready</span>
 </nav>
-<section class="stack" aria-labelledby="stack-title">
-  <div class="stack-header">
-    <h2 id="stack-title">28 decoder blocks</h2>
-    <p>Each block repeats the operations below.</p>
-  </div>
-  <div class="block-grid" id="block-grid" role="group" aria-label="Decoder blocks in order"></div>
-  <p id="block-transfer">Embeddings → Block 1 → … → Block 28 → final RMSNorm</p>
-  <p>Each block has its own weights and passes on the example’s 5 updated vectors of width 3,072.</p>
-  <div class="narrow-detail">
-    <h3 id="narrow-title">Inside a decoder block</h3>
-    <p id="narrow-operation">RMSNorm → causal attention → residual add → RMSNorm → GeGLU → residual add</p>
-  </div>
+<section class="narrow-detail" aria-labelledby="narrow-workflow-title">
+  <h1 id="narrow-workflow-title">SeaLLM 7B v2.5 decoder workflow</h1>
+  <h2 id="narrow-title">Inside a decoder block</h2>
+  <p id="narrow-operation">RMSNorm → causal attention → residual add → RMSNorm → GeGLU → residual add</p>
 </section>
 <div id="viewport">
 <main id="slide" aria-label="SeaLLM decoder workflow">
@@ -159,59 +143,29 @@ const afterStack=[
 ];
 const get=id=>document.getElementById(id);
 const rank=new Map([...beforeStack,...blockOperations,...afterStack].map(({key},i)=>[key,i]));
-const blockNumbers=Array.from({length:blockCount},(_,index)=>index+1);
-const blockButtons=blockNumbers.map(block=>{
-  const button=document.createElement("button");
-  button.type="button";
-  button.textContent=block;
-  button.setAttribute("aria-label",`Block ${block}`);
-  button.addEventListener("click",()=>inspectBlock(block));
-  return button;
-});
-get("block-grid").append(...blockButtons);
 const nodes=[...document.querySelectorAll("[data-step]")];
 const nodesByKey=new Map(nodes.map(node=>[node.dataset.step,node]));
 const edges=[...document.querySelectorAll("[data-to]")];
 const reduced=matchMedia("(prefers-reduced-motion:reduce)");
-const initialTransfer=get("block-transfer").textContent;
 const operationSummary=get("narrow-operation").textContent;
 const steps=[
   ...beforeStack,
-  ...blockNumbers.flatMap(block=>blockOperations.map(operation=>({...operation,block}))),
+  ...Array.from({length:blockCount},(_,index)=>index+1)
+    .flatMap(block=>blockOperations.map(operation=>({...operation,block}))),
   ...afterStack
 ];
 let current=-1;
 let timer=null;
 let pulse=null;
 
-function inspectBlock(block){
-  pause();
-  current=steps.findIndex(step=>step.block===block);
-  render(true);
-}
-function renderStack(step,position){
-  const activeBlock=step?.block;
-  const completeCount=activeBlock ? activeBlock-1 : position>rank.get("H") ? blockCount : 0;
-  blockButtons.forEach((button,index)=>{
-    const block=index+1;
-    button.classList.toggle("is-complete",block<=completeCount);
-    if(block===activeBlock)button.setAttribute("aria-current","step");
-    else button.removeAttribute("aria-current");
-  });
-  const diagramBlock=activeBlock??(completeCount===blockCount ? blockCount : null);
+function renderBlock(step,position){
+  const stackComplete=position>rank.get("H");
+  const diagramBlock=step?.block??(stackComplete ? blockCount : null);
   get("block-heading").textContent=diagramBlock ? `INSIDE BLOCK ${diagramBlock}` : "DECODER BLOCK";
   get("block-input-label").textContent=diagramBlock>1 ? `Input from Block ${diagramBlock-1}` : "Block input";
   get("block-output-label").textContent=diagramBlock&&diagramBlock<blockCount ? `Output to Block ${diagramBlock+1}` : "Project and add";
   get("embedding-to-block").classList.toggle("is-omitted",diagramBlock>1);
-  get("block-to-final-norm").classList.toggle("is-omitted",completeCount<blockCount);
-  const transfer=get("block-transfer");
-  if(activeBlock){
-    const from=activeBlock===1 ? "Embeddings" : `Block ${activeBlock-1}`;
-    const to=activeBlock===blockCount ? "final RMSNorm" : `Block ${activeBlock+1}`;
-    transfer.textContent=`${from} → Block ${activeBlock} → ${to}`;
-  }else{
-    transfer.textContent=completeCount===blockCount ? "Block 28 → final RMSNorm → output" : initialTransfer;
-  }
+  get("block-to-final-norm").classList.toggle("is-omitted",!stackComplete);
 }
 function renderNarrowDetail(step){
   const node=nodesByKey.get(step?.key);
@@ -251,7 +205,7 @@ function animateSignal(edge,durationLimit){
 function render(animate=false){
   const step=steps[current];
   const position=rank.get(step?.key)??-1;
-  renderStack(step,position);
+  renderBlock(step,position);
   renderNarrowDetail(step);
   nodes.forEach(node=>{
     const i=rank.get(node.dataset.step);
@@ -326,7 +280,6 @@ function fit(){
 window.addEventListener("resize",fit);
 const resizeObserver=new ResizeObserver(fit);
 resizeObserver.observe(document.querySelector(".controls"));
-resizeObserver.observe(document.querySelector(".stack"));
 fit();
 render();
 </script>

@@ -72,7 +72,7 @@ h1{position:absolute;left:56px;top:23px;font-size:39px;letter-spacing:-1px}
 <section class="stack" aria-labelledby="stack-title">
   <div class="stack-header">
     <h2 id="stack-title">28 decoder blocks</h2>
-    <p>Select a block to see its operations.</p>
+    <p>Each block repeats the operations below.</p>
   </div>
   <div class="block-grid" id="block-grid" role="group" aria-label="Decoder blocks in order"></div>
   <p id="block-transfer">Embeddings → Block 1 → … → Block 28 → final RMSNorm</p>
@@ -175,23 +175,17 @@ const edges=[...document.querySelectorAll("[data-to]")];
 const reduced=matchMedia("(prefers-reduced-motion:reduce)");
 const initialTransfer=get("block-transfer").textContent;
 const operationSummary=get("narrow-operation").textContent;
-let steps=makeSteps(1);
+const steps=[
+  ...beforeStack,
+  ...blockNumbers.flatMap(block=>blockOperations.map(operation=>({...operation,block}))),
+  ...afterStack
+];
 let current=-1;
 let timer=null;
 let pulse=null;
 
-function makeSteps(detailedBlock){
-  return [
-    ...beforeStack,
-    ...blockNumbers.flatMap(block=>block===detailedBlock
-      ? blockOperations.map(operation=>({...operation,block}))
-      : {key:"H",label:"Attention and GeGLU update the hidden states",block,compact:true}),
-    ...afterStack
-  ];
-}
 function inspectBlock(block){
   pause();
-  steps=makeSteps(block);
   current=steps.findIndex(step=>step.block===block);
   render(true);
 }
@@ -209,7 +203,7 @@ function renderStack(step,position){
   get("block-input-label").textContent=diagramBlock>1 ? `Input from Block ${diagramBlock-1}` : "Block input";
   get("block-output-label").textContent=diagramBlock&&diagramBlock<blockCount ? `Output to Block ${diagramBlock+1}` : "Project and add";
   get("embedding-to-block").classList.toggle("is-omitted",diagramBlock>1);
-  get("block-to-final-norm").classList.toggle("is-omitted",Boolean(diagramBlock&&diagramBlock<blockCount));
+  get("block-to-final-norm").classList.toggle("is-omitted",completeCount<blockCount);
   const transfer=get("block-transfer");
   if(activeBlock){
     const from=activeBlock===1 ? "Embeddings" : `Block ${activeBlock-1}`;
@@ -220,7 +214,7 @@ function renderStack(step,position){
   }
 }
 function renderNarrowDetail(step){
-  const node=step&&!step.compact ? nodesByKey.get(step.key) : null;
+  const node=nodesByKey.get(step?.key);
   const title=get("narrow-title");
   const operation=get("narrow-operation");
   if(node){
@@ -236,12 +230,12 @@ function stopPulse(){
   pulse=null;
   get("signal").setAttribute("visibility","hidden");
 }
-function animateSignal(edge){
+function animateSignal(edge,durationLimit){
   stopPulse();
   if(!edge||reduced.matches)return;
   const signal=get("signal");
   const length=edge.getTotalLength();
-  const duration=Math.min(540,Math.max(230,length*1.08));
+  const duration=Math.min(durationLimit,Math.max(230,length*1.08));
   const begin=performance.now();
   signal.setAttribute("visibility","visible");
   function move(now){
@@ -257,21 +251,20 @@ function animateSignal(edge){
 function render(animate=false){
   const step=steps[current];
   const position=rank.get(step?.key)??-1;
-  const detailed=!step?.compact;
   renderStack(step,position);
   renderNarrowDetail(step);
   nodes.forEach(node=>{
     const i=rank.get(node.dataset.step);
-    const active=detailed&&i===position;
+    const active=i===position;
     node.classList.toggle("active",active);
-    node.classList.toggle("done",i<position||(!detailed&&i===position));
+    node.classList.toggle("done",i<position);
     if(active)node.setAttribute("aria-current","step");
     else node.removeAttribute("aria-current");
   });
   edges.forEach(edge=>{
     const i=rank.get(edge.dataset.to);
-    edge.classList.toggle("now",detailed&&i===position);
-    edge.classList.toggle("passed",i<position||(!detailed&&i===position));
+    edge.classList.toggle("now",i===position);
+    edge.classList.toggle("passed",i<position);
   });
   get("back").disabled=current<0;
   get("next").disabled=current===steps.length-1;
@@ -279,28 +272,29 @@ function render(animate=false){
   get("start").textContent=timer!==null?"Pause":current<0?"Start":current===steps.length-1?"Replay":"Resume";
   const label=step?.block ? `Block ${step.block} of ${blockCount} · ${step.label}` : step?.label;
   get("status").textContent=label??"Ready";
-  if(animate&&detailed)animateSignal(edges.find(edge=>rank.get(edge.dataset.to)===position&&!edge.matches(".skip, .is-omitted")));
-  else stopPulse();
+  if(animate){
+    const edge=edges.find(edge=>rank.get(edge.dataset.to)===position&&!edge.matches(".skip, .is-omitted"));
+    animateSignal(edge,timer===null?540:delayFor(step)-20);
+  }else stopPulse();
 }
 function pause(){
   if(timer!==null)clearTimeout(timer);
   timer=null;
 }
+function delayFor(step){
+  return step?.block>1 ? 180 : 850;
+}
 function schedule(){
-  const delay=steps[current].compact?450:1050;
   timer=setTimeout(()=>{
     current++;
     if(current===steps.length-1)pause();
     else schedule();
     render(true);
-  },delay);
+  },delayFor(steps[current]));
 }
 function toggle(){
   if(timer!==null){pause();render();return;}
-  if(current<0||current===steps.length-1){
-    steps=makeSteps(1);
-    current=0;
-  }
+  if(current<0||current===steps.length-1)current=0;
   schedule();
   render(true);
 }
@@ -314,7 +308,6 @@ get("back").onclick=()=>manual(-1);
 get("next").onclick=()=>manual(1);
 get("reset").onclick=()=>{
   pause();
-  steps=makeSteps(1);
   current=-1;
   render();
 };

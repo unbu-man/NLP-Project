@@ -124,11 +124,28 @@ button:disabled { cursor: default; opacity: 0.5; }
 .text-box a { color: inherit; }
 
 .slide math {
-  font-family: math, "Cambria Math", "Times New Roman", serif;
+  font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", math, serif;
 }
 
-.slide math[displaystyle="true"] {
+.equation-panel,
+.slide .lookup-formula {
+  background: #0b0b0b;
+  color: #fff;
+  border-radius: 0.45cqw;
+}
+
+.equation-panel {
+  padding-inline: 0.45cqw;
+}
+
+.equation-panel p,
+.equation-panel math {
   font-weight: 400;
+  white-space: nowrap;
+}
+
+.equation-panel .math-function {
+  font-style: italic;
 }
 
 .line {
@@ -279,9 +296,9 @@ button:disabled { cursor: default; opacity: 0.5; }
   left: 28%;
   width: 44%;
   margin: 0;
-  color: var(--flow-accent);
+  padding: 0.08cqw 0.35cqw;
   font-size: 1.45cqw;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.2;
   text-align: center;
   white-space: pre-wrap;

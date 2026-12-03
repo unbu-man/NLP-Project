@@ -25,15 +25,15 @@ const lookupFormula = document.querySelector("#lookup-formula");
 const lookupSteps = [
   { parts: [], message: lookupDescription.textContent },
   { parts: ["token-1"], message: "Start with t₁, the token ID at the first position." },
-  { parts: ["token-1", "to-table", "table"], formula: "E[t₁, :]  ·  3,072 values", message: "Use t₁ to select one row of the embedding table E." },
-  { parts: ["to-output", "output", "row-1"], formula: "E[t₁, :] → X[1, :]", message: "Place that vector in the first row of X because the token came first." },
+  { parts: ["token-1", "to-table", "table"], formula: "lookup-table-1", message: "Use t₁ to select one row of the embedding table E." },
+  { parts: ["to-output", "output", "row-1"], formula: "lookup-output-1", message: "Place that vector in the first row of X because the token came first." },
   { parts: ["token-2"], message: "Now take t₂, the token ID at the second position." },
-  { parts: ["token-2", "to-table", "table"], formula: "E[t₂, :]  ·  3,072 values", message: "Use t₂ to select its row of E. The token ID determines which row to read." },
-  { parts: ["to-output", "output", "row-2"], formula: "E[t₂, :] → X[2, :]", message: "Place that vector in the second row of X because the token came second." },
+  { parts: ["token-2", "to-table", "table"], formula: "lookup-table-2", message: "Use t₂ to select its row of E. The token ID determines which row to read." },
+  { parts: ["to-output", "output", "row-2"], formula: "lookup-output-2", message: "Place that vector in the second row of X because the token came second." },
   { parts: ["token-last"], general: true, message: "Skip the middle positions in the diagram and take tₙ, the last token ID. Every middle token uses the same lookup." },
-  { parts: ["token-last", "to-table", "table"], general: true, formula: "E[tₙ, :]  ·  3,072 values", message: "Use the value of tₙ to select its row in the embedding table E." },
-  { parts: ["to-output", "output", "row-last"], general: true, formula: "E[tₙ, :] → X[n, :]", message: "Place the vector in row n of X because tₙ is at position n." },
-  { parts: ["output", "row-1", "row-2", "row-last", "dimensions"], general: true, formula: "n tokens → n × 3,072", message: "One vector per token gives n rows and 3,072 columns in X." },
+  { parts: ["token-last", "to-table", "table"], general: true, formula: "lookup-table-n", message: "Use the value of tₙ to select its row in the embedding table E." },
+  { parts: ["to-output", "output", "row-last"], general: true, formula: "lookup-output-n", message: "Place the vector in row n of X because tₙ is at position n." },
+  { parts: ["output", "row-1", "row-2", "row-last", "dimensions"], general: true, formula: "lookup-matrix", message: "One vector per token gives n rows and 3,072 columns in X." },
 ];
 const blockCount = 28;
 const flowIntro = flowDescription.textContent;
@@ -89,7 +89,10 @@ function showLookupStep(index) {
     part.classList.toggle("lookup-active", step.parts.includes(part.dataset.lookup));
   });
   lookupDescription.textContent = step.message;
-  lookupFormula.textContent = step.formula ?? "";
+  lookupFormula.replaceChildren();
+  if (step.formula) {
+    lookupFormula.append(document.getElementById(step.formula).content.cloneNode(true));
+  }
   lookupFormula.hidden = !step.formula;
   lookupCounter.textContent = `Step ${index} / ${last}`;
   lookupCounter.hidden = index === 0;

@@ -123,6 +123,14 @@ button:disabled { cursor: default; opacity: 0.5; }
 
 .text-box a { color: inherit; }
 
+.slide math {
+  font-family: math, "Cambria Math", "Times New Roman", serif;
+}
+
+.slide math[displaystyle="true"] {
+  font-weight: 400;
+}
+
 .line {
   width: var(--length);
   height: max(0.35px, var(--stroke));

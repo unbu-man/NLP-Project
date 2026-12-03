@@ -29,7 +29,7 @@ GitHub Pages publishing source is `main` and `/docs`. In the repository settings
 
 ## Team presentation
 
-- [Open all 12 team slides](https://rawcdn.githack.com/unbu-man/NLP-Project/dadbc1b9da3364ed4d2dbd12708dd7f06c3c2955/team/index.html)
+- [Open all 12 team slides](https://rawcdn.githack.com/unbu-man/NLP-Project/c0ceb357df5efb2f58ce94eafdd1f7a4c88a5ec0/team/index.html)
 - [Team slide files](team/) · [Original PowerPoint](team/SeaLLM_Architecture_Team.pptx)
 
 ## Architecture and training

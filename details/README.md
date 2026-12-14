@@ -1,5 +1,20 @@
 # SeaLLM 7B v2.5 · Details
 
+**[Start here · Embeddings and multi-head attention](https://raw.githack.com/unbu-man/NLP-Project/details/details/learn.html)** · [Try the decoder](https://raw.githack.com/unbu-man/NLP-Project/details/details/learn.html#step-14) · [Phone PDF](Foundations.pdf)
+
+## Before the slides
+
+Follow **ខ្មែ → ខ្មែរ** in 14 short steps. Each step has a Khmer speaking cue. The IDs are real SeaLLM tokenizer results. The vectors, weights and three possible endings belong to a small teaching example that runs in your browser.
+
+1. Try the four words in step 2. Compare the number of tokens with the number of letters you see.
+2. In steps 3–8, turn an ID into a vector and calculate one head’s attention weights.
+3. In steps 9–13, combine two heads and follow the result through the feed-forward layer, prediction and loss. Compare the small example with SeaLLM.
+4. In step 14, set the query scale to zero. Each visible position should receive 25%. Reset, change the fifth value with the mask on, then repeat with it off. Tap **Run four checks** to verify the results.
+
+To work offline, download [the lesson](learn.html) and [the boards](index.html) into the same folder. Save [Foundations.pdf](Foundations.pdf) beside them for the PDF link.
+
+## [15 whiteboard slides](https://raw.githack.com/unbu-man/NLP-Project/details/details/index.html)
+
 [PowerPoint with speaker notes](details.pptx) · [PDF for phones](details.pdf) · [Browser presentation](index.html)
 
 Download the HTML file and open it in your browser. Choose **Next** or use the arrow keys. On a phone, rotate to landscape to see a larger board. Tap **Speaker notes** for the Khmer cue and English explanation.

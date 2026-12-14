@@ -1,5 +1,7 @@
 # SeaLLM 7B v2.5
 
+**[Start here · Embeddings and multi-head attention](https://raw.githack.com/unbu-man/NLP-Project/details/details/learn.html)** · [Try the decoder](https://raw.githack.com/unbu-man/NLP-Project/details/details/learn.html#step-14) · [Phone PDF](details/Foundations.pdf)
+
 **[Details · 15 whiteboard slides](details/)** · [PowerPoint](details/details.pptx) · [PDF](details/details.pdf)
 
 Class project for the Department of Applied Mathematics and Statistics, Institute of Technology of Cambodia. Alibaba DAMO Academy adapted the pretrained Gemma 7B checkpoint to Southeast Asian languages, including Khmer.

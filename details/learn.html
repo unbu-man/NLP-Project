@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before SeaLLM • A Khmer lesson in 14 steps</title>
+<style>
+:root{--ink:#173344;--teal:#006455;--blue:#174e9c;--red:#ad2c36;--paper:#fffefa;--line:#cddbd9;--tint:#e5f2ed}
+*{box-sizing:border-box}body{margin:0;background:#e8f0ef;color:var(--ink);font:17px/1.47 system-ui,sans-serif}
+main{max-width:750px;margin:auto;padding:14px 10px 100px}
+header,nav,.top,.tags,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:0 0 12px}header a{font-size:.85em;font-weight:650}a{color:var(--teal);text-underline-offset:3px}
+button,select{font:inherit;border:1px solid #b9cec9;border-radius:8px;padding:8px 11px;min-height:44px;background:var(--paper);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.4}#next,button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+header select{max-width:62%;font-size:.89em}
+nav{position:fixed;bottom:0;left:0;right:0;padding:9px max(12px,calc((100% - 720px)/2)) calc(9px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);z-index:3}
+nav output{font-weight:750;font-size:.9em}#progress{position:absolute;top:0;left:0;height:3px;background:var(--red)}
+article{background:var(--paper);padding:clamp(18px,4vw,38px);margin:0 auto 12px;border-radius:10px}
+body.ready article:not(.here){display:none}
+.top{color:var(--teal);font-size:.78em;letter-spacing:.075em;text-transform:uppercase;font-weight:750}
+.top span{color:var(--red);border:2px solid;padding:2px 10px;border-radius:52% 49% 57% 46%;transform:rotate(-5deg);font-size:1.1em}
+h1,h2{font-size:clamp(1.55em,4vw,2.1em);line-height:1.13;letter-spacing:-.03em;margin:.55em 0 .4em;text-wrap:balance}
+h3{font-size:1.04em;margin:.86em 0 .25em;color:var(--teal)}p{margin:.45em 0 .8em}em{color:var(--red);font-style:normal;font-weight:700}
+[lang=km]{font-family:"Noto Sans Khmer","Khmer Sangam MN",sans-serif;line-height:1.75}
+aside{border-top:1px solid var(--line);color:var(--teal);padding-top:.75em;margin-top:1em;font-size:.98em}
+.formula,.hand,.word{text-align:center;font:1.15em/1.55 "DejaVu Serif",Georgia,serif;color:var(--blue);font-variant-numeric:tabular-nums;margin:.6em 0}
+.formula{border-left:3px solid #245498;padding:.5em .3em;background:#edf3fc;font-size:1.03em}
+.word{font-size:1.85em;line-height:1.85}.word span{font-family:"Noto Sans Khmer","Khmer Sangam MN",sans-serif}
+.word em{display:inline-block;border:2px solid;border-radius:50% 45% 51% 44%;min-width:1.65em;transform:rotate(-3deg)}
+table{width:100%;border-collapse:collapse;margin:.5em 0 .8em;text-align:center;font-size:.92em;font-variant-numeric:tabular-nums}
+th{color:var(--teal);font-size:.92em}td,th{padding:.38em .17em;border-bottom:1px solid var(--line)}tr.highlight{background:var(--tint);font-weight:700}
+small,.small{font-size:.85em}.small,small{color:#405864}
+.tokens{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;gap:4px;margin:.7em 0}
+.tokens div{padding:7px 0;background:var(--tint);font-size:.87em}.tokens div:last-child{background:#fae6e7;color:var(--red)}
+.tokens b{font-size:1.65em;display:block}.tokens span{font-size:.82em}
+.track{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;gap:3px}
+.track div{height:78px;display:flex;flex-direction:column;justify-content:end;align-items:center;font-size:.8em}
+.track i{display:block;width:72%;background:var(--blue);min-height:1px}.track.b i{background:var(--red)}
+.track b{font-weight:600}
+.options{display:flex;gap:7px;flex-wrap:wrap;margin:.6em 0}label{display:block;margin:.65em 0}input[type=range]{width:100%;accent-color:var(--teal)}input[type=checkbox]{width:19px;height:19px;vertical-align:middle;accent-color:var(--teal)}
+.answer{padding:.68em .73em;border-left:3px solid var(--teal);background:var(--tint);margin-top:.7em;font-size:.96em}
+.steps{list-style:none;padding:0;margin:.5em 0}.steps li{border-bottom:1px solid var(--line);padding:.58em 0}.steps b{color:var(--blue)}
+sub,sup{line-height:0}.print{display:none}.linkrow{font-size:.89em;margin-top:.7em}button:focus-visible,a:focus-visible{outline:3px solid var(--red)}
+@media(max-width:420px){body{font-size:16px}article{padding:16px}main{padding:9px 6px 105px}button,select{padding:7px 9px}}
+@page{size:450px 940px;margin:0}
+@media print{
+body{background:white;font:17px/1.4 Lato,sans-serif}main{margin:0;padding:0}header,nav,.screen{display:none!important}
+body.ready article,body.ready article:not(.here){display:block!important;break-after:page;width:450px;height:940px;padding:25px 24px 22px;border-radius:0;margin:0}
+article:last-child{break-after:auto!important}.print{display:block}h2,h1{font-size:1.7em}.track div{height:72px}a{text-decoration:none}
+}
+</style>
+<main>
+<header><select aria-label="Choose a lesson" id="menu"></select><a href="index.html">15 boards ↗</a></header>
+<article data-topic="Start here">
+<div class="top">SeaLLM 7B v2.5 · Before the architecture</div>
+<h1>How can a model finish a Khmer word?</h1>
+<div class="word"><span>ខ្មែ</span> + <em><span>រ</span></em> → <span>ខ្មែរ</span></div>
+<p>Imagine covering the last token. What information does a decoder need to guess it?</p>
+<ul class="steps">
+<li><b>1 · Represent.</b> The tokenizer gives each piece an ID. An embedding table turns each ID into a vector.</li>
+<li><b>2 · Read context.</b> Attention compares positions. Each head can weight earlier pieces differently.</li>
+<li><b>3 · Transform.</b> A feed-forward network updates each position’s features.</li>
+<li><b>4 · Predict.</b> The output layer scores possible tokens. Softmax converts scores into probabilities.</li>
+</ul>
+<p>These are parts of one decoder. You can study them separately without first training several models.</p>
+<p class="small">We use real SeaLLM token IDs with invented weights. The final test runs a tiny decoder. It does not measure SeaLLM’s accuracy.</p>
+<p class="screen linkrow"><a href="#step-14">Try the two-head experiment →</a> &nbsp; <a href="Foundations.pdf">Phone PDF</a></p>
+<aside lang="km">យើងចាប់ផ្តើមពីពាក្យ «ខ្មែរ» ហើយសិក្សាថាតើម៉ូដែលអាចទាយអក្សរ «រ» បានយ៉ាងដូចម្តេច។</aside>
+</article>
+<article data-topic="Tokenization">
+<div class="top">Measured · SeaLLM tokenizer</div>
+<h2>What does the model read?</h2>
+<p>A <b>token</b> is one piece from a vocabulary. Its ID is the number used to look it up. One written word can produce several IDs.</p>
+<div class="tokens"><div><b lang="km">ខ</b><span>243106</span></div><div><b lang="km">◌្</b><span>239532</span></div><div><b lang="km">ម</b><span>240970</span></div><div><b lang="km">◌ែ</b><span>243580</span></div><div><b lang="km">រ</b><span>240175</span></div></div>
+<p>Use the first four pieces to predict the red one. Dotted circles help display isolated marks. They add no tokens.</p>
+<h3>Try another word</h3>
+<div class="screen"><div id="words" class="options"></div><div id="pieces" aria-live="polite" class="answer"></div></div>
+<table class="examples"><tr><th>Text</th><th>Tokens</th><th>Pieces</th></tr><tr><td lang="km">សាលា</td><td>4</td><td lang="km">ស · ◌ា · ល · ◌ា</td></tr><tr><td lang="km">ស្រី</td><td>3</td><td lang="km">ស · ◌្រ · ◌ី</td></tr></table>
+<p>Notice the combined piece <b lang="km">◌្រ</b> in <span lang="km">ស្រី</span>. The tokenizer can merge some characters into one token.</p>
+<p class="small">Saved examples were encoded with the pinned tokenizer, without special tokens. No language model weights were needed.</p>
+<aside lang="km">លេខសម្គាល់ថូខិនប្រាប់យើងថាត្រូវរកវានៅឯណាក្នុងតារាង។ លេខធំជាងមិនមានន័យថាសំខាន់ជាងទេ។</aside>
+</article>
+<article data-topic="Embedding">
+<div class="top">Embedding · Lookup</div>
+<h2>How does an ID become a vector?</h2>
+<p>A <b>vector</b> is an ordered list of numbers. A <b>matrix</b> is a table of numbers. The embedding matrix E has one row for each vocabulary ID.</p>
+<div class="formula">xₜ = √d × E[IDₜ]</div>
+<p>Take the fourth ID, <b>243580</b>. Suppose its row is (√2, √2). The example width d is 2, so multiplying by √2 gives <em>x₄ = (2, 2)</em>.</p>
+<table><tr><th>t</th><th>Piece</th><th>ID</th><th>Example xₜ</th></tr>
+<tr><td>1</td><td lang="km">ខ</td><td>243106</td><td>(2, −2)</td></tr><tr><td>2</td><td lang="km">◌្</td><td>239532</td><td>(−2, 2)</td></tr><tr><td>3</td><td lang="km">ម</td><td>240970</td><td>(−2, −2)</td></tr><tr class="highlight"><td>4</td><td lang="km">◌ែ</td><td>243580</td><td>(2, 2)</td></tr></table>
+<h3>Where do these numbers come from?</h3>
+<p>Training adjusts the rows. During prediction the model reads the learned row. Later layers change the representation using context.</p>
+<p class="small">SeaLLM uses 256,000 rows with 3,072 coordinates each. A separate sentence embedding model is useful for tasks like search. Here we need the decoder’s own token table.</p>
+<aside lang="km">យើងយកលេខសម្គាល់ថូខិនទៅជ្រើសរើសជួរដេកមួយ។ ជួរដេកនោះផ្ទុកវ៉ិចទ័ររបស់ថូខិន។</aside>
+</article>
+<article data-topic="Vector math and RMSNorm">
+<div class="top">Math · Prepare the input</div>
+<h2>Two operations to learn first</h2>
+<h3>1. Dot product</h3>
+<p>Multiply matching coordinates, then add the products. A matrix uses one dot product per row to produce a new vector.</p>
+<div class="formula">(1, 2) · (2, 1)<br>= 1 × 2 + 2 × 1 = <b>4</b></div>
+<h3>2. Root mean square normalization</h3>
+<p>RMSNorm adjusts the size of a vector before a sublayer uses it. Start with x₄ = (2, 2).</p>
+<div class="formula">RMS = √((2² + 2²) / 2) = 2<br>u₄ = (2, 2) / 2 = <b>(1, 1)</b></div>
+<table><tr><th>Position</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>First</th><td>1</td><td>−1</td><td>−1</td><td>1</td></tr><tr><th>Second</th><td>−1</td><td>1</td><td>−1</td><td>1</td></tr></table>
+<p>Read <b>down</b> each column to get one token’s normalized vector u. Keep the original x for a residual connection.</p>
+<p class="small">For these nonzero examples, choose ε = 0 and scale 1. SeaLLM adds 10⁻⁶ inside the square root and applies a learned scale.</p>
+<aside lang="km">យើងគុណតម្លៃតាមគូ រួចបូកផលគុណទាំងអស់។ RMSNorm ជួយកែទំហំវ៉ិចទ័រមុនពេលគណនា។</aside>
+</article>
+<article data-topic="Queries, keys and values">
+<div class="top">Self-attention · Head A</div>
+<h2>Why make three vectors?</h2>
+<p>Every visible token produces a query, a key and a value. The same input sequence supplies all three, which is why we call this <b>self-attention</b>.</p>
+<div class="hand">u₄ = (a, b) = (1, 1)<br>↙ &nbsp; ↓ &nbsp; ↘<br>q₄ &nbsp; k₄ &nbsp; v₄</div>
+<table><tr><th>Vector</th><th>Example rule</th><th>Result</th></tr><tr><th>Query</th><td>(a + b, 0)</td><td>(2, 0)</td></tr><tr><th>Key</th><td>((a + b) / 2, 0)</td><td>(1, 0)</td></tr><tr><th>Value</th><td>(2a, b)</td><td>(2, 1)</td></tr></table>
+<h3>What is each one for?</h3>
+<p><b>Query.</b> What does the current position look for?</p>
+<p><b>Key.</b> How well does each position match that query?</p>
+<p><b>Value.</b> What information will each position contribute when we mix the vectors?</p>
+<p class="small">The three rules are matrix multiplications q = W<sub>Q</sub>u, k = W<sub>K</sub>u and v = W<sub>V</sub>u. For example, the two query rows are (1, 1) and (0, 0).</p>
+<aside lang="km">Query និង Key ជួយកំណត់ទម្ងន់។ Value ផ្ទុកព័ត៌មានដែលយើងនឹងយកមកបូកបញ្ចូលគ្នា។</aside>
+</article>
+<article data-topic="Position and masking">
+<div class="top">Self-attention · Order and visibility</div>
+<h2>Where is the token, and what can it see?</h2>
+<h3>RoPE gives position information</h3>
+<p>Rotary position embedding rotates the query and key vectors. In this example we rotate 90° per step, starting at 0°. At position 4, a 270° rotation sends (a, b) to (b, −a).</p>
+<div class="formula">q₄ = (2, 0) → (0, −2)<br>k₄ = (1, 0) → (0, −1)</div>
+<p>The value stays unchanged. Real RoPE uses different rotation frequencies across feature pairs.</p>
+<h3>The causal mask hides the answer</h3>
+<p>Read <em>column 4</em> downward. A zero keeps the score. Adding −∞ makes its attention weight zero.</p>
+<table class="mask"><tr><th>Key</th><th>q₁</th><th>q₂</th><th>q₃</th><th>q₄</th><th>q₅</th></tr>
+<tr><th>1</th><td>0</td><td>0</td><td>0</td><td><em>0</em></td><td>0</td></tr>
+<tr><th>2</th><td>−∞</td><td>0</td><td>0</td><td><em>0</em></td><td>0</td></tr>
+<tr><th>3</th><td>−∞</td><td>−∞</td><td>0</td><td><em>0</em></td><td>0</td></tr>
+<tr><th>4</th><td>−∞</td><td>−∞</td><td>−∞</td><td><em>0</em></td><td>0</td></tr>
+<tr><th>5</th><td>−∞</td><td>−∞</td><td>−∞</td><td><em>−∞</em></td><td>0</td></tr></table>
+<aside lang="km">RoPE ផ្តល់ព័ត៌មានអំពីទីតាំង។ Mask រារាំងទីតាំងទីបួនមិនឱ្យមើលឃើញចម្លើយនៅទីតាំងទីប្រាំ។</aside>
+</article>
+<article data-topic="Single-head attention">
+<div class="top">Head A · Calculate one column</div>
+<h2>Which value gets the most weight?</h2>
+<p>Use the fourth query and each key after rotation. Divide each dot product by the square root of the head width.</p>
+<div class="formula">s₄₄ = (0, −2) · (0, −1) / √2<br>= 2 / √2 ≈ 1.4142</div>
+<table><tr><th>Key</th><th>Rotated k</th><th>Score</th><th>Weight</th></tr>
+<tr><td>1</td><td>(0, 0)</td><td>0</td><td>14.06%</td></tr>
+<tr><td>2</td><td>(0, 0)</td><td>0</td><td>14.06%</td></tr>
+<tr><td>3</td><td>(1, 0)</td><td>0</td><td>14.06%</td></tr>
+<tr class="highlight"><td>4</td><td>(0, −1)</td><td>1.4142</td><td>57.83%</td></tr>
+<tr><td>5</td><td>Hidden</td><td>−∞</td><td>0%</td></tr></table>
+<h3>Apply softmax over positions</h3>
+<p>Exponentiate the scores. This gives (1, 1, 1, 4.1133, 0). Each weight is its share of the sum, 7.1133.</p>
+<div class="formula">α₄⁴ = 4.1133 / 7.1133 ≈ 0.5783</div>
+<p>The fourth position receives about 58% of the attention. This says how strongly to weight its value. We have yet to predict a token.</p>
+<aside lang="km">ទម្ងន់បង្ហាញថាយើងយកព័ត៌មានពីទីតាំងនីមួយៗប៉ុន្មាន។ ទម្ងន់សរុបស្មើ ១។</aside>
+</article>
+<article data-topic="Weighted sum">
+<div class="top">Head A · Multiply and add</div>
+<h2>How does a head return a vector?</h2>
+<p>In the teacher’s layout, each column of V holds one value. Multiply each value by the corresponding attention weight, then add them.</p>
+<div class="formula">Y = VA<br>y₄ = Σⱼ αⱼ⁴ vⱼ</div>
+<table><tr><th>j</th><th>vⱼ</th><th>Weight</th><th>Contribution</th></tr>
+<tr><td>1</td><td>(2, −1)</td><td>.1406</td><td>(.281, −.141)</td></tr>
+<tr><td>2</td><td>(−2, 1)</td><td>.1406</td><td>(−.281, .141)</td></tr>
+<tr><td>3</td><td>(−2, −1)</td><td>.1406</td><td>(−.281, −.141)</td></tr>
+<tr class="highlight"><td>4</td><td>(2, 1)</td><td>.5783</td><td>(1.157, .578)</td></tr>
+<tr><td>5</td><td>Any</td><td>0</td><td>(0, 0)</td></tr></table>
+<h3>Add each coordinate separately</h3>
+<p>Let a = 0.14058 and b = 0.57825. Using unrounded values gives the following result.</p>
+<div class="formula">First = 2a − 2a − 2a + 2b ≈ 0.8753<br>Second = −a + a − a + b ≈ 0.4377</div>
+<p><b>Head A returns (0.8753, 0.4377).</b> The original whiteboard calculation uses this single head.</p>
+<aside lang="km">យើងគុណ Value នឹងទម្ងន់របស់វា ហើយបូកតាមសមាសធាតុ ដើម្បីបានវ៉ិចទ័រថ្មី។</aside>
+</article>
+<article data-topic="Multi-head attention">
+<div class="top">Two heads · Same input</div>
+<h2>What does a second head add?</h2>
+<p>Both heads read the same normalized vectors. Each has its own projections. For a clean comparison, keep the query rule and change the key and value rules.</p>
+<table><tr><th>Vector</th><th>Head A</th><th>Head B</th></tr>
+<tr><th>Key</th><td>((a + b)/2, 0)</td><td>((a − b)/2, 0)</td></tr>
+<tr><th>Value</th><td>(2a, b)</td><td>(a, 2b)</td></tr></table>
+<p>At position 2, u₂ = (−1, 1). Head B makes k₂ = (−1, 0). After a 90° turn this is (0, −1), matching q₄ = (0, −2) strongly.</p>
+<h3>Head A gives most weight to position 4</h3>
+<div class="track" id="barA"></div>
+<h3>Head B gives most weight to position 2</h3>
+<div class="track b" id="barB"></div>
+<p>Apply the same weighted sum to B’s values. Its output is <em>(−0.4377, 0.8753)</em>. The two heads can carry different context into the next operation.</p>
+<aside lang="km">ក្បាល Attention ទាំងពីរទទួលព័ត៌មានដូចគ្នា ប៉ុន្តែប្រើម៉ាទ្រីសផ្សេងគ្នា ដូច្នេះទម្ងន់អាចខុសគ្នា។</aside>
+</article>
+<article data-topic="Join the heads">
+<div class="top">Multi-head attention · Output projection</div>
+<h2>How do four numbers become two?</h2>
+<p><b>Concatenation</b> puts the head outputs side by side. The output matrix Wₒ mixes them and restores the width of the input vector.</p>
+<div class="hand"><span style="color:#174e9c">(0.8753, 0.4377)</span> &nbsp; <em>(−0.4377, 0.8753)</em><br>↘ &nbsp; &nbsp; ↙<br>one vector of length 4</div>
+<table><tr><th>Wₒ</th><th>A₁</th><th>A₂</th><th>B₁</th><th>B₂</th></tr>
+<tr><th>Row 1</th><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><th>Row 2</th><td>0</td><td>1</td><td>0</td><td>1</td></tr></table>
+<p>Our example projection adds matching coordinates. A trained projection can learn different combinations.</p>
+<div class="formula">0.87534 − 0.43767 = 0.43767<br>0.43767 + 0.87534 = 1.31301</div>
+<h3>First residual connection</h3>
+<p>Add the saved input x₄ = (2, 2) to this attention output. The updated state is <b>r₄ ≈ (2.43767, 3.31301)</b>.</p>
+<aside lang="km">យើងតភ្ជាប់លទ្ធផលក្បាលទាំងពីរ បន្ទាប់មកប្រើម៉ាទ្រីសបម្លែងវាទៅទំហំដើម ដើម្បីអាចបូកជាមួយវ៉ិចទ័រដើមបាន។</aside>
+</article>
+<article data-topic="Feed-forward layer">
+<div class="top">Inside the block · GeGLU</div>
+<h2>What happens after attention?</h2>
+<p>Attention combined information across positions. The feed-forward network (FFN) transforms the features at <b>each position separately</b>.</p>
+<h3>1. Normalize the updated vector</h3>
+<div class="formula">n = r₄ / 2.90846 ≈ (0.83813, 1.13909)</div>
+<h3>2. Multiply the gate and the up branch</h3>
+<p>Choose a gate that reads the first coordinate and an up projection that doubles the second. GELU is a smooth nonlinear function. It controls how much signal passes through.</p>
+<div class="formula">GELU(0.83813) ≈ 0.66959<br>2 × 1.13909 ≈ 2.27819<br>g ≈ 0.66959 × 2.27819 ≈ 1.52545</div>
+<h3>3. Project down and add the residual</h3>
+<p>Our down projection gives (g, −g). Add it to r₄ to get h₄ ≈ (3.96312, 1.78756).</p>
+<p>Stop after one block in this example. Final RMSNorm produces <b>z₄ ≈ (1.28915, 0.58147)</b>.</p>
+<aside lang="km">Attention ប្រមូលព័ត៌មានពីទីតាំងផ្សេងៗ។ FFN បម្លែងលក្ខណៈនៅទីតាំងនីមួយៗដោយឡែកពីគ្នា។</aside>
+</article>
+<article data-topic="Prediction and loss">
+<div class="top">Three candidates · Teaching example</div>
+<h2>Does the decoder choose រ?</h2>
+<p>Each possible next token has a row of output weights. Its dot product with z₄ gives one raw score, or <b>logit</b>. For រ we add the two coordinates.</p>
+<div class="formula">ℓ = W₀z₄ + b &nbsp; with b = 0<br>ℓ(រ) ≈ 1.28915 + 0.58147 ≈ 1.87061</div>
+<table><tr><th>Token</th><th>Row</th><th>Logit</th><th>Probability</th></tr>
+<tr class="highlight"><td lang="km">រ</td><td>(1, 1)</td><td>1.87061</td><td>75.88%</td></tr>
+<tr><td lang="km">ក</td><td>(0, 1)</td><td>0.58147</td><td>20.90%</td></tr>
+<tr><td lang="km">ម</td><td>(−1, 0)</td><td>−1.28915</td><td>3.22%</td></tr></table>
+<h3>Softmax over candidates</h3>
+<p>Exponentiate each logit and divide by the sum. The largest probability belongs to រ. Greedy decoding appends it, giving <b lang="km">ខ្មែរ</b>.</p>
+<h3>During training, grade the known answer</h3>
+<div class="formula">Loss = −ln p(រ) ≈ −ln(0.75876) ≈ 0.27607</div>
+<p class="small">The one-head example in the original slides gives 77.13%. Our two-head extension gives 75.88%. Both use invented weights. Extra heads alone do not guarantee higher accuracy.</p>
+<aside lang="km">Softmax ដំបូងគណនាទម្ងន់លើទីតាំង។ Softmax ចុងក្រោយគណនាប្រូបាប៊ីលីតេលើថូខិនដែលអាចជាចម្លើយ។</aside>
+</article>
+<article data-topic="Real architecture">
+<div class="top">SeaLLM 7B v2.5 · Put it together</div>
+<h2>Now read the real architecture</h2>
+<div class="formula">Token IDs → scaled embeddings<br>↓<br>RMSNorm → masked attention → add<br>↓<br>RMSNorm → GeGLU → add<br>↓<br>After 28 blocks → final RMSNorm<br>↓<br>Shared output table → softmax</div>
+<table><tr><th>Quantity</th><th>Lesson</th><th>SeaLLM</th></tr>
+<tr><td>Input width</td><td>2</td><td>3,072</td></tr>
+<tr><td>Attention heads</td><td>2</td><td>16</td></tr>
+<tr><td>Width per head</td><td>2</td><td>256</td></tr>
+<tr><td>Joined width</td><td>4</td><td>4,096</td></tr>
+<tr><td>FFN width</td><td>1</td><td>24,576</td></tr>
+<tr><td>Decoder blocks</td><td>1</td><td>28</td></tr>
+<tr><td>Output choices</td><td>3</td><td>256,000</td></tr></table>
+<p>SeaLLM uses the same table for input and output. Our tiny decoder uses separate scoring rows, simplified rotations and a unit normalization scale.</p>
+<p class="linkrow"><a href="https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5/blob/main/config.json">SeaLLM configuration</a> · <a href="https://arxiv.org/pdf/1706.03762#page=4">Attention paper</a> · <a href="https://github.com/huggingface/transformers/blob/main/src/transformers/models/gemma/modeling_gemma.py">Gemma code</a> · <a href="https://github.com/unbu-man/NLP-Project/tree/details/results">Token IDs</a></p>
+<aside lang="km">ក្បាលចំនួន ១៦ មានទំហំ ២៥៦ ក្នុងមួយក្បាល។ បន្ទាប់ពីតភ្ជាប់គ្នា យើងបម្លែងពី ៤០៩៦ មក ៣០៧២ វិញ។</aside>
+</article>
+<article data-topic="Try the decoder">
+<div class="top">Test · Change one thing at a time</div>
+<h2>Can a future token change the answer?</h2>
+<p>Predict position 5 using position 4. Change the value at the hidden fifth position. The target stays រ.</p>
+<div class="screen">
+<div class="options"><button id="one">A only</button><button id="both">A + B</button><button id="reset">Reset</button></div>
+<label for="strength">Query scale &nbsp; <b id="strengthVal"></b></label>
+<input id="strength" type="range" min="0" max="2" step=".1" value="1">
+<label><input type="checkbox" id="mask" checked> Hide future positions</label>
+<label><input type="checkbox" id="future"> Change the fifth value vector</label>
+<div id="output" aria-live="polite"></div>
+<div class="options"><button id="tests">Run four checks</button></div><div id="checkResults" aria-live="polite"></div>
+</div>
+<h3>Three experiments to explain aloud</h3>
+<ul class="steps">
+<li><b>Compare heads.</b> With A alone, p(រ) ≈ 77.13%. With both heads, p(រ) ≈ 75.88%. Compare the weights before judging the output.</li>
+<li><b>Set the query scale to zero.</b> The four visible scores become equal. Each visible position gets 25%. Position 5 still gets 0%.</li>
+<li><b>Test the mask.</b> Reset. Change the fifth value. With the mask on, the output is identical. Turn masking off and toggle the value again to see why future information must be blocked.</li>
+</ul>
+<div class="print"><div class="answer">Expected checks<br>1. Both heads’ weights sum to 1.<br>2. The masked key receives 0.<br>3. A zero query yields four equal weights.<br>4. Only an unmasked future value can affect the result.</div></div>
+<p class="print linkrow"><a href="https://raw.githack.com/unbu-man/NLP-Project/details/details/learn.html#step-14">Try the decoder in your browser</a> · <a href="https://raw.githack.com/unbu-man/NLP-Project/details/details/index.html">15 whiteboard slides</a></p>
+<p class="screen linkrow"><a href="index.html">Continue to the 15 whiteboard slides →</a></p>
+<aside lang="km">បើ Mask ដំណើរការត្រឹមត្រូវ ការប្ដូរ Value របស់ថូខិនទីប្រាំមិនប៉ះពាល់ដល់លទ្ធផលនៅទីតាំងទីបួនទេ។</aside>
+</article>
+</main>
+<nav><div id="progress"></div><button id="back">← Back</button><output id="counter"></output><button id="next">Next →</button></nav>
+<script>
+const $ = id=>document.getElementById(id)
+const words = [
+ ['ខ្មែរ',['ខ','◌្','ម','◌ែ','រ'],[243106,239532,240970,243580,240175]],
+ ['សាលា',['ស','◌ា','ល','◌ា'],[240755,239773,241477,239773]],
+ ['ស្រី',['ស','◌្រ','◌ី'],[240755,176345,242058]],
+ ['ខ្លា',['ខ','◌្','ល','◌ា'],[243106,239532,241477,239773]]
+]
+words.forEach(([word,pieces,ids])=>{
+ const b=document.createElement('button')
+ b.textContent=word;b.lang='km'
+ b.onclick=()=>{
+  Array.from($('words').children).forEach(node=>node.setAttribute('aria-pressed',String(node===b)))
+  $('pieces').innerHTML='<strong>'+ids.length+' tokens</strong> · <span lang="km">'+pieces.join(' · ')+'</span><br><small>'+ids.join(' &nbsp; ')+'</small>'
+ }
+ $('words').append(b)
+})
+$('words').firstChild.click()
+const sum=arr=>arr.reduce((a,b)=>a+b,0)
+const dot=(v,w)=>sum(v.map((x,i)=>x*w[i]))
+const add=(v,w)=>v.map((x,i)=>x+w[i])
+const norm=v=>v.map(x=>x/Math.sqrt(dot(v,v)/v.length))
+const soft=arr=>{const e=arr.map(x=>Math.exp(x-Math.max(...arr)));return e.map(x=>x/sum(e))}
+const turn=([x,y],i)=>[[x,y],[-y,x],[-x,-y],[y,-x]][i%4]
+const gelu=x=>.5*x*(1+Math.tanh(Math.sqrt(2/Math.PI)*(x+.044715*x**3)))
+function run({both=true,mask=true,future=false,scale=1}={}){
+ const X=[[2,-2],[-2,2],[-2,-2],[2,2],[2,2]]
+ const U=X.map(norm)
+ function head(second){
+  const q=turn([sum(U[3])*scale,0],3)
+  const K=U.map(([a,b],i)=>turn([(a+(second?-b:b))/2,0],i))
+  const V=U.map(([a,b],i)=>future&&i===4?[-6,7]:(second?[a,2*b]:[2*a,b]))
+  const scores=K.map((k,i)=>mask&&i>3?-Infinity:dot(k,q)/Math.sqrt(2))
+  const weights=soft(scores)
+  const out=[0,1].map(j=>dot(weights,V.map(v=>v[j])))
+  return {out,weights}
+ }
+ const A=head(false),B=head(true)
+ const mixed=both?add(A.out,B.out):A.out
+ const r=add(X[3],mixed), n=norm(r)
+ const g=gelu(n[0])*2*n[1]
+ const z=norm(add(r,[g,-g]))
+ const probs=soft([sum(z),z[1],-z[0]])
+ return {A,B,mixed,z,probs,loss:-Math.log(probs[0])}
+}
+function checks(){
+ const a=run(),b=run({future:true}),c=run({scale:0}),d=run({mask:false}),e=run({mask:false,future:true})
+ return [
+ ['Each head sums to 1',[a.A,a.B].every(h=>Math.abs(sum(h.weights)-1)<1e-10)],
+ ['The masked weight is zero',a.A.weights[4]===0&&a.B.weights[4]===0],
+ ['A zero query gives four equal weights',[c.A,c.B].every(h=>h.weights.slice(0,4).every(x=>x===.25))],
+ ['The mask blocks the changed value',a.loss===b.loss&&Math.abs(d.loss-e.loss)>1e-5]
+ ]
+}
+const pct=x=>(x*100).toFixed(2)+'%'
+for(const name of ['A','B']){
+ $('bar'+name).innerHTML=run()[name].weights.map((w,i)=>'<div>'+pct(w)+'<i style="height:'+Math.round(76*w)+'px"></i><b>'+(i+1)+'</b></div>').join('')
+}
+let both=true
+function draw(){
+ const scale=Number($('strength').value),mask=$('mask').checked,future=$('future').checked
+ const res=run({scale,mask,future,both})
+ $('strengthVal').textContent=scale.toFixed(1)
+ $('one').setAttribute('aria-pressed',String(!both));$('both').setAttribute('aria-pressed',String(both))
+ const row=name=>'<tr><th>'+name+'</th>'+res[name].weights.map(w=>'<td>'+(100*w).toFixed(1)+'</td>').join('')+'</tr>'
+ $('output').innerHTML='<table><tr><th>%</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>'+row('A')+(both?row('B'):'')+'</table>'+
+  '<div class="answer">'+(mask?'':'<em>Future information is visible.</em><br>')+'Mixed vector ('+res.mixed.map(x=>x.toFixed(4)).join(', ')+')<br>'+
+  'p(រ) = <b>'+pct(res.probs[0])+'</b> · Loss = '+res.loss.toFixed(5)+'<br>Top choice <b lang="km">'+['រ','ក','ម'][res.probs.indexOf(Math.max(...res.probs))]+'</b></div>'
+}
+$('one').onclick=()=>{both=false;draw()}
+$('both').onclick=()=>{both=true;draw()}
+$('reset').onclick=()=>{both=true;$('mask').checked=true;$('strength').value=1;$('future').checked=false;$('checkResults').textContent='';draw()}
+for (const id of ['strength','mask','future'])$(id).oninput=draw
+$('tests').onclick=()=>{$('checkResults').innerHTML='<b>Checks on standard examples</b><br>'+checks().map(([label,ok])=>(ok?'✓ ':'Failed · ')+label).join('<br>')}
+draw()
+const pages=Array.from(document.querySelectorAll('article'))
+let index=0
+pages.forEach((p,i)=>{
+ $('menu').add(new Option((i+1)+'. '+p.dataset.topic,i))
+ const label=document.createElement('span');label.textContent=(i+1).toString().padStart(2,'0')
+ p.querySelector('.top').prepend(label)
+})
+function display(i){
+ index=Math.min(Math.max(i,0),pages.length-1)
+ pages.forEach((p,n)=>p.classList.toggle('here',n===index))
+ $('back').disabled=index===0;$('next').textContent=index===pages.length-1?'Boards →':'Next →'
+ $('menu').value=String(index);$('counter').textContent=(index+1)+' / '+pages.length
+ $('progress').style.width=((index+1)/pages.length*100)+'%'
+ window.scrollTo(0,0)
+}
+function go(i){
+ if(i>=pages.length){location.href='index.html';return}
+ if(i>=0)location.hash='step-'+(i+1)
+}
+$('menu').onchange=()=>go(Number($('menu').value))
+$('back').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1)
+window.onhashchange=()=>display(Number(location.hash.slice(6))-1||0)
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('select,input'))return
+ if(e.key==='ArrowRight')go(index+1)
+ if(e.key==='ArrowLeft')go(index-1)
+})
+document.body.classList.add('ready')
+window.onhashchange()
+</script></html>

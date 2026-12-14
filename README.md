@@ -1,5 +1,17 @@
 # SeaLLM 7B v2.5
 
+**[Present SeaLLM in class](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Lecture.html)** · [Phone PDF](details/SeaLLM_Lecture.pdf) · [Offline HTML](details/SeaLLM_Lecture.html)
+
+| Section | Slides | Presentation guide |
+|---|---|---|
+| [Architecture](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Lecture.html#talk-3) | 3–15 | Start with symbolic columns. Use slide 11 to open a decoder and slide 14 to follow both residual paths. |
+| [Training](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Lecture.html#talk-16) | 16–24 | Explain the reported stages. Move the probability slider on slide 18. On slide 24, press **train** and observe the small model’s loss and embeddings. |
+| [Khmer compared to other languages](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Lecture.html#talk-25) | 25–29 | Inspect a Khmer word and all 88 Khmer-script entries. Compare the four UDHR translations on slide 28. |
+
+Tap **→** to reveal the next line, **←** to go back and **Notes** for a Khmer speaking cue. Tap the source line for links. The menu opens the slide list and the detailed lesson. Select **← Lecture** to return. On a keyboard, Shift plus an arrow skips the remaining reveals. The PDF shows the completed slides with a snapshot of the classroom run after 80 steps.
+
+The browser experiment trains a small character decoder locally. Its measurements are separate from the published SeaLLM checkpoint. The shared vocabulary supports overlapping scripts, so the presentation gives measured script counts. The additional Thai count uses the same Unicode Script test as the other counts on the pinned vocabulary.
+
 **[Open the 54-slide interactive SeaLLM lesson](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Studio.html)** · [Block explorer](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Studio.html#architecture) · [Training lab](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Studio.html#train) · [Khmer study](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Studio.html#khmer)
 
 **[Start here · Embeddings and multi-head attention](https://raw.githack.com/unbu-man/NLP-Project/details/details/learn.html)** · [Try the decoder](https://raw.githack.com/unbu-man/NLP-Project/details/details/learn.html#step-14) · [Phone PDF](details/Foundations.pdf)

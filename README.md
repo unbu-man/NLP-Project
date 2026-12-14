@@ -1,5 +1,7 @@
 # SeaLLM 7B v2.5
 
+**[Details · 15 whiteboard slides](details/)** · [PowerPoint](details/details.pptx) · [PDF](details/details.pdf)
+
 Class project for the Department of Applied Mathematics and Statistics, Institute of Technology of Cambodia. Alibaba DAMO Academy adapted the pretrained Gemma 7B checkpoint to Southeast Asian languages, including Khmer.
 
 - [Class presentation with speaker notes (PowerPoint)](docs/SeaLLM_7B_v2.5_Presentation.pptx) · [PDF handout](docs/SeaLLM_7B_v2.5_Presentation.pdf)

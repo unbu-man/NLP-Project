@@ -1,5 +1,7 @@
 # SeaLLM 7B v2.5
 
+**[Open the 54-slide interactive SeaLLM lesson](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Studio.html)** · [Block explorer](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Studio.html#architecture) · [Training lab](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Studio.html#train) · [Khmer study](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Studio.html#khmer)
+
 **[Start here · Embeddings and multi-head attention](https://raw.githack.com/unbu-man/NLP-Project/details/details/learn.html)** · [Try the decoder](https://raw.githack.com/unbu-man/NLP-Project/details/details/learn.html#step-14) · [Phone PDF](details/Foundations.pdf)
 
 **[Details · 15 whiteboard slides](details/)** · [PowerPoint](details/details.pptx) · [PDF](details/details.pdf)

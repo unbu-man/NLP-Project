@@ -1,5 +1,31 @@
 # SeaLLM 7B v2.5 · Details
 
+**[Open the 54-slide interactive SeaLLM lesson](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Studio.html)** · [Block explorer](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Studio.html#architecture) · [Training lab](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Studio.html#train) · [Khmer study](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Studio.html#khmer)
+
+## Interactive classroom
+
+Open [SeaLLM_Studio.html](SeaLLM_Studio.html) in a browser or use the link above. The downloaded file includes the equations, diagrams, model and measured data. External references need an internet connection. On a phone, tap **Explore** to reach the controls and **Zoom** to expand a diagram. Tap an equation to enlarge it.
+
+| Slides | What to present |
+|---|---|
+| 1–26 | Write one token per column. Follow X through attention Y and the feed-forward update Z. Use **Show the full derivation** for the intermediate steps. |
+| 27–36 | Choose any decoder block. Follow both residual paths. Compare the published sizes with the smaller live calculation. |
+| 37–48 | Walk through the reported adaptation process. Compare the two masks, the optimizer and the preference objective. Train the teaching model and test a prefix. |
+| 49–54 | Inspect Khmer IDs, script coverage, all Khmer-script entries, article counts and the context budget. |
+
+### Class exercise
+
+1. Open [one training update](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Studio.html#walk). Press **Step** to move from the embedding to backpropagation. Only the final frame applies an update.
+2. Open [the training controls](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Studio.html#train). Reset, keep the original Khmer lines and default settings, then press **+80 steps**. In a local browser run the mean training loss fell from 2.405 to 0.196. Validation reached about 0.918 at step 60 and rose to 0.987 at step 80.
+3. Choose **Test prefix** and enter **ខ្មែ**. The default run selected **រ**. This word occurs in training. The result illustrates memorization, not general language ability.
+4. Edit the training words and sample again. The validation line uses the training alphabet and never supplies gradients. The network lives in this browser tab. Reloading resets it.
+
+The live decoder uses Unicode characters, one block, two heads, fixed RMS scales, a gated FFN, and untied readout weights. Adam and full-batch gradient descent are classroom options. The exact SeaLLM v2.5 optimizer is unconfirmed. **The actual checkpoint is not trained or executed by the deck.**
+
+The separate Khmer BPE panel uses the relevant rows and merges of the pinned tokenizer, with byte fallback. The script table adds Thai to the original five rows by applying the same Unicode Script property test as [the audit](../experiment/tokenizer_study.py) to the base vocabulary. Token pieces shared by languages cannot be assigned exclusively. Shapes, training sources and data links are provided on each slide. KaTeX and Caveat licenses are embedded in the HTML.
+
+## Earlier lessons
+
 **[Start here · Embeddings and multi-head attention](https://raw.githack.com/unbu-man/NLP-Project/details/details/learn.html)** · [Try the decoder](https://raw.githack.com/unbu-man/NLP-Project/details/details/learn.html#step-14) · [Phone PDF](Foundations.pdf)
 
 ## Before the slides

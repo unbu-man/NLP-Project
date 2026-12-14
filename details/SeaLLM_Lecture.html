@@ -187,6 +187,63 @@ body.speaking .dlghead{background:#e1e8ef}
 .lect .hm button{font-variant-numeric:tabular-nums}
 @media (max-aspect-ratio:6/5){.lect table{font-size:.91em}.lect .foot .origin button{font-size:.92em}.lect .line:has(.figure){overflow:visible}.lect .line:has(table){padding-bottom:5px}.lect table td{overflow-wrap:break-word}}
 
+
+.lect .exbar,.lect .xbuttons,.lect .prefixset{display:flex;align-items:center;flex-wrap:wrap;gap:.22em}
+.lect .exbar{border-bottom:1px solid #c0cedd;margin-bottom:.78em;padding-bottom:.5em;font-size:.9em}
+.lect .exbar .spacer{flex:1}
+.lect .exbar select,.lect .exbar .inword,.lect .char,.lect .prefixset button,.lect .xbuttons button{font-family:Georgia,'Noto Serif Khmer',serif}
+.lect .exbar .inword{padding:0 .36em}
+.lect .exbar select{font-size:.79em}
+.lect .exbar button,.lect .xbuttons button{border:1px solid #c2cfda;padding:.16em .5em}
+.lect .prefixset button,.lect .xbuttons button{font-size:.88em;min-width:1.75em}
+.lect .exbar button[aria-pressed=true],.lect .xbuttons button[aria-pressed=true]{background:#f9e3a1;color:#111;border-color:#8a7031}
+.lect .xbuttons{margin:.24em 0}
+.lect .trace{font: .82em/1.32 Georgia,"Noto Serif Khmer",serif;font-variant-numeric:tabular-nums}
+.lect .trace td,.lect .trace th{text-align:right;white-space:nowrap;padding:.32em}
+.lect .trace :is(td,th):first-child{text-align:left}
+.lect .trace .chosen td,.lect .trace tr[data-t]:hover td{background:#fceed0}
+.lect .trace tr[data-t]{cursor:pointer}
+.lect .compact .trace{font-size:.73em}
+.lect .compact .trace td{padding:.17em .3em}
+.lect .sumline{font-size:.9em;padding:.4em .3em;background:#e6eef7;text-align:right}
+.lect .vline{font-size:.79em;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dae4ed;gap:.3em;padding:.23em .05em;font-variant-numeric:tabular-nums}
+.lect .vline i{color:#173663}
+.lect .probLine{font-size:.95em;background:#fcecc7;padding:.35em .6em;display:flex;align-items:center;gap:.24em;justify-content:center}
+.lect .barchart{max-height:14.5em;overflow:auto}
+.lect .hbar{display:grid;width:100%;grid-template-columns:2.25em 1fr 5.1em;line-height:1.48;align-items:center;font: .8em/1.42 Georgia,"Noto Serif Khmer",serif;padding:0;border:0}
+.lect .hbar .axis{display:block;background:linear-gradient(to right,#f4f7fa 49.8%,#c1ccdc 49.8%,#c1ccdc 50.2%,#f4f7fa 50.2%);height:.68em;border-inline:1px solid #bbcddd}
+.lect .hbar .axis i{height:100%;min-width:1px;background:#173663;display:block}
+.lect .hbar .percent{text-align:right;font: .8em var(--mono);padding-right:.2em}
+.lect .hbar.on{background:#fff4dc}
+.lect .hbar.on .axis i{background:#ae3d13}
+.lect .hbar.ticks>span:nth-child(2){display:flex;justify-content:space-between;color:#45556c}
+.lect .hbar.ticks i{font:normal .75em Georgia}
+.lect #probsL .barchart{max-height:11.7em}
+.lect #probsL .probLine{font-size:.76em}
+#dialog .lect .barchart{max-height:62dvh}
+@media(max-aspect-ratio:6/5){
+ .lect .trace td,.lect .trace th{white-space:normal;padding:.31em .19em}
+ .lect .exbar{gap:.28em;font-size:.94em}
+ .lect .exbar button,.lect .xbuttons button{min-height:34px}
+ .lect .exbar .spacer{flex-basis:100%}
+ .lect .trace{font-size:.84em}
+ .lect .hbar{font-size:1em;min-height:32px}
+ .lect .barchart,.lect #probsL .barchart{max-height:24em}
+ .lect .compact .trace{font-size:.83em}
+ .lect .compact .trace td{padding:.28em .05em}
+ .lect .vline{font-size:.87em}
+ .lect .exbar .prefixset button{padding-inline:.22em;min-width:1.6em}
+ .lect .exbar select{font-size:16px}
+ #dialog .lect{font-size:17px}
+}
+
+
+.lect .probLine{flex-wrap:wrap;gap:.12em;padding-inline:.2em}
+.lect .probLine .given{font-size:.84em;overflow-wrap:anywhere}
+.lect.workdetail{font-size:21px}
+.lect .arithmetic{font: .75em Georgia,serif;background:#e4ecf4;color:#173663;padding:.3em .5em}
+@media (max-aspect-ratio:6/5){#dialog .lect.workdetail{font-size:17px}#dialog .lect.workdetail .trace{font-size:.81em}.lect .arithmetic{font-size:.88em}}
+
 </style></head><body><div id="talk"></div><button id="toTalk" data-t="return">← Lecture</button>
 <header><div class="identity"><div class="logo"><i></i><i></i><i></i></div><b>SeaLLM</b> <span>7B v2.5</span></div><div id="tabs"></div><button data-action="menu" aria-label="All slides" class="menu">☰ &nbsp; Slides</button></header>
 <progress id="prog" max="100" value="0"></progress>
@@ -609,7 +666,7 @@ function prediction(){
  if(missing.length||!chars.length||chars.length>16)return top+call('Use 1–16 characters from this model’s alphabet. '+(missing.length?'Unknown characters · '+safe(missing.join(' ')):''))
  let y=net.forward(chars).out.at(-1),p=softmax(y.L.a.map(a=>a/u.temp))
  u.probs=p
- return top+slider('Temperature','temp',u.temp,.1,2,.1)+call('Most likely next character <b lang="km" class="big">'+safe(glyph(net.alphabet[best(p)]))+'</b> · '+pct(Math.max(...p)))+group(btn('Append best','append',0),btn('Sample','append',1),btn('Undo character','undo'))+bars(p.map((v,i)=>[safe(glyph(net.alphabet[i])),v,pct(v)]).sort((a,b)=>b[1]-a[1]).slice(0,7),1,0)+hint('Highest probabilities shown. The full distribution sums to '+fmt(sum(p))+'.')
+ return top+slider('Temperature','temp',u.temp,.1,2,.1)+call('Most likely next character <b lang="km" class="big">'+safe(glyph(net.alphabet[best(p)]))+'</b> · '+pct(Math.max(...p)))+group(btn('Append best','append',0),btn('Sample','append',1),btn('Undo character','undo'))+bars(p.map((v,i)=>[safe(glyph(net.alphabet[i])),v,pct(v)]).sort((a,b)=>b[1]-a[1]),1,0)+hint('All symbols shown. The full distribution sums to '+fmt(sum(p))+'.')
 }
 function maskloss(){
  let w=net.words[u.word],out=net.forward(w.slice(0,-1)).out,l=out.map((o,i)=>-Math.log(o.P[net.id(w[i+1])])),k=l.filter((_,i)=>!u.ignore.includes(i))
@@ -990,7 +1047,7 @@ function contents(){
  case 7:return duo(ln('One head forms a weighted average.')+ln(F`o_t^{(h)}=\sum_{i\le t}\alpha_{it}^{(h)}v_i^{(h)}`,1)+ln('Each head learns its own projections, so the same token can draw from different positions.',2,'sm')+ln(F`y_t=W_O\begin{bmatrix}o_t^{(1)}\\\vdots\\o_t^{(H)}\end{bmatrix}`,2)+ln(defn(F`Y=[y_1\;\cdots\;y_\ell]`),3),ln(fig(450,350,boxL(170,286,110,48,'X',tan,'board-6')+['head 1','head 2','head H'].map((x,j)=>ar(`M225 286L${74+150*j} 234`)+boxL(14+150*j,186,120,46,x,pale,'board-15')+ar(`M${74+150*j} 186L${137+88*j} 134`)).join('')+boxL(72,87,306,46,'concatenate, then Wₒ',blush,'board-16')+ar('M225 87V44')+txt(225,30,'Y',26,navy)))+ln('Heads combine features. Positions stay in order.',3,'sm center'))
  case 8:return duo(ln('The same network reads each column of '+F`Y`+' separately.')+ln(F`a_t=W_1y_t+b_1`,1)+ln(F`h_t=\phi(a_t)`+' changes the features.',2)+ln(F`z_t=W_2h_t+b_2`,3)+ln(defn(F`Z=[z_1\;z_2\;\cdots\;z_\ell]`),3)+ln('This is the basic classroom FFN. SeaLLM adds a gate and residual paths.',4,'sm'),ln(stream([['Tokens','w','board-2'],['Embedding','x','board-4'],['Attention','y','board-15'],['FFN','z','board-20']]))+ln('Attention mixes positions. The FFN mixes features within one position.',4,'sm'))
  case 9:return ln(defn(F`M_\theta:\Sigma^*\to\mathbb R^{|\Sigma|}`+' assigns a distribution to each prefix.'))+duo(ln('Use the last feature column '+F`z_\ell`+'.',1)+ln(F`s=W_{\rm out}z_\ell+b`,1)+ln(F`p_r=\dfrac{e^{s_r}}{\sum_j e^{s_j}}`,2)+ln(F`\sum_r p_r=1`,2)+ln('Choose a token, append it and repeat.',3),ln(fig(450,290,boxL(30,150,106,49,'zℓ',pale,'board-23')+ar('M136 175h42')+boxL(180,150,104,49,'scores',blush,'softmax')+range(3,i=>ar(`M284 175L346 ${55+115*i}`)+txt(386,62+115*i,['p₁','p₂','pₖ'][i],25,navy)).join('')+txt(386,230,'⋮',21)+txt(310,143,'softmax',18,rust))))
- case 10:return duo(ln('SeaLLM 7B v2.5 uses a '+apr('Gemma decoder')+'.')+ln('Read the diagram from bottom to top.',0,'sm')+ln(F`X^{(0)}=\sqrt d\,[x_1\;\cdots\;x_\ell]`,1)+ln('Each of the 28 blocks has its own weights and preserves the width.',2)+ln(F`f=\mathrm{RMSNorm}(X^{(28)}_\ell)`,3)+ln(defn(F`p=\mathrm{softmax}(Ef)`),3)+ln('Tap a box to inspect it. The input and output share one table.',3,'sm'),ln(stacked()))
+ case 10:return duo(ln('SeaLLM 7B v2.5 uses a '+apr('Gemma decoder')+'.')+ln('Read the diagram from bottom to top.',0,'sm')+ln(F`X^{(0)}=\sqrt d\,[x_1\;\cdots\;x_\ell]`,1)+ln('Each of the 28 blocks has its own weights and preserves the width.',2)+ln(F`f=\mathrm{RMSNorm}(X^{(28)}_\ell)`,3)+ln(defn(F`p=\mathrm{softmax}(Ef)`),3)+ln('The input and output share one table. Tap a box for details.',3,'sm'),ln(stacked()))
  case 11:return duo(ln(sizes()),ln('How wide is the attention output?')+ln(F`16\times256=4{,}096`,1)+ln(F`W_Q,W_K,W_V\in\mathbb R^{4096\times3072}`,2,'sm')+ln('Each head gets 256 entries. Every query head has its own key and value head.',2,'sm')+ln(F`W_O\in\mathbb R^{3072\times4096}`,3)+ln('Projection restores width '+golden('3,072')+' so the residual sum is defined.',3))
  case 12:return duo(ln('RMSNorm scales each token independently.')+ln(F`\hat x=\dfrac{(1+\gamma)\odot x}{\sqrt{\frac1d\sum_j x_j^2+\varepsilon}}`,1)+ln('Here '+F`\varepsilon=10^{-6}`+'. The scale is learned.',1,'sm')+ln('RoPE rotates pairs of coordinates in each query and key according to position.',2)+ln(F`(R_tq)^\top R_i k=q^\top R_{i-t}k`,3)+ln('The dot product now depends on relative position.',3,'sm'),ln('<div id="rotor">'+rotation()+'</div>')+ln(rangeL('rot',rot,0,6.28,.01,'Rotation angle')+'Move the angle. Length stays fixed.',0,'sm center'))
  case 13:return duo(ln('Inside one '+apr('pre-normalized block'))+ln(F`Y=\mathrm{Attn}(\mathrm{RMSNorm}(X))`,1)+ln(F`R=X+Y,\quad u=\mathrm{RMSNorm}(R)`,1)+ln(F`g=\mathrm{GELU}(W_g u)\odot(W_u u)`,2)+ln('Multiply the two expanded branches entry by entry at width 24,576.',2,'sm')+ln(F`Z=W_dg,\quad H'=R+Z`,3)+ln('The next block receives '+golden(F`H'`)+'. Tap a box to inspect the operation.',3,'sm'),ln(residual()))
@@ -1011,8 +1068,8 @@ function contents(){
  case 24:{let w=net.words[example],r=net.forward(w).out,keys=['x','Q','Y','Z'],A=r.map(a=>a[keys[feat]].a),max=Math.max(...A.flat().map(Math.abs),.001)
  return ln('Which features change when a character enters the block?')+ln(controls(...['embedding X','rotated Q','attention Y','FFN Z'].map((k,i)=>lb(k,'featL',i,feat===i))))+
  '<div style="overflow:auto"><div class="hm" style="min-width:'+Math.max(10,w.length*2.7)+'em;grid-template-columns:2em repeat('+w.length+',1fr)"><span></span>'+w.map(c=>'<span>'+safe(glyph(c))+'</span>').join('')+range(4,i=>'<span>'+(i+1)+'</span>'+A.map((v,j)=>`<button data-t="hmL" data-x="${4*j+i}" style="background:rgba(${v[i]<0?'175,54,32':'20,57,103'},${Math.abs(v[i])/max});color:${Math.abs(v[i])/max>.6?'white':'#141414'}">${fmt(v[i],2)}</button>`).join('')).join('')+'</div></div>'+ln('<span id="cellL">Each column represents one position. Select a cell for its value.</span>',0,'sm')+ln(sky('Blue is positive.')+' '+apr('Red is negative.')+' Color strength shows relative magnitude within this matrix.',1,'sm')}
- case 25:return duo(ln(defn(F`p(c)=\dfrac{\exp(s_c)}{\sum_j\exp(s_j)}`))+ln('Enter a prefix from the training alphabet.',0,'sm')+ln(prefixForm())+ln('The tallest bar is the most likely next character. Append it, then run the model again.',1,'sm'),ln('<div id="probsL">'+predictL(false)+'</div>'))
- case 26:return duo('<div class="sm"><div class="rule">Character decoder · '+net.alphabet.length+' symbols · width 4 · 2 heads</div><div style="overflow:auto;max-height:3.5em" lang="km">'+net.words.map(a=>safe(a.join(''))).join(' &nbsp; ')+'</div><div class="ruler"></div><div id="graphL">'+graphL()+'</div>'+controls(lb(lectureClock?'pause':'train','runL','',null,'run'),lb('step','oneL'),lb('start again','restartL'),lb('settings','detail','train'))+'</div>','<div class="sm">'+prefixForm()+'<div id="probsL">'+predictL(true)+'</div></div>')
+ case 25:return duo(ln(defn(F`p(c)=\dfrac{\exp(s_c)}{\sum_j\exp(s_j)}`))+ln('Enter a prefix from the training alphabet.',0,'sm')+ln(prefixForm())+ln('Tap a bar for the calculation. The longest bar gives the greedy prediction.',1,'sm'),ln('<div id="probsL">'+predictL(false)+'</div>'))
+ case 26:return duo('<div class="sm"><div class="rule">Character decoder · '+net.alphabet.length+' symbols · width 4 · 2 heads</div><div style="overflow:auto;max-height:3.5em" lang="km">'+net.words.map(a=>safe(a.join(''))).join(' &nbsp; ')+'</div><div class="ruler"></div><div id="graphL">'+graphL()+'</div>'+controls(lb(lectureClock?'pause':'train','runL','',null,'run'),lb('step','oneL'),lb('+80','train80'),lb('start again','restartL'),lb('settings','detail','train'))+'</div>','<div class="sm">'+prefixForm()+'<div id="probsL">'+predictL(true)+'</div></div>')
  }
 }
 const lossL=()=> 'p = '+fmt(prob,2)+' &nbsp; → &nbsp; '+golden('loss = '+fmt(-Math.log(prob),3))
@@ -1027,17 +1084,15 @@ function articleL(){
 function prefixForm(){
  return '<input type="text" id="livePrefix" aria-label="Character prefix" value="'+safe(prefixL)+'" maxlength="32">'+controls(lb('predict','predictL'),lb('append best','appendL'),lb('undo','undoL'),lb('reset input','defaultL'))
 }
-function chartL(P){
- const vals=P.map((p,i)=>[p,net.alphabet[i]]).sort((a,b)=>b[0]-a[0]).slice(0,7),dx=425/vals.length
- return fig(470,278,ar('M23 238H461')+ar('M23 238V10')+vals.map(([p,c],i)=>{
- let x=33+dx*(.5+i),h=187*p/vals[0][0];return rect(x-dx*.31,238-h,dx*.62,h,i?navy:rust,'none')+txt(x,226-h,fmt(p,3),16,'#131313')+txt(x,266,glyph(c),22,'#141414')
- }).join(''))
-}
+let barMode=true
 function predictL(lab){
  const w=Array.from(prefixL)
  if(!w.length||w.length>16||w.some(c=>net.id(c)<0))return '<div class="sm">Use 1–16 symbols from '+safe(net.alphabet.map(glyph).join(' '))+'</div>'+(lab?scatterL():'')
- const P=net.forward(w).out.at(-1).P,k=best(P),c=net.alphabet[k]
- return lab?'<div>Next &nbsp; '+apr(safe(glyph(c)))+' &nbsp; '+pct(P[k])+'</div><div class="sm">Embedding coordinates</div>'+scatterL()+controls(lb('1 × 2','coords',0,!coordL),lb('3 × 4','coords',2,!!coordL)):'<div class="sm rule">Next-character probabilities · step '+net.n+'</div>'+chartL(P)+'<div class="sm center">'+safe(prefixL)+apr(safe(c))+' &nbsp; '+pct(P[k])+'</div>'
+ const rr=net.forward(w).out.at(-1),P=rr.P,k=best(P),c=net.alphabet[k]
+ const toggle=lb(barMode?'Embeddings':'Probabilities','labmode','',null,'run')
+ if(!lab)return liveChart(net,rr)
+ if(barMode)return controls(toggle,'Best '+kmBox(c)+' &nbsp; '+pct(P[k]))+liveChart(net,rr)
+ return controls(toggle)+'<div>Next &nbsp; '+apr(safe(glyph(c)))+' &nbsp; '+pct(P[k])+'</div><div class="sm">Embedding coordinates</div>'+scatterL()+controls(lb('1 × 2','coords',0,!coordL),lb('3 × 4','coords',2,!!coordL))
 }
 function scatterL(){
  const coords=net.E.map(r=>r.a.slice(coordL,coordL+2)),q=Math.max(1.1,...coords.flat().map(Math.abs))*1.07
@@ -1051,7 +1106,7 @@ function graphL(){
 
 
 lecture.push(['Script coverage','scripts','tok lang code'],['The context limit','context','config udhr code'],['Three questions','board-1','card'])
-const orderL=[1,29,...range(18,i=>i+2),23,24,25,26,20,27,21,22,28]
+const orderL=[1,29,2,3,30,4,5,6,31,7,32,8,33,9,34,35,36,37,38,39,40,41,42,10,11,12,13,14,15,16,17,18,43,19,23,24,25,26,20,27,21,22,28]
 const sectionsL=['Architecture','Training','Khmer Compared to Other Languages']
 const labelsL=['','SeaLLM 7B v2.5','The next token','Word embedding','Matrix multiplication','Queries, keys and values','The causal mask','Multi-head attention','The feed-forward network','Next-token probabilities','SeaLLM 7B v2.5','Model dimensions','RMSNorm and RoPE','Inside a decoder block','Parameter count','From Gemma to SeaLLM','Shifted targets','Cross-entropy loss','Updating a weight','Preference alignment','The shared tokenizer','All Khmer entries','The UDHR comparison','Khmer training pairs','Feature map','Next-character prediction','Live training','Script coverage','The context limit','Three questions']
 const speechL=[
@@ -1080,15 +1135,16 @@ const speechL=[
 'ខ្ញុំប្រៀបធៀបខ្លឹមសារនៃមាត្រាទាំង ៣០ ជាបួនភាសា។ ក្នុងទិន្នន័យនេះ អត្ថបទខ្មែរប្រើថូខិនច្រើនជាងអង់គ្លេសប្រហែល ៥,២៩ ដង។',
 'ឥឡូវយើងសាកម៉ូដែលតូចមួយ។ ខ្ញុំជ្រើសតួអក្សរដើម្បីបង្ហាញថា ពេលបន្ថែមតួអក្សរមួយ គោលដៅបន្ទាប់ក៏ផ្លាស់ប្ដូរដែរ។',
 'ជួរឈរនីមួយៗតំណាងឱ្យទីតាំងមួយ។ ចុចលើ X រួច Y និង Z ដើម្បីមើលពីរបៀបដែលតម្លៃផ្លាស់ប្ដូរ។',
-'ខ្ញុំបញ្ចូលផ្នែកដំបូងនៃពាក្យ។ សសរខ្ពស់បំផុតបង្ហាញជម្រើសដែលម៉ូដែលគិតថាអាចកើតឡើងច្រើនជាងគេ។',
+'ខ្ញុំបញ្ចូលផ្នែកដំបូងនៃពាក្យ។ របារវែងបំផុតបង្ហាញជម្រើសដែលម៉ូដែលគិតថាអាចកើតឡើងច្រើនជាងគេ។',
 'ចុច train រួចមើលខ្សែកំហុស និងទីតាំងវ៉ិចទ័រ។ ប្រសិនបើកំហុសលើទិន្នន័យហ្វឹកហាត់ថយចុះ តែកំហុសលើទិន្នន័យផ្ទៀងផ្ទាត់កើនឡើង វាអាចជាសញ្ញានៃការចងចាំទិន្នន័យហួសកម្រិត។',
 'ភាសាច្រើនប្រើអក្សរឡាតាំងដូចគ្នា។ ដូច្នេះយើងអាចរាប់ថូខិនតាមប្រភេទអក្សរ ប៉ុន្តែមិនអាចចាត់ទុកថាជាចំនួនផ្ដាច់មុខរបស់ភាសានីមួយៗបានទេ។',
 'ក្នុងឧទាហរណ៍នេះ អត្ថបទខ្មែរប្រើទំហំបរិបទស្ទើរតែទាំងអស់។ យើងត្រូវទុកកន្លែងសម្រាប់សំណួរ និងចម្លើយផងដែរ។',
 'បទបង្ហាញនេះមានបីផ្នែក។ ដំបូងខ្ញុំពន្យល់ស្ថាបត្យកម្ម បន្ទាប់មកការបណ្ដុះបណ្ដាល ហើយចុងក្រោយប្រៀបធៀបភាសាខ្មែរនឹងភាសាផ្សេងៗ។'
 ]
-const sectionOf=id=>id===1||id===29?-1:id<15?0:id<20||id>=23&&id<=26?1:2
+const sectionOf=id=>id===43?1:id>=30?0:id===1||id===29?-1:id<15?0:id<20||id>=23&&id<=26?1:2
 function extraL(){
- if(slide===29)return ['How does a token become a prediction?','How did the model learn to respond?','How much context does Khmer use?'].map((a,i)=>ln('<div style="margin:1em 0">'+lb((i+1)+'. '+sectionsL[i],'jumpL',[2,15,20][i],null,'agenda')+'<div style="margin:.25em .76em" class="sm">'+a+'</div></div>')).join('')
+ if(slide>=30)return numerical()
+ if(slide===29)return ['How does a token become a prediction?','How did the model learn to respond?','How much context does Khmer use?'].map((a,i)=>ln('<div style="margin:.78em 0">'+lb((i+1)+'. '+sectionsL[i],'jumpL',[2,15,20][i],null,'agenda')+'<div style="margin:.25em .76em" class="sm">'+a+'</div></div>')).join('')+controls(lb('Why រ?  →  worked example','jumpL',39,null,'run'),lb('All character probabilities','jumpL',41))
  if(slide===27)return duo(ln('How many tokens belong to each language?')+ln('The vocabulary has no exclusive allocation by language.',1)+ln('We count an entry when it contains a character from a given script.',2)+ln('English, Malay, Indonesian, Vietnamese and Tagalog share Latin letters. A piece can match several scripts.',3,'sm'),ln('<div class="sm">'+tab(['Script','Matching entries'],DB.scripts.map(r=>[r.script==='Khmer'?golden(r.script):r.script,num(+r.entries)]))+'</div>')+ln('Thai uses the same scan on tokenizer.json.',2,'tiny'))
  if(slide===28)return ln('How much room remains for the question and the reply?')+ln(fig(980,183,DB.totals.slice(0,2).map((d,i)=>txt(124,44+75*i,d.language,24,'#111','end')+rect(140,15+i*75,694,41,'#e7ecf1','none')+rect(140,15+i*75,694*d.tokens_nfc/8192,41,i?rust:navy,'none')+txt(851,44+75*i,num(8192-d.tokens_nfc)+' left',20,navy,'start')).join('')+txt(490,173,'8,192-token context',20,navy)))+ln(defn('Khmer &nbsp; 8,192 − 8,095 = 97 tokens left'),1)+ln('Frequent splits leave less room for a reply. A long passage may need to be divided.',2)+ln('This estimate uses separate article counts. Formatting and joining the articles can change the total.',3,'sm')
  return contents()
@@ -1170,10 +1226,11 @@ function notesL(onlySources){
  if($('dialog').open)closePopup()
  const [,id,src]=lecture[slide-1],entry=pages.find(x=>x.id===id)
  let notes='<div class="kmcue" lang="km">'+speechL[slide]+'</div>'
- if(entry.detail&&![23,24].includes(slide))notes+='<p>'+entry.detail+'</p>'
+ if(slide>=30)notes+='<p>'+extensions[slide-30][4]+'</p>'
+ if(slide<30&&entry.detail&&![23,24].includes(slide))notes+='<p>'+entry.detail+'</p>'
  if(slide===20)notes+='<p>Byte-pair encoding starts from smaller units and repeatedly applies the highest-priority available merge. The resulting pieces map to vocabulary IDs. Try ខ្មែរ and សាលា. This local subset handles Khmer text and spaces without added special tokens.</p>'
  if(slide===26)notes+='<p>Keep the default data and use the prefix ខ្មែ. Train for about 80 steps, pause and check whether រ is most likely. Compare the two losses. The plotted axes show two coordinates from the small embedding table.</p>'
- let extra=slide===27?'Thai was counted using the Unicode Script=Thai property over the same vocabulary. Script counts overlap.':slide===14?'Derived from the published tensor sizes. The output shares the embedding table. Each normalization contributes one learned scale per feature.':slide===22||slide===28?'The project measured NFC-normalized UDHR article bodies separately, omitting headings, the preamble, chat formatting and special tokens.':slide>=23&&slide<=26?'All plotted values come from this file’s small decoder. It trains on the current lines in memory. The chart does not measure the 7B checkpoint.':slide<=9&&slide>1?'Classroom notation uses one token per column. Diagram positions and feature counts illustrate the operation.':slide===17?'The curve is calculated directly from the selected probability using the natural logarithm.':''
+ let extra=slide>=35&&slide!==42?'Classroom calculations use the embedded Decoder with fixed initialization (seed 17), Adam at 0.025, all training targets and five sequences. Values are rounded only for display. Training lines are ខ្មែរ, ខ្មែរខ្មែរ, ខ្លា, សាលា and ភាសា.':slide>=30&&slide<=34?'Numbers in these diagrams illustrate matrix dimensions and indices. The SeaLLM dimensions appear after the worked example.':slide===27?'Thai was counted using the Unicode Script=Thai property over the same vocabulary. Script counts overlap.':slide===14?'Derived from the published tensor sizes. The output shares the embedding table. Each normalization contributes one learned scale per feature.':slide===22||slide===28?'The project measured NFC-normalized UDHR article bodies separately, omitting headings, the preamble, chat formatting and special tokens.':slide>=23&&slide<=26?'All plotted values come from this file’s small decoder. It trains on the current lines in memory. The chart does not measure the 7B checkpoint.':slide<=9&&slide>1?'Classroom notation uses one token per column. Diagram positions and feature counts illustrate the operation.':slide===17?'The curve is calculated directly from the selected probability using the natural logarithm.':''
  popup((onlySources?'Sources · ':'')+labelsL[slide],(onlySources?'':notes)+controls(lb('Open detailed lesson →','detail',id),...(slide===13?[lb('Explore the block','detail','block')]:slide===15?[lb('Training data','detail','data')]:slide===18?[lb('Optimizer','detail','optimizer'),lb('One update','detail','walk')]:[]))+'<hr><p>'+extra+'</p>'+src.split(' ').map(x=>'<p>'+links(x)+'</p>').join(''))
 }
 function trainL(){
@@ -1183,6 +1240,11 @@ function trainL(){
 }
 function handleL(t,x,b){
  const n=Number(x)
+ if(['traceChar','traceAt','checkpoint','selectrow','chooseHead','selectKey','chooseDim','chooseUnit','rolehead'].includes(t))return traceAction(t,n)
+ if(t==='formulaWalk')return openWork(n)
+ if(t==='liveBar'){if($('dialog').open)closePopup();return liveDetail(n)}
+ if(t==='labmode'){barMode=!barMode;$('probsL').innerHTML=predictL(true);return}
+ if(t==='train80'){pauseL();for(let i=0;i<80&&net.n<400;i++)net.step();renderL();return}
  if(t==='return'){resumeL=true;return goL(slide)}
  if(t==='backL'||t==='nextL')return moveL(t==='backL'?-1:1)
  if(t==='menuL')return menuL()
@@ -1237,13 +1299,162 @@ document.addEventListener('keydown',e=>{
  if(!lectureOpen||$('dialog').open)return
  if(e.key==='Enter'&&e.target.id==='kmInput')return handleL('splitL')
  if(e.target.matches('input,textarea,select'))return
- if(e.key==='Enter'&&e.target.matches('g[data-t]'))return handleL(e.target.dataset.t,e.target.dataset.x,e.target)
+ if(e.key==='Enter'&&e.target.matches('g[data-t],tr[data-t]'))return handleL(e.target.dataset.t,e.target.dataset.x,e.target)
  if(e.key===' '&&e.target.matches('button'))return
  if([' ','ArrowRight','ArrowLeft','PageDown','PageUp'].includes(e.key)){e.preventDefault();moveL(e.key==='ArrowLeft'||e.key==='PageUp'?-1:1,e.shiftKey)}
  if(e.key==='n')notesL(false)
  if(e.key==='m')menuL()
 })
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseL()})
+
+
+
+const extensions=[
+['How a lookup works','board-5','math','នៅពេលជ្រើសថូខិនមួយ វ៉ិចទ័រ one-hot មានតម្លៃមួយតែនៅទីតាំងរបស់វា។ ធាតុផ្សេងទៀតស្មើសូន្យ ដូច្នេះនៅសល់តែជួរដេកដែលយើងជ្រើស។','If a token repeats, its ID selects the same learned row. During backpropagation the gradients for all uses of that row add together. A lookup avoids constructing the large one-hot vector.'],
+['From a score to a weight','board-12','math','សម្រាប់សំណួរនៅទីតាំង t ខ្ញុំយកពិន្ទុនីមួយៗទៅគណនាអិចស្ប៉ូណង់ស្យែល ហើយចែកនឹងផលបូកទាំងអស់។ ទម្ងន់សរុបស្មើមួយ។','The denominator contains only visible positions. Subtracting the largest visible score from every score keeps the same probabilities and prevents overflow.'],
+['Why use several heads?','board-15','math','ក្បាលនីមួយៗមានម៉ាទ្រីសផ្ទាល់ខ្លួន។ ដូច្នេះក្បាលពីរអាចយកព័ត៌មានពីទីតាំងខុសគ្នា។ យើងភ្ជាប់លទ្ធផល រួចគុណនឹងម៉ាទ្រីសបញ្ចេញ។','A head forms a weighted sum across positions. Concatenation stacks the results across feature dimensions. The output projection learns how to combine them. The two-head drawing is illustrative.'],
+['Inside the FFN','board-18','math','ក្នុង FFN យើងគុណជួរដេកនៃម៉ាទ្រីសនឹងវ៉ិចទ័រចូល រួចបូក bias។ បន្ទាប់ពីអនុគមន៍មិនលីនេអ៊ែរ យើងគុណម៉ាទ្រីសម្ដងទៀតដើម្បីបាន Z។','The first projection creates hidden features. Without a nonlinear activation, two affine maps could be collapsed into one. The second projection returns the original width. SeaLLM uses a gated variant.'],
+['From X to the final state','block','math model','យើងបានស្គាល់ X, Y និង Z រួចហើយ។ នៅក្នុងប្លុកដែលមានផ្លូវបូក យើងរក្សាព័ត៌មានដើម ហើយបូកលទ្ធផលពី Attention និង FFN។','The saved stream and each update have identical width. Normalization controls scale before a sublayer. The final normalized column f is what the vocabulary projection actually reads.'],
+['A Khmer prefix becomes X','board-4','demo','ខ្ញុំដក រ ចេញពី ខ្មែរ។ នៅសល់ ខ្មែ ដែលជាធាតុចូល។ ជួរឈរនីមួយៗគឺជាវ៉ិចទ័រដែលទាញពីតារាង E របស់ម៉ូដែលតូច។','One code point per input position. The dotted circle only makes a combining mark visible. The output target is held out from this prefix even though the complete word occurs in the training set.'],
+['Two heads read the prefix','attention','demo math','ខ្ញុំជ្រើសក្បាលមួយ ហើយបង្ហាញពិន្ទុនិងទម្ងន់របស់ទីតាំងនីមួយៗ។ ផលបូកនៃទម្ងន់ក្នុងក្បាលនីមួយៗស្មើមួយ។','The query is at the last visible position. q and k here have already been rotated. Select a row to check its two-coordinate dot product. The table is recomputed for the selected prefix.'],
+['Combine the heads to get Y','projections','demo math','យើងយកលទ្ធផលពីក្បាលទាំងពីរមកភ្ជាប់គ្នា។ ជួរដេកនីមួយៗនៃម៉ាទ្រីសបញ្ចេញគុណនឹងវ៉ិចទ័រនេះ ដើម្បីបង្កើតធាតុមួយនៃ Y។','Choose a coordinate to trace its four products. The joined vector uses both attention heads. The output Y is the update before the residual addition.'],
+['How the gate produces Z','ffn','demo model','ខ្ញុំបូក Y ទៅ X រួចធ្វើ RMSNorm។ ច្រកមួយប្រើ GELU ហើយគុណតាមធាតុជាមួយច្រកមួយទៀត។ លទ្ធផលត្រូវបង្រួមមកវិញឱ្យបាន Z។','The miniature FFN has six hidden units. Its down projection mixes all six products into four coordinates. After adding Z, normalize again to obtain the vector f for prediction.'],
+['One score for each character','output','demo','តម្លៃពិន្ទុរបស់ រ បានពីផលគុណស្កាលែររវាងជួរដេករបស់ រ និងវ៉ិចទ័រ f។ ខ្ញុំគុណធាតុដែលត្រូវគ្នាម្ដងមួយៗ រួចបូកលទ្ធផល។','The row Wc was learned by the teaching model. The same final state f is used for every output character. This experiment uses a separate output table without a bias. SeaLLM shares its input table with the output.'],
+['Where the probability comes from','softmax','demo loss','ខ្ញុំគណនា exp នៃពិន្ទុនីមួយៗ រួចបូកចូលគ្នា។ ដើម្បីរកប្រូបាប៊ីលីតេរបស់ រ ខ្ញុំយក exp នៃពិន្ទុរបស់ រ ចែកនឹងផលបូកនេះ។','Tap a row to change the numerator. Every output symbol stays in the denominator. The displayed values are rounded after computing with full precision. The code evaluates an equivalent max-shifted softmax for numerical stability.'],
+['Which character comes next?','test','demo','សូមចុចលើសសររបស់ រ។ ប្រៀបធៀបមុននិងក្រោយការហ្វឹកហាត់។ វាជាប្រូបាប៊ីលីតេមានលក្ខខណ្ឌលើអក្សរដែលបានឃើញ។','Each bar uses the same denominator. The highest bar gives the greedy prediction. Sampling can select a different character. This is a learned distribution over nine observed symbols, not a measured SeaLLM probability.'],
+['What changes in SeaLLM?','architecture','config model demo','រូបមន្តដូចគ្នាអាចអនុវត្តលើម៉ូដែលធំ។ ចំនួនធាតុ ចំនួនក្បាល និងចំនួនប្លុកផ្លាស់ប្ដូរ។ SeaLLM ប្រើថូខិន ហើយប្រើតារាង E រួមគ្នា។','The small run makes the arithmetic readable. The actual checkpoint predicts vocabulary pieces. Reproducing a real SeaLLM probability requires running its tokenizer and weights for the exact prefix.'],
+['Why training changes the bars','gradient','demo loss','បើគោលដៅគឺ រ ម៉ូដែលត្រូវបង្កើនពិន្ទុរបស់វា។ គម្លាតរវាងប្រូបាប៊ីលីតេនិងមួយ ជាដេរីវេនៃកំហុសតាមពិន្ទុរបស់ រ។','Both columns use the same Khmer prefix and random initialization. The later model uses 80 full-batch Adam steps at learning rate 0.025. Every eligible training pair contributes. A single example’s gradient illustrates the local direction.']
+]
+extensions.forEach(([title,id,src,km,en],i)=>{lecture.push([title,id,src]);labelsL[30+i]=title;speechL[30+i]=km})
+const exDefaults={...opt}
+let chosenRow=1,chosenHead=0,chosenKey=0,chosenDim=0,hiddenUnit=1,chosenWord=0,seen=4,trained=true,shownChar='រ',livePick='រ',roleHead=0
+const exModels=[]
+function prepareExamples(){
+ if(exModels.length)return
+ const prior={...opt};Object.assign(opt,exDefaults)
+ try{for(let steps of [0,80]){
+ const d=new Decoder(opt.text,opt.held);d.record()
+ for(let i=0;i<steps;i++)d.step()
+ exModels.push(d)
+ }}finally{Object.assign(opt,prior)}
+}
+const digits=(a,d=3)=>a.map(x=>fmt(x,d)).join(' ,  '),vis=c=>safe(glyph(c)),kmBox=c=>'<span class="char" lang="km">'+vis(c)+'</span>'
+function exState(){
+ prepareExamples()
+ const d=exModels[+trained],word=d.words[chosenWord],w=word.slice(0,seen),next=word[seen],all=d.forward(w).out,r=all.at(-1),c=d.id(shownChar),ex=r.L.a.map(Math.exp),den=sum(ex)
+ return {d,word,w,next,all,r,c,ex,den}
+}
+function xBar(s,words=false){
+ const {w,next,word}=s
+ return '<div class="exbar">'+(words?'<select aria-label="Training word" id="exword">'+[0,2,3,4].map(i=>'<option value="'+i+'" '+(chosenWord===i?'selected':'')+'>'+s.d.words[i].join('')+'</option>').join('')+'</select>':'')+
+ (words?'<div class="prefixset">'+word.slice(0,-1).map((v,j)=>lb(vis(v),'traceAt',j+1,j<seen)).join('')+'</div>':'')+
+ '<span class="inword">'+safe(w.join(''))+' → '+golden(vis(next))+'</span><span class="spacer"></span>'+lb('Before training','checkpoint',0,!trained)+lb('80 steps','checkpoint',1,trained)+'</div>'
+}
+function rowButtons(letters,key,active){
+ return '<div class="xbuttons">'+letters.map((s,i)=>lb(s,key,i,i===active)).join('')+'</div>'
+}
+function traceTable(head,rows,k,sel){
+ return '<table class="trace"><thead><tr>'+head.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,j)=>'<tr '+(j===sel?'class="chosen"':'')+' '+(k?'data-t="'+k+'" data-x="'+j+'" role="button" tabindex="0"':'')+'>'+row.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+const traceVec=(label,a)=>'<div class="vline"><i>'+label+'</i><span>['+digits(a)+']</span></div>'
+function outputCalc(d,r,c){
+ let row=d.W[c].a
+ return traceTable(['j','W row','f','W × f'],row.map((v,i)=>[i+1,fmt(v,4),fmt(r.F.a[i],4),fmt(v*r.F.a[i],4)]))+'<div class="sumline">Sum for '+kmBox(d.alphabet[c])+' &nbsp; = &nbsp; '+fmt(r.L.a[c],5)+'</div>'
+}
+function probabilityLine(d,r,c){
+ const prefix=d===net?prefixL:exState().w.join('')
+ const den=sum(r.L.a.map(Math.exp))
+ return '<div class="probLine"><span class="given">P('+kmBox(d.alphabet[c])+' | '+safe(prefix)+') ≈ </span>'+TeX(String.raw`\frac{e^{${fmt(r.L.a[c],4)}}}{${fmt(den,4)}}\approx ${fmt(r.P[c]*100,3)}\%`)+'</div>'
+}
+function fullBars(d,r,c,action='traceChar'){
+ let p=r.P
+ return '<div class="barchart" aria-label="All next-character probabilities">'+p.map((v,j)=>`<button data-t="${action}" data-x="${j}" class="hbar ${j===c?'on':''}" aria-pressed="${j===c}">${kmBox(d.alphabet[j])}<span class="axis"><i style="width:${100*v}%"></i></span><span class="percent">${fmt(100*v,3)}%</span></button>`).join('')+'<div class="hbar ticks"><span></span><span><i>0</i><i>50%</i><i>100%</i></span><span></span></div></div>'
+}
+function symSlides(){
+ const F=eqn,j=chosenRow+1
+ switch(slide){
+ case 30:return duo(ln('Why does multiplying by a one-hot vector select a row?')+ln(rowButtons(['v₁','v₂','v₃'],'selectrow',chosenRow))+ln(F`x_t=E^\top e_{${j}}`,1)+ln(F`(x_t)_a=\sum_{r=1}^K E_{ra}(e_{${j}})_r`,2)+ln('Only row '+golden(j)+' survives. Its entries become the coordinates of '+F`x_t`+'.',3,'sm'),ln('<div class="sm center">Illustration with three vocabulary rows</div>'+traceTable(['Token','Col 1','Col 2','Col 3','e'],range(3,i=>['v'+(i+1),...range(3,k=>F`E_{${i+1}${k+1}}`),+(i===chosenRow)]),'selectrow',chosenRow))+ln(F`x_t=\begin{bmatrix}E_{${j}1}\\E_{${j}2}\\E_{${j}3}\end{bmatrix}`,1,'center')+ln('The table is learned. The ID only selects a row.',3,'sm'))
+ case 31:return duo(ln(golden('Which positions matter most?'))+ln('At position '+F`t`+' keep only keys '+F`i\le t`+'.',1)+ln(F`s_i=\frac{k_i^\top q_t}{\sqrt{d_h}},\quad u_i=e^{s_i}`,1)+ln(F`D=\sum_{j\le t} u_j,\qquad\alpha_i=u_i/D`,2)+ln('The weights are nonnegative and sum to one. A larger score receives more weight.',3,'sm'),ln(traceTable(['Key','Score','Weight','Contribution'],['1','2','\\cdots','t'].map(i=>i==='\\cdots'?['⋮','⋮','⋮','⋮']:[F`k_${i}`,F`s_${i}`,F`u_${i}/D`,F`\alpha_${i}v_${i}`])))+ln(defn(F`o_t=\alpha_1v_1+\cdots+\alpha_tv_t`),3,'center')+ln('Each value vector is multiplied by one scalar weight.',4,'sm center'))
+ case 32:return duo(ln('The same input can produce different attention patterns.')+ln(rowButtons(['Head 1','Head 2'],'rolehead',roleHead))+ln(F`Q^{(${roleHead+1})}=W_Q^{(${roleHead+1})}X`,1)+ln(F`A^{(${roleHead+1})}=\mathrm{softmax}_{\rm col}(S^{(${roleHead+1})})`,2)+ln(F`O^{(${roleHead+1})}=V^{(${roleHead+1})}A^{(${roleHead+1})}`,2)+ln('Each head has its own Q, K and V weights. They are learned together.',3,'sm'),ln(fig(460,304,boxL(172,245,116,45,'X',tan)+[0,1].map(i=>ar(`M230 245L${112+236*i} 211`)+obj('rolehead',i,boxL(14+236*i,160,196,50,'Q, K, V   ·   '+(i+1),i===roleHead?blush:pale))+ar(`M${112+236*i} 160V119`)+boxL(52+236*i,76,120,42,i?'O²':'O¹',i===roleHead?blush:pale)+ar(`M${112+236*i} 76L${179+102*i} 49`)).join('')+boxL(105,3,250,45,'stack, then project',tan)))+ln(F`Y=W_O\begin{bmatrix}O^{(1)}\\ O^{(2)}\end{bmatrix}`,3,'center'))
+ case 33:return duo(ln('Follow one position through the FFN.')+ln(F`a_j=\sum_{r=1}^d W_{1,jr}y_r+b_{1,j}`,1)+ln(F`h_j=\phi(a_j)`,2)+ln('Without this nonlinearity the two projections would act like one affine map.',2,'sm')+ln(F`z_i=\sum_{j=1}^m W_{2,ij}h_j+b_{2,i}`,3),ln(fig(460,290,range(2,k=>range(4,j=>draw(`M60 ${78+126*k}L229 ${35+70*j}L400 ${78+126*k}`,j===1?rust:'#abc0d4',j===1?2:1.15)).join('')).join('')+range(2,k=>boxL(25,57+126*k,70,42,k?'y₂':'y₁',pale)+boxL(365,57+126*k,70,42,k?'z₂':'z₁',tan)).join('')+range(4,j=>boxL(193,14+70*j,72,42,['h₁','h₂','h₃','h₄'][j],j===1?blush:'white')).join('')))+ln('Expand from width d to m. Project back to d.',1,'sm center')+ln('Repeat with the same weights at every position.',3,'sm center'))
+ case 34:return duo(ln('How do the pieces fit together?')+ln(F`X=\mathrm{Embed}(w_1,\ldots,w_\ell)`,1)+ln(F`Y=\mathrm{Attn}(\mathrm{Norm}(X))`,2)+ln(F`R=X+Y`,2)+ln(F`Z=\mathrm{FFN}(\mathrm{Norm}(R))`,3)+ln(defn(F`f=\mathrm{Norm}(R+Z)_\ell`),4)+ln('Use the last column to score each possible next token.',4,'sm'),ln(residual()))
+ }
+}
+
+
+function numerical(){
+ if(slide<=34)return symSlides()
+ const s=exState(),{d,w,r,all,c,next,ex,den}=s,F=eqn
+ const head=xBar(s,[35,41].includes(slide)),h=chosenHead,k=Math.min(chosenKey,w.length-1),row=chosenDim,m=hiddenUnit
+ const sub=(a,j)=>a.slice(j*2,j*2+2)
+ const letter=kmBox(d.alphabet[c])
+ const dims=rowButtons(['1','2','3','4'],'chooseDim',row)
+ switch(slide){
+ case 35:return head+duo(ln('The small classroom decoder reads '+golden(w.join(''))+' and tries to predict '+apr(vis(next))+'.')+ln('Every visible symbol selects a row from its learned embedding table.',1,'sm')+ln(F`X=[x_1\;\cdots\;x_{${w.length}}]\in\mathbb R^{4\times ${w.length}}`,2)+ln('Choose a different prefix above. The last visible column supplies the next query.',3,'sm'),ln(traceTable(['X',...w.map(kmBox)],range(4,i=>[i+1,...all.map(o=>fmt(o.x.a[i]))])))+ln('One column per Unicode code point. A dotted circle makes combining signs visible.',1,'sm')+ln('The demo uses five Khmer training lines. The live lab has its own weights.',3,'sm')+lb('Calculate a query →','formulaWalk',35,null,'arithmetic'))
+ case 36:return head+duo(ln(rowButtons(['Head 1','Head 2'],'chooseHead',h))+ln(traceTable(['Key','Score','Weight'],w.map((v,i)=>[kmBox(v),fmt(r.scores[h][i],4),fmt(r.weights[h][i],4)]),'selectKey',k))+ln('Select a key to inspect its dot product.',0,'sm')+lb('Show weighted values →','formulaWalk',36,null,'arithmetic'),ln('For key '+kmBox(w[k])+' and the final query,')+ln(traceVec('q',sub(r.Q.a,h))+traceVec('k',sub(all[k].K.a,h)),1)+ln(F`s_{${k+1}}=\frac{q^\top k}{\sqrt{2}}\approx ${fmt(r.scores[h][k],4)}`,2)+ln(F`\alpha_{${k+1}}=\frac{\exp(${fmt(r.scores[h][k],4)})}{${fmt(sum(r.scores[h].map(Math.exp)),4)}}\approx ${fmt(r.weights[h][k],4)}`,3,'sm')+ln(traceVec('o',sub(r.joined.a,h)),4)+ln('Each coordinate of o is a weighted sum of the corresponding values.',4,'sm'))
+ case 37:return head+duo(ln('Each head returns two features.')+ln(traceVec('o₁',sub(r.joined.a,0))+traceVec('o₂',sub(r.joined.a,1)))+ln('Stack the two results into one vector.',1,'sm')+ln(traceVec('o',r.joined.a),1)+ln(F`y_i=\sum_{j=1}^4(W_O)_{ij}\,o_j`,2)+ln(traceVec('Yₜ',r.Y.a),3),ln('Choose an output coordinate.'+dims,1,'sm')+ln(traceTable(['j','W row','o','Product'],d.O[row].a.map((a,i)=>[i+1,fmt(a),fmt(r.joined.a[i]),fmt(a*r.joined.a[i],4)])),2)+ln(defn('Sum for y'+['₁','₂','₃','₄'][row]+' ≈ '+fmt(r.Y.a[row],4)),3,'center'))
+ case 38:return head+duo(ln(F`R=X+Y,\;\;u=\mathrm{RMSNorm}(R)`,'0','sm')+ln(traceVec('Rₜ',r.R.a)+traceVec('uₜ',r.N.a))+ln('Choose a hidden unit.'+rowButtons(['1','2','3','4','5','6'],'chooseUnit',m),1,'sm')+ln(F`g_{${m+1}}=\mathrm{GELU}(${fmt(r.G.a[m])})\times(${fmt(r.U.a[m])})`,1,'sm')+ln(defn('Gate product ≈ '+fmt(r.M.a[m],5)),1,'sm')+lb('Open the FFN arithmetic →','formulaWalk',38,null,'arithmetic'),ln('Project all six products back to width four.',2,'sm')+ln(F`Z=W_d g`,2)+ln(traceVec('Zₜ',r.Z.a)+traceVec('Rₜ + Zₜ',r.H.a),2)+ln(F`f=\mathrm{RMSNorm}(R_t+Z_t)`,3,'sm')+ln(traceVec('f',r.F.a),3)+ln('This same f will be used to score every candidate.',3,'sm'))
+ case 39:return head+duo(ln('Select an output symbol.')+ln(rowButtons(d.alphabet.map(vis),'traceChar',c))+ln(traceVec('f',r.F.a),1)+ln(traceVec('W row',d.W[c].a),1)+ln(F`s_c=W_c f=\sum_{j=1}^4 W_{cj}f_j`,2)+ln('The score can be negative or larger than one. It still needs softmax.',3,'sm'),ln('How does '+letter+' get its score?')+ln(outputCalc(d,r,c),2)+lb('How did we get f?','formulaWalk',39,null,'arithmetic'))
+ case 40:return head+duo(ln(traceTable(['c','Score','exp(score)','P(c)'],d.alphabet.map((v,i)=>[kmBox(v),fmt(r.L.a[i],3),fmt(ex[i],4),fmt(r.P[i]*100,3)+'%']),'traceChar',c),'0','compact'),ln('Select any row to follow the calculation.',0,'sm')+ln(F`p(c\mid w_{1:t})=\frac{e^{s_c}}{\sum_{j=1}^{${d.alphabet.length}} e^{s_j}}`,1)+ln('For '+letter+', the numerator is '+apr(fmt(ex[c],5))+'.',2,'sm')+ln('Sum the entire exp column to get '+sky(fmt(den,5))+'.',3,'sm')+ln(probabilityLine(d,r,c),4)+ln('All probabilities add to 100% before rounding.',4,'sm'))
+ case 41:return head+duo(ln('What can follow '+golden(w.join(''))+'?')+ln(fullBars(d,r,c)),ln('Tap any bar to see its probability.',0,'sm')+ln(probabilityLine(d,r,c))+ln('Highest probability &nbsp; '+apr(vis(d.alphabet[best(r.P)]))+' &nbsp; '+fmt(Math.max(...r.P)*100,3)+'%',1,'sm')+ln('The target in this word is '+kmBox(next)+'. A model can still give another symbol a higher probability.',2,'sm')+ln(controls(lb('See the dot product','jumpL',39),lb('See softmax','jumpL',40)))+ln('These are all '+d.alphabet.length+' symbols learned by this classroom decoder.',2,'sm'))
+ case 42:return ln('Which parts of the calculation carry over?')+ln(traceTable(['Operation','Classroom decoder','SeaLLM 7B v2.5'],[['Input','9 Unicode symbols','256,000 token IDs'],['Embedding width','4','3,072'],['Attention','2 heads × 2','16 heads × 256'],['Gated FFN width','6','24,576'],['Decoder blocks','1','28'],['Logits','Separate W times f','Shared E times f']]),1)+ln('Both use softmax over every output score. A real SeaLLM probability requires its tokenizer and weights.',2,'sm')
+ case 43:{
+ let before=exModels[0].forward(w).out.at(-1),after=exModels[1].forward(w).out.at(-1),i=d.id(next)
+ return ln('After '+golden(w.join(''))+', the training target is '+apr(vis(next))+'.')+ln(traceTable(['Same prefix','Step 0','Step 80'],[['Target probability',...([before,after].map(x=>fmt(x.P[i]*100,3)+'%'))],['Loss for this target',...([before,after].map(x=>fmt(-Math.log(x.P[i]),4)))],['Gradient on its score',...([before,after].map(x=>fmt(x.P[i]-1,4)))]]))+ln(F`L=-\log p(c_*),\qquad \frac{\partial L}{\partial s_{c_*}}=p(c_*)-1`,1)+ln('A negative gradient pushes the target score upward under gradient descent. As its probability approaches one, that push weakens.',2,'sm')+ln('The demo trained on this word. This result can reflect memorization.',3,'sm')
+ }
+ }
+}
+function traceAction(t,n){
+ if(t==='selectrow')chosenRow=n
+ if(t==='rolehead')roleHead=n
+ if(t==='checkpoint')trained=!!n
+ if(t==='chooseHead')chosenHead=n
+ if(t==='selectKey')chosenKey=n
+ if(t==='chooseDim')chosenDim=n
+ if(t==='chooseUnit')hiddenUnit=n
+ if(t==='traceAt'){seen=n;shownChar=exState().next;chosenKey=0}
+ if(t==='traceChar')shownChar=exState().d.alphabet[n]
+ if(['selectrow','chooseHead','selectKey','chooseDim','chooseUnit','rolehead','traceChar'].includes(t))stepNo=100
+ renderL()
+}
+document.addEventListener('change',e=>{
+ if(e.target.id==='exword'){chosenWord=+e.target.value;seen=exModels[0].words[chosenWord].length-1;shownChar=exState().next;chosenKey=0;renderL()}
+})
+function liveChart(d,r){
+ let c=d.id(livePick)
+ if(c<0)c=best(r.P)
+ return '<div class="sm rule">All '+d.alphabet.length+' symbols · step '+d.n+'</div>'+fullBars(d,r,c,'liveBar')+probabilityLine(d,r,c)
+}
+function liveDetail(i){
+ pauseL()
+ const w=Array.from(prefixL)
+ if(!w.length||w.length>16||w.some(v=>net.id(v)<0))return
+ const r=net.forward(w).out.at(-1)
+ if(i<0)i=best(r.P)
+ livePick=net.alphabet[i]
+ if(slide===25)$('probsL').innerHTML=predictL(false)
+ popup('All symbols · step '+net.n,'<div class="lect"><div class="duo"><div>'+fullBars(net,r,i,'liveBar')+'</div><div>'+outputCalc(net,r,i)+probabilityLine(net,r,i)+'<div class="sm">Divide exp(score) by the sum over all '+net.alphabet.length+' symbols. Values are rounded for display.</div></div></div></div>')
+}
+
+
+function openWork(page){
+ const {d,r,all,w}=exState(),h=chosenHead,k=Math.min(chosenKey,w.length-1),m=hiddenUnit
+ const normText=(x,y)=>{
+ let ss=dot(x,x),scale=Math.sqrt(ss/4+1e-6)
+ return '<p>Square each entry, average the four squares, then add ε before taking the square root.</p>'+eqn`b=\sqrt{\frac{${fmt(ss,5)}}4+10^{-6}}\approx ${fmt(scale,5)}`+traceTable(['j','Input','Input ÷ b'],x.map((a,i)=>[i+1,fmt(a,5),fmt(y[i],5)]))+'<p class="sm">The classroom decoder uses a fixed scale of one. SeaLLM learns a scale for each coordinate.</p>'
+ }
+ const rowWork=(matrix,x,i,label)=>'<p>'+label+' · row '+(i+1)+'</p>'+traceTable(['j','Weight','Input','Product'],matrix[i].a.map((v,j)=>[j+1,fmt(v,4),fmt(x[j],4),fmt(v*x[j],4)]))+'<div class="sumline">Sum ≈ '+fmt(dot(matrix[i].a,x),5)+'</div>'
+ let body='',title=''
+ if(page===35){title='From an embedding to a query';body=duo(normText(r.x.a,r.B.a),rowWork(d.Q,r.B.a,0,'Query projection')+traceVec('q before rotation',r.q.a)+traceVec('q after rotation',r.Q.a)+'<p class="sm">The classroom model rotates each pair through '+(w.length-1)+' radians at this position. Position indices start at zero.</p>')}
+ if(page===36){
+ title='Head '+(h+1)+' · weighted values'
+ let a=h*2
+ body='<p>Use the weight of each visible key to scale both coordinates of its value vector.</p>'+traceTable(['Key','α','v₁','v₂','αv₁','αv₂'],all.map((o,i)=>[kmBox(w[i]),...[r.weights[h][i],o.V.a[a],o.V.a[a+1],r.weights[h][i]*o.V.a[a],r.weights[h][i]*o.V.a[a+1]].map(z=>fmt(z,4))]))+traceVec('Sum of products',r.joined.a.slice(a,a+2))+'<p>For the selected key '+kmBox(w[k])+', the two products forming its score are</p>'+eqn`s=\frac{${fmt(r.Q.a[a]*all[k].K.a[a],4)}+(${fmt(r.Q.a[a+1]*all[k].K.a[a+1],4)})}{\sqrt{2}}\approx ${fmt(r.scores[h][k],4)}`
+ }
+ if(page===38){title='Inside hidden unit '+(m+1);body=duo(rowWork(d.G,r.N.a,m,'Gate'),rowWork(d.U,r.N.a,m,'Up projection'))+'<p>GELU('+fmt(r.G.a[m],4)+') × ('+fmt(r.U.a[m],4)+') ≈ '+fmt(r.M.a[m],5)+'</p>'+traceTable(['Unit','Gate','GELU','Up','Product'],r.M.a.map((v,i)=>[i+1,fmt(r.G.a[i]),fmt(gelu(r.G.a[i])),fmt(r.U.a[i]),fmt(v,4)]),'',m)+'<p>Each row of the down projection reads all six products. Here is the first output coordinate.</p>'+rowWork(d.D,r.M.a,0,'Down projection')}
+ if(page===39){title='Why this final vector?';body=traceVec('R',r.R.a)+traceVec('Z',r.Z.a)+traceVec('R + Z',r.H.a)+normText(r.H.a,r.F.a)+traceVec('f',r.F.a)}
+ popup(title,'<div class="lect workdetail">'+body+'</div>')
+}
 
 
 jump()

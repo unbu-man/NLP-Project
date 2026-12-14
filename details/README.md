@@ -1,14 +1,14 @@
 # SeaLLM 7B v2.5 · Details
 
-**[Present SeaLLM in class](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Lecture.html)** · [Phone PDF](SeaLLM_Lecture.pdf) · [Offline HTML](SeaLLM_Lecture.html)
+**[Present SeaLLM in class](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Lecture.html)** · [Earlier 29-slide PDF](SeaLLM_Lecture.pdf) · [Offline HTML](SeaLLM_Lecture.html)
 
 | Section | Slides | Presentation guide |
 |---|---|---|
-| [Architecture](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Lecture.html#talk-3) | 3–15 | Start with symbolic columns. Use slide 11 to open a decoder and slide 14 to follow both residual paths. |
-| [Training](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Lecture.html#talk-16) | 16–24 | Explain the reported stages. Move the probability slider on slide 18. On slide 24, press **train** and observe the small model’s loss and embeddings. |
-| [Khmer compared to other languages](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Lecture.html#talk-25) | 25–29 | Inspect a Khmer word and all 88 Khmer-script entries. Compare the four UDHR translations on slide 28. |
+| [Architecture](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Lecture.html#talk-3) | 3–28 | Build X, Y and Z symbolically. Follow a Khmer example through two attention heads and the FFN. Check the score on slide 20, softmax on 21 and all nine bars on 22. Apply the same operations to SeaLLM on slides 23–28. |
+| [Training](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Lecture.html#talk-29) | 29–38 | Explain the reported stages. Move the probability slider on slide 31. On slide 38, press **train** and observe the small model’s loss and embeddings. |
+| [Khmer compared to other languages](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Lecture.html#talk-39) | 39–43 | Inspect a Khmer word and all 88 Khmer-script entries. Compare the four UDHR translations on slide 42. |
 
-Tap **→** to reveal the next line, **←** to go back and **Notes** for a Khmer speaking cue. Tap the source line for links. The menu opens the slide list and the detailed lesson. Select **← Lecture** to return. On a keyboard, Shift plus an arrow skips the remaining reveals. The PDF shows the completed slides with a snapshot of the classroom run after 80 steps.
+Tap **→** to reveal the next line, **←** to go back and **Notes** for a Khmer speaking cue. Tap the source line for links. The menu opens the slide list and the detailed lesson. Select **← Lecture** to return. On a keyboard, Shift plus an arrow skips the remaining reveals. The PDF preserves the previous 29-slide edition.
 
 The browser experiment trains a small character decoder locally. Its measurements are separate from the published SeaLLM checkpoint. The shared vocabulary supports overlapping scripts, so the presentation gives measured script counts. The additional Thai count uses the same Unicode Script test as the other counts on the pinned vocabulary.
 

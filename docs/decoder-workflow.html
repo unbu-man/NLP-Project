@@ -83,8 +83,8 @@ h1{position:absolute;left:56px;top:23px;font-size:39px;letter-spacing:-1px}
     <circle id="signal" r="5.5" visibility="hidden"/>
   </svg>
   <span class="legend" style="left:65px;top:406px">x</span>
-  <span class="legend" style="left:636px;top:580px">Carry y</span>
-  <div class="node" data-step="T" style="left:56px;top:105px;width:400px;height:60px"><strong>Tokenizer</strong><span class="math"><span class="kh" lang="km">ខ្មែរ</span> → 5 token IDs</span></div>
+  <span class="legend" style="left:636px;top:580px">Carry r</span>
+  <div class="node" data-step="T" style="left:56px;top:105px;width:400px;height:60px"><strong>Tokenizer</strong><span class="math"><span class="kh" lang="km">ខ្មែ</span> → 4 token IDs</span></div>
   <div class="node" data-step="E" style="left:516px;top:105px;width:710px;height:60px"><strong>Embedding lookup</strong><span class="math">xᵢ = √d × E[idᵢ] <span class="muted">with d = 3,072</span></span></div>
   <div class="node" data-step="X" style="left:112px;top:243px;width:506px;height:32px"><strong>Block input</strong><span class="math">x</span></div>
   <div class="node" data-step="N" style="left:112px;top:288px;width:506px;height:34px"><strong>Normalize</strong><span class="math">u = RMSNorm(x)</span></div>
@@ -92,14 +92,14 @@ h1{position:absolute;left:56px;top:23px;font-size:39px;letter-spacing:-1px}
   <div class="node" data-step="R" style="left:112px;top:389px;width:506px;height:31px"><strong>Apply RoPE</strong><span class="math">Rotate Q and K by position</span></div>
   <div class="node" data-step="A" style="left:112px;top:434px;width:506px;height:43px"><strong>Attention weights</strong><span class="math">A = softmax(Q′K′ᵀ / √256 + M)</span></div>
   <div class="node" data-step="O" style="left:112px;top:491px;width:506px;height:38px"><strong>Mix values</strong><span class="math long">AV per head <span class="muted">· concatenate 16 heads and project</span></span></div>
-  <div class="node add" data-step="Y" style="left:112px;top:544px;width:506px;height:43px"><strong>Residual add</strong><span class="math">y = x + Attention(u)</span></div>
-  <div class="node" data-step="U" style="left:729px;top:243px;width:455px;height:44px"><strong>Normalize</strong><span class="math">v = RMSNorm(y)</span></div>
-  <div class="node" data-step="G" style="left:729px;top:347px;width:455px;height:62px"><strong>GeGLU</strong><span class="math long">g = GELU(W<sub>gate</sub>v) ⊙ (W<sub>up</sub>v)</span></div>
-  <div class="node add" data-step="H" style="left:729px;top:544px;width:455px;height:43px"><strong>Project and add</strong><span class="math">x′ = y + W<sub>down</sub>g</span></div>
-  <div class="node output" data-step="F" style="left:56px;top:651px;width:335px;height:45px"><strong>Final normalization</strong><span class="math long">h = RMSNorm(x′)</span></div>
-  <div class="node output" data-step="L" style="left:424px;top:651px;width:359px;height:45px"><strong>Vocabulary scores</strong><span class="math">z = Eh <span class="muted">· 256,000 logits</span></span></div>
-  <div class="node output" data-step="S" style="left:816px;top:651px;width:410px;height:45px"><strong>Next-token probabilities</strong><span class="math long">pᵢ = exp(zᵢ) / Σⱼ exp(zⱼ)</span></div>
-  <p class="note">Dashed arrows carry residuals. Q′ and K′ are the rotated matrices. M hides future tokens. The final normalization follows block 28. <a href="https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5/blob/main/config.json">Model config</a></p>
+  <div class="node add" data-step="Y" style="left:112px;top:544px;width:506px;height:43px"><strong>Residual add</strong><span class="math">r = x + Attention(u)</span></div>
+  <div class="node" data-step="U" style="left:729px;top:243px;width:455px;height:44px"><strong>Normalize</strong><span class="math">n = RMSNorm(r)</span></div>
+  <div class="node" data-step="G" style="left:729px;top:347px;width:455px;height:62px"><strong>GeGLU</strong><span class="math long">g = GELU(W<sub>gate</sub>n) ⊙ (W<sub>up</sub>n)</span></div>
+  <div class="node add" data-step="H" style="left:729px;top:544px;width:455px;height:43px"><strong>Project and add</strong><span class="math">h = r + W<sub>down</sub>g</span></div>
+  <div class="node output" data-step="F" style="left:56px;top:651px;width:335px;height:45px"><strong>Final normalization</strong><span class="math long">z = RMSNorm(h)</span></div>
+  <div class="node output" data-step="L" style="left:424px;top:651px;width:359px;height:45px"><strong>Vocabulary scores</strong><span class="math">ℓ = Ez <span class="muted">· 256,000 logits</span></span></div>
+  <div class="node output" data-step="S" style="left:816px;top:651px;width:410px;height:45px"><strong>Next-token probabilities</strong><span class="math long">pᵢ = exp(ℓᵢ) / Σⱼ exp(ℓⱼ)</span></div>
+  <p class="note">Dashed arrows carry residuals. Rows hold tokens after rotation of Q and K. M hides future tokens. The final normalization follows block 28. <a href="https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5/blob/main/config.json">Model config</a></p>
 </main>
 </div>
 <script>

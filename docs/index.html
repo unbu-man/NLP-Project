@@ -21,12 +21,12 @@
       <div class="intro-copy">
         <p class="kicker">Institute of Technology of Cambodia · Applied Mathematics and Statistics</p>
         <h1>SeaLLM<br><span>7B v2.5</span></h1>
-        <p class="subtitle">How SeaLLM reads Khmer</p>
+        <p class="subtitle">Next-token prediction in Khmer</p>
         <p>SeaLLM v2.5 started with Gemma 7B. Alibaba DAMO Academy trained it further on several languages, including Khmer.</p>
       </div>
       <div class="intro-visual">
         <div class="intro-word" lang="km">ខ្មែរ</div>
-        <p>How many tokens do you think this word takes?</p>
+        <p>Which token completes ខ្មែ?</p>
       </div>
     </section>
 
@@ -50,7 +50,7 @@
               <mi>q</mi><mo>=</mo><mi>u</mi><msub><mi>W</mi><mi>Q</mi></msub>
             </math>
           </div>
-          <p>A learned matrix turns the normalized token vector <em>u</em> into a query <em>q</em>.</p>
+          <p>Here each token is a row. In the worked calculation a token is a column, so the corresponding matrix multiplies it from the left.</p>
         </div>
         <div>
           <h3>Attention weights</h3>
@@ -208,10 +208,10 @@
           <h3>Score the next token</h3>
           <div class="formula">
             <math display="block">
-              <msub><mi>logits</mi><mi>t</mi></msub><mo>=</mo><mi>E</mi><mo>&InvisibleTimes;</mo><msub><mi>h</mi><mi>t</mi></msub>
+              <msub><mi>logits</mi><mi>t</mi></msub><mo>=</mo><mi>E</mi><mo>&InvisibleTimes;</mo><msub><mi>z</mi><mi>t</mi></msub>
             </math>
           </div>
-          <p><em>h<sub>t</sub></em> is the final vector at that position. Each row of <em>E</em> gives one score. Softmax turns the scores into probabilities.</p>
+          <p><em>z<sub>t</sub></em> is the final vector at that position. Each row of <em>E</em> gives one score. Softmax turns the scores into probabilities.</p>
         </div>
       </div>
     </section>
@@ -223,7 +223,7 @@
           <h3>Attention and residual</h3>
           <div class="formula">
             <math display="block">
-              <mi>y</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>Attention</mi><mo>&ApplyFunction;</mo>
+              <mi>r</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>Attention</mi><mo>&ApplyFunction;</mo>
               <mrow><mo>(</mo><mi>RMSNorm</mi><mo>&ApplyFunction;</mo><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>)</mo></mrow>
             </math>
           </div>
@@ -231,11 +231,11 @@
           <h3>Feed-forward and residual</h3>
           <div class="formula">
             <math display="block">
-              <mi>z</mi><mo>=</mo><mi>y</mi><mo>+</mo><mi>MLP</mi><mo>&ApplyFunction;</mo>
-              <mrow><mo>(</mo><mi>RMSNorm</mi><mo>&ApplyFunction;</mo><mrow><mo>(</mo><mi>y</mi><mo>)</mo></mrow><mo>)</mo></mrow>
+              <mi>h</mi><mo>=</mo><mi>r</mi><mo>+</mo><mi>MLP</mi><mo>&ApplyFunction;</mo>
+              <mrow><mo>(</mo><mi>RMSNorm</mi><mo>&ApplyFunction;</mo><mrow><mo>(</mo><mi>r</mi><mo>)</mo></mrow><mo>)</mo></mrow>
             </math>
           </div>
-          <p><strong>Why feed-forward?</strong> GeGLU controls how strongly features pass through for each token. The down-projection restores the width to 3,072 so the block can add the update to <em>y</em> and carry the incoming vector forward.</p>
+          <p><strong>Why feed-forward?</strong> GeGLU controls how strongly features pass through for each token. The down-projection restores the width to 3,072 so the block can add the update to <em>r</em> and carry the incoming vector forward.</p>
         </div>
         <dl class="specs">
           <div><dt>Query heads</dt><dd>16</dd></div><div><dt>Key/value heads</dt><dd>16</dd></div>
@@ -248,9 +248,9 @@
         <span>
           <math>
             <mi>GeGLU</mi><mo>=</mo><mi>GELU</mi><mo>&ApplyFunction;</mo>
-            <mrow><mo>(</mo><msub><mi>W</mi><mi>g</mi></msub><mo>&InvisibleTimes;</mo><mi>u</mi><mo>)</mo></mrow><mo>⊙</mo>
-            <msub><mi>W</mi><mi>up</mi></msub><mo>&InvisibleTimes;</mo><mi>u</mi>
-          </math>, with <math><mi>u</mi><mo>=</mo><mi>RMSNorm</mi><mo>&ApplyFunction;</mo><mrow><mo>(</mo><mi>y</mi><mo>)</mo></mrow></math>.
+            <mrow><mo>(</mo><msub><mi>W</mi><mi>g</mi></msub><mo>&InvisibleTimes;</mo><mi>n</mi><mo>)</mo></mrow><mo>⊙</mo>
+            <msub><mi>W</mi><mi>up</mi></msub><mo>&InvisibleTimes;</mo><mi>n</mi>
+          </math>, with <math><mi>n</mi><mo>=</mo><mi>RMSNorm</mi><mo>&ApplyFunction;</mo><mrow><mo>(</mo><mi>r</mi><mo>)</mo></mrow></math>.
         </span>
       </div>
     </section>
@@ -262,9 +262,9 @@
         <section class="arch-stage">
           <h3>Input</h3>
           <ol class="arch-track">
-            <li><strong>Khmer text</strong><span class="arch-khmer" lang="km">ខ្មែរ</span></li>
-            <li><strong>Tokenizer</strong><span>5 token IDs</span></li>
-            <li><strong>Embedding lookup</strong><span>5 vectors × 3,072 coordinates</span></li>
+            <li><strong>Khmer text</strong><span class="arch-khmer" lang="km">ខ្មែ</span></li>
+            <li><strong>Tokenizer</strong><span>4 token IDs</span></li>
+            <li><strong>Embedding lookup</strong><span>4 vectors × 3,072 coordinates</span></li>
           </ol>
         </section>
         <section class="arch-stage arch-hidden">
@@ -279,7 +279,7 @@
               <span>RMSNorm, GeGLU feed-forward, residual add</span>
             </div>
           </div>
-          <p class="arch-width">The sequence keeps its 5 × 3,072 shape through all 28 blocks.</p>
+          <p class="arch-width">The sequence keeps its 4 × 3,072 shape through all 28 blocks.</p>
         </section>
         <section class="arch-stage arch-output">
           <h3>Output</h3>
@@ -320,9 +320,9 @@
             <math display="block"><mi>output</mi><mo>=</mo><mi>A</mi><mo>&InvisibleTimes;</mo><mi>V</mi></math>
           </div>
           <p><em>Q</em> holds the queries, <em>K</em> the keys, and <em>V</em> the values. The mask <em>M</em> makes future tokens get zero weight.</p>
-          <p class="fine">The demo head has width <em>d<sub>h</sub></em> = 2. SeaLLM’s head width is 256, so its divisor is √256 = 16.</p>
+          <p class="fine">Here the Khmer example uses tokens in rows. The demo head has width <em>d<sub>h</sub></em> = 2. SeaLLM’s head width is 256, so its divisor is √256 = 16.</p>
           <label for="query-position">Choose the query token</label>
-          <select id="query-position"><option value="0">First token</option><option value="1" selected>Second token</option><option value="2">Third token</option></select>
+          <select id="query-position"><option value="0">1 · ខ</option><option value="1">2 · ◌្</option><option value="2">3 · ម</option><option value="3" selected>4 · ◌ែ</option><option value="4">5 · រ</option></select>
           <label for="query-strength">Query scale <output id="query-value" for="query-strength">1.0</output></label>
           <input type="range" id="query-strength" min="0" max="3" step=".1" value="1">
         </div>
@@ -367,7 +367,8 @@
     </section>
 
     <section class="slide" id="loss" data-title="Training loss" data-sources="demoCode,lossMath" hidden>
-      <p class="kicker">Live demo</p><h2>Training loss</h2>
+      <p class="kicker">Live demo</p><h2>Training loss for the next Khmer token</h2>
+      <p class="fine">Simulation for ខ្មែ → រ. Each epoch updates three example logits directly. Try one epoch at learning rate 0.5, then reset and compare.</p>
       <div class="split loss-layout">
         <form id="loss-form">
           <div class="formula">
@@ -377,7 +378,7 @@
           </div>
           <p><em>p<sub>target</sub></em> is the probability of the correct token. A higher probability gives a lower loss.</p>
           <div class="loss-fields loss-basics">
-            <label for="loss-epochs">Epoch limit<input id="loss-epochs" type="number" min="1" max="500" step="1" value="30" required></label>
+            <label for="loss-epochs">Epoch limit<input id="loss-epochs" type="number" min="1" max="500" step="1" value="1" required></label>
             <label for="learning-rate">Learning rate<input id="learning-rate" type="number" min=".001" max="5" step="any" value=".5" required></label>
           </div>
           <div class="demo-actions">
@@ -386,29 +387,29 @@
           </div>
           <details class="loss-details" id="loss-advanced">
             <summary>Advanced settings</summary>
-            <label for="loss-target">Target token<select id="loss-target"><option value="0">rights</option><option value="1">being</option><option value="2">law</option></select></label>
+            <label for="loss-target">Target token<select id="loss-target"><option value="0">រ</option><option value="1">ក</option><option value="2">ម</option></select></label>
             <fieldset class="starting-logits">
               <legend>Starting logits</legend>
               <div class="loss-fields">
-                <label for="logit-rights">rights<input id="logit-rights" type="number" min="-20" max="20" step="any" value=".1" required></label>
-                <label for="logit-being">being<input id="logit-being" type="number" min="-20" max="20" step="any" value="1" required></label>
-                <label for="logit-law">law<input id="logit-law" type="number" min="-20" max="20" step="any" value="-.3" required></label>
+                <label for="logit-0">រ<input id="logit-0" type="number" min="-20" max="20" step="any" value="1.62250793" required></label>
+                <label for="logit-1">ក<input id="logit-1" type="number" min="-20" max="20" step="any" value="0.22656002" required></label>
+                <label for="logit-2">ម<input id="logit-2" type="number" min="-20" max="20" step="any" value="-1.39594791" required></label>
               </div>
             </fieldset>
             <div class="formula formula-stack">
               <math display="block">
                 <msub><mi>p</mi><mi>i</mi></msub><mo>=</mo>
                 <mfrac>
-                  <msup><mi>e</mi><msub><mi>z</mi><mi>i</mi></msub></msup>
-                  <mrow><msub><mo>∑</mo><mi>j</mi></msub><msup><mi>e</mi><msub><mi>z</mi><mi>j</mi></msub></msup></mrow>
+                  <msup><mi>e</mi><msub><mi>ℓ</mi><mi>i</mi></msub></msup>
+                  <mrow><msub><mo>∑</mo><mi>j</mi></msub><msup><mi>e</mi><msub><mi>ℓ</mi><mi>j</mi></msub></msup></mrow>
                 </mfrac>
               </math>
               <math display="block">
-                <msub><mi>z</mi><mi>i</mi></msub><mo>←</mo><msub><mi>z</mi><mi>i</mi></msub><mo>−</mo><mi>η</mi><mo>&InvisibleTimes;</mo>
-                <mrow><mo>(</mo><msub><mi>p</mi><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo>)</mo></mrow>
+                <msub><mi>ℓ</mi><mi>i</mi></msub><mo>←</mo><msub><mi>ℓ</mi><mi>i</mi></msub><mo>−</mo><mi>η</mi><mo>&InvisibleTimes;</mo>
+                <mrow><mo>(</mo><msub><mi>p</mi><mi>i</mi></msub><mo>−</mo><msub><mi>c</mi><mi>i</mi></msub><mo>)</mo></mrow>
               </math>
             </div>
-            <p class="fine"><em>z<sub>i</sub></em> is the score before softmax. <em>η</em> is the learning rate. <em>y<sub>i</sub></em> is 1 for the target token and 0 for the others.</p>
+            <p class="fine"><em>ℓ<sub>i</sub></em> is the score before softmax. <em>η</em> is the learning rate. <em>c<sub>i</sub></em> is 1 for the target token and 0 for the others.</p>
           </details>
         </form>
         <div class="result-panel loss-panel">
@@ -502,7 +503,7 @@
   </main>
   <aside id="presenter-notes" hidden><strong>Speaker notes</strong><p id="notes-text"></p></aside>
   <footer class="controls">
-    <button id="prev" type="button">Previous</button><span id="position" aria-live="polite">1 / 17</span><button id="next" class="primary" type="button">Next</button>
+    <button id="prev" type="button">Previous</button><span id="position" aria-live="polite">1 / 41</span><button id="next" class="primary" type="button">Next</button>
     <p class="keyboard-tip">Use the left and right arrow keys to change slides.</p>
   </footer>
   <noscript><p>This presentation needs JavaScript for slide navigation and demos.</p></noscript>

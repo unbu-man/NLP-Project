@@ -1,0 +1,2836 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SeaLLM 7B v2.5 class presentation with model mathematics and live Khmer tokenizer demos.">
+  <title>SeaLLM 7B v2.5 · ITC Presentation</title>
+  <style>:root {
+  color-scheme: light;
+  --ink: #22233c;
+  --muted: #535569;
+  --violet: #5541ad;
+  --violet-dark: #42308e;
+  --lilac: #ece7ff;
+  --pale: #f5f3fb;
+  --line: #ddd9ea;
+  --paper: #fff;
+  --khmer: 'Noto Sans Khmer', 'Khmer Sangam MN', 'Khmer UI', sans-serif;
+  --body: Inter, 'Aptos', 'Segoe UI', sans-serif;
+  --display: 'Aptos Display', 'Segoe UI', sans-serif;
+  font-family: var(--body);
+  color: var(--ink);
+  background: var(--paper);
+  scroll-padding-bottom: 4.5rem;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; }
+button, select, input, textarea { font: inherit; }
+button, select, input[type='search'], textarea { border: 1px solid var(--line); border-radius: .35rem; }
+a { color: var(--violet-dark); text-underline-offset: .2rem; }
+button, select { background: var(--paper); color: var(--ink); min-height: 2.63rem; padding: .55rem .86rem; }
+button, select, input[type='range'] { cursor: pointer; }
+button:hover:not(:disabled), select:hover { border-color: var(--violet); }
+button:disabled { cursor: default; opacity: .45; }
+:focus-visible { outline: 3px solid #836be6; outline-offset: 2px; }
+.primary { background: var(--violet); color: white; border-color: var(--violet); font-weight: 650; }
+.primary:hover:not(:disabled) { background: var(--violet-dark); }
+.topbar {
+  align-items: center; display: flex; gap: .5rem; min-height: 3.7rem; width: 100%; max-width: 80rem; margin: 0 auto; padding: .55rem 1.2rem;
+  background: var(--paper);
+}
+.brand { display: flex; align-items: center; gap: .65rem; margin-right: auto; color: var(--ink); text-decoration: none; font-weight: 780; white-space: nowrap; }
+.brand small { color: var(--muted); font-weight: 550; }
+.brand-mark { display: none; }
+.topbar select { max-width: min(30vw, 17rem); }
+.topbar #fullscreen { background: var(--paper); color: var(--violet-dark); border-color: var(--line); }
+.topbar #fullscreen:hover { border-color: var(--violet); }
+.progress { flex: 0 0 .12rem; background: var(--line); }
+.progress div { height: 100%; background: var(--violet); transition: width .2s ease; }
+#deck { flex: 1; width: 100%; max-width: 80rem; margin: 1.3rem auto 0; padding: 0 1.2rem; }
+.slide {
+  min-height: min(42rem, calc(100svh - 10rem)); padding: clamp(1.25rem, 4vw, 3.6rem);
+  display: flex; flex-direction: column; background: var(--paper);
+}
+#loss { border: 1px solid var(--line); border-radius: .85rem; box-shadow: 0 15px 40px #2720400a; }
+.kicker { color: var(--muted); font-size: .82rem; font-weight: 650; margin: 0 0 .65rem; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.09; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(2rem, 4vw, 3.55rem); margin-bottom: clamp(1.45rem, 3vw, 2.4rem); letter-spacing: -.044em; }
+.slide:not(#loss) h2 { font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.032em; }
+h3 { font-size: clamp(1.15rem, 2vw, 1.55rem); margin: .2rem 0 .7rem; }
+p { margin: 0 0 .95rem; line-height: 1.52; font-size: clamp(1rem, 1.4vw, 1.15rem); }
+.fine { font-size: .88rem; color: var(--muted); }
+.intro {
+  display: grid; grid-template-columns: 1.25fr .75fr; gap: 2rem; align-content: center;
+}
+.intro-copy { align-self: center; }
+.intro .kicker { font-size: .85rem; line-height: 1.45; }
+.intro h1 { font-size: clamp(3.35rem, 7.6vw, 5.5rem); font-weight: 760; line-height: .97; margin: 1rem 0 1.2rem; letter-spacing: -.06em; }
+.intro h1 span { color: var(--violet-dark); }
+.intro .subtitle { font-size: clamp(1.2rem, 2.2vw, 1.6rem); font-weight: 650; }
+.intro-visual { align-self: center; text-align: center; padding: 1rem .65rem; border-left: 1px solid var(--line); }
+.intro-visual p { margin: 1rem 0 0; }
+.intro-word { font: 700 clamp(3rem, 6vw, 4.7rem) var(--khmer); line-height: 1.33; }
+.sources { border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .92rem; padding-top: .85rem; margin-top: auto; font-size: .81rem; color: var(--muted); }
+.slide > .sources { margin-top: auto; }
+.slide > :not(.sources):last-of-type { margin-bottom: 1.25rem; }
+.intro .sources { grid-column: 1 / -1; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 3.4vw, 2.5rem); align-items: start; margin-bottom: 1.35rem; }
+.split > * { min-width: 0; }
+.pipeline { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); list-style: none; gap: 1.25rem; margin: 0 0 2rem; padding: 0; }
+.pipeline li { border-top: 1px solid var(--line); padding: .8rem 0; }
+.pipeline strong, .pipeline span { display: block; }
+.pipeline strong { margin-bottom: .42rem; line-height: 1.2; }
+.pipeline span { font-size: .96rem; line-height: 1.49; color: var(--muted); }
+.pipeline.training { grid-template-columns: repeat(4,minmax(0,1fr)); }
+math { font-family: 'Cambria Math', 'STIX Two Math', 'Latin Modern Math', math; }
+.formula { margin: .25rem 0 .85rem; color: #382679; font-size: clamp(1.2rem, 2vw, 1.72rem); overflow-x: auto; }
+.formula-stack { display: grid; gap: .55rem; }
+.math-foundations-grid { row-gap: 1rem; }
+.math-foundations-grid > div { padding-top: .65rem; border-top: 1px solid var(--line); }
+.math-foundations-grid p { margin-bottom: 0; }
+#math-foundations .formula { margin-bottom: .4rem; }
+.specs { margin: 0 0 1rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: .55rem; }
+.specs div { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.specs dt { font-size: .86rem; color: var(--muted); }
+.specs dd { font-weight: 760; font-size: 1.54rem; margin: .15rem 0 0; font-variant-numeric: tabular-nums; }
+.equation-strip, .callout { padding: .7rem .9rem; border-left: .15rem solid var(--violet); margin-bottom: 1.3rem; }
+.equation-strip { display: flex; flex-wrap: wrap; gap: .55rem 1.5rem; }
+.equation-strip math { color: #382679; }
+.big-number { color: var(--violet); font-weight: 820; font-size: clamp(3.5rem, 8vw, 6rem); line-height: .98; letter-spacing: -.075em; margin-bottom: .85rem; }
+.result-panel { background: var(--pale); padding: 1.05rem 1.15rem; border-radius: .7rem; border: 1px solid var(--line); }
+.slide:not(#loss) .result-panel { background: var(--paper); border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 1rem 0; }
+.result-emphasis { margin: .95rem 0 .6rem; font-size: 1.17rem; font-weight: 750; color: var(--violet-dark); }
+label { display: block; margin: .52rem 0 .32rem; font-size: .95rem; font-weight: 700; }
+label output { color: var(--violet-dark); font-variant-numeric: tabular-nums; }
+input[type='range'] { width: min(100%, 20rem); margin: .55rem 0; accent-color: var(--violet); }
+textarea, input[type='search'] { width: 100%; padding: .69rem; color: var(--ink); background: var(--paper); }
+textarea { resize: vertical; font-family: var(--khmer); font-size: 1.16rem; min-height: 7.25rem; }
+.check { margin: 0; display: flex; gap: .37rem; align-items: center; }
+.loss-layout { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); }
+.loss-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
+.loss-basics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.loss-fields input, #loss-target { display: block; width: 100%; margin-top: .35rem; min-height: 2.6rem; padding: .45rem .5rem; border: 1px solid var(--line); border-radius: .45rem; color: var(--ink); background: var(--paper); }
+.loss-details { border-top: 1px solid var(--line); padding-top: .7rem; font-size: .9rem; }
+.loss-details summary { cursor: pointer; font-weight: 700; color: var(--violet-dark); padding: .2rem 0; }
+.loss-details[open] summary { margin-bottom: .55rem; }
+.loss-details .formula { margin: .75rem 0; font-size: 1.16rem; }
+.starting-logits { margin: .75rem 0 .25rem; padding: .25rem .55rem .4rem; border: 1px solid var(--line); border-radius: .5rem; }
+.starting-logits legend { color: var(--muted); padding: 0 .3rem; font-weight: 700; }
+.loss-panel { padding: .85rem 1rem; }
+.loss-panel .result-emphasis { margin: 0 0 .4rem; }
+#loss-chart { display: block; width: 100%; height: clamp(13.5rem, 29vw, 19rem); }
+.loss-panel .bars { margin-top: .7rem; gap: .45rem; }
+.demo-actions, .preset-list { display: flex; gap: .45rem; flex-wrap: wrap; align-items: center; margin: .65rem 0 .85rem; }
+.preset-list button { font-size: .82rem; min-height: 2.23rem; padding: .36rem .55rem; }
+.pieces { display: flex; flex-wrap: wrap; gap: .43rem; padding: 0; list-style: none; max-height: 17rem; overflow: auto; }
+.pieces li { display: grid; min-width: 3.13rem; max-width: 100%; text-align: center; overflow-wrap: anywhere; padding: .45rem; border-radius: .45rem; background: #e7defb; }
+.pieces li span, .khmer-glyph { font-family: var(--khmer); font-size: 1.31rem; }
+.pieces small { display: block; color: var(--muted); font-variant-numeric: tabular-nums; }
+.table-scroll { overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: .62rem .57rem; border-bottom: 1px solid var(--line); text-align: left; font-size: clamp(.88rem, 1.4vw, 1.04rem); }
+th { font-weight: 700; }
+tr.highlight { background: var(--lilac); }
+.bars { display: grid; gap: .85rem; }
+.bar-row { display: grid; grid-template-columns: minmax(5.35rem,23%) minmax(2rem,1fr) auto; align-items: center; gap: .6rem; font-variant-numeric: tabular-nums; }
+.bar-label { overflow-wrap: anywhere; font-size: .93rem; }
+.bar-track { width: 100%; background: #e7e1f3; border-radius: .22rem; overflow: hidden; }
+.bar-fill { height: 1.17rem; background: #9c8bcc; transition: width .18s ease; }
+.bar-row.highlight .bar-fill { background: var(--violet); }
+.bar-row.highlight .bar-label { font-weight: 800; }
+.stat-notes { margin-top: 1.35rem; }
+.stat-formulas { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.45rem; }
+.source-guide p { margin-bottom: .85rem; }
+.vocab-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .35rem; max-height: 22rem; overflow: auto; margin-bottom: .95rem; }
+.vocab-entry { display: grid; grid-template-columns: minmax(2.9rem,auto) 1.65rem 1fr; align-items: center; gap: .23rem; font-size: .8rem; padding: .35rem; border-bottom: 1px solid var(--line); }
+.vocab-entry code { font-size: .72rem; overflow-wrap: anywhere; }
+.controls {
+  position: sticky; bottom: 0; z-index: 2;
+  display: flex; align-items: center; gap: .65rem; width: 100%; max-width: 80rem; margin: 0 auto;
+  padding: .5rem 1.2rem; background: var(--paper); border-top: 1px solid var(--line);
+}
+.controls span { min-width: 4.1rem; text-align: center; font-weight: 740; color: var(--muted); font-variant-numeric: tabular-nums; }
+.keyboard-tip { margin: 0 0 0 auto; color: var(--muted); font-size: .84rem; }
+#presenter-notes { max-width: 77.6rem; margin: .7rem auto; padding: .75rem 1rem; background: var(--lilac); border-radius: .5rem; }
+#presenter-notes p { margin: .35rem 0 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 900px) {
+  .pipeline { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .pipeline.training, .vocab-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .intro { gap: 1rem; }
+}
+@media (min-width: 641px) and (max-height: 820px) {
+  #deck { margin-top: .65rem; }
+  .slide { padding-block: 1.25rem; }
+  h2 { margin-bottom: 1.15rem; }
+  .split { margin-bottom: .75rem; }
+  .slide > :not(.sources):last-of-type { margin-bottom: .85rem; }
+  .specs div { padding-block: .52rem; }
+  .stat-notes { margin-top: .85rem; }
+  .stat-notes .formula { margin-bottom: .65rem; font-size: 1.4rem; }
+  #statistics th, #statistics td { padding-block: .5rem; }
+  .vocab-grid { max-height: 16rem; }
+}
+@media (max-width: 640px) {
+  .topbar { flex-wrap: wrap; padding-inline: .8rem; }
+  .brand { flex: 1 1 48%; }
+  .topbar select { max-width: 47%; }
+  .topbar button { min-height: 2.25rem; font-size: .88rem; }
+  #deck { padding: 0 .65rem; margin-top: .65rem; }
+  .split, .intro, .loss-layout { grid-template-columns: 1fr; }
+  .intro-visual { padding: .55rem 0; border-left: 0; border-top: 1px solid var(--line); }
+  .intro-word { font-size: 3.3rem; }
+  .pipeline { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .pipeline li { padding: .58rem 0; }
+  .vocab-grid { max-height: 27rem; }
+  .vocab-entry { grid-template-columns: 1fr 1fr; }
+  .vocab-entry code { grid-column: 1 / -1; }
+  .keyboard-tip { display: none; }
+  .bar-row { grid-template-columns: 5.2rem 1fr auto; }
+  td, th { padding: .45rem; }
+}
+@media (max-width: 360px) {
+  .slide { padding-inline: 1rem; }
+  .formula { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media print {
+  body { display: block; }
+  .topbar, .progress, .controls, #presenter-notes, .preset-list, .demo-actions { display: none !important; }
+  #deck { max-width: none; padding: 0; margin: 0; }
+  .slide, .slide[hidden] { display: block !important; break-after: page; min-height: 0; box-shadow: none; }
+  .intro-visual { display: none; }
+  .vocab-grid { max-height: none; overflow: visible; }
+}
+
+#decoder-workflow-frame {
+  display: block;
+  width: 100%;
+  height: clamp(18rem, min(69vh, calc(100svh - 17rem)), 47rem);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+#decoder-workflow .workflow-link {
+  margin: .45rem 0 .75rem;
+  font-size: .9rem;
+}
+@media (max-width: 640px) {
+  #decoder-workflow-frame { height: clamp(15rem, 70vw, 28rem); }
+}
+
+.arch-flow {
+  --arch-arrow-gap: clamp(1.55rem, 3.6vw, 3rem);
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  gap: var(--arch-arrow-gap);
+}
+.arch-stage { position: relative; min-width: 0; border-top: 2px solid var(--violet); }
+.arch-stage h3 { margin: .7rem 0 .85rem; font-size: clamp(1.1rem, 2vw, 1.45rem); }
+.arch-stage:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  left: 100%;
+  top: 48%;
+  width: var(--arch-arrow-gap);
+  transform: translateY(-50%);
+  text-align: center;
+  color: var(--violet-dark);
+  font-size: 1.5rem;
+}
+.arch-track { display: grid; gap: .78rem; list-style: none; padding: 0; margin: 0; }
+.arch-track li {
+  position: relative;
+  min-height: 3.9rem;
+  padding: .56rem .67rem;
+  background: var(--pale);
+  border-radius: .32rem;
+}
+.arch-track li:not(:last-child)::after {
+  content: "↓";
+  position: absolute;
+  right: .66rem;
+  bottom: -.81rem;
+  line-height: .86rem;
+  font-size: .83rem;
+  color: var(--violet-dark);
+}
+.arch-track strong,.arch-track span,.arch-operations strong,.arch-operations span { display: block; }
+.arch-track strong,.arch-operations strong { font-size: .96rem; }
+.arch-track span,.arch-operations span,.arch-width { font-size: .88rem; line-height: 1.23; color: var(--muted); }
+.arch-track .arch-khmer { font: 1.24rem/1.25 var(--khmer); }
+.arch-stack {
+  display: grid;
+  grid-template-columns: .82fr 1.35fr;
+  gap: .78rem;
+  align-items: center;
+  padding: .65rem .75rem;
+  background: var(--lilac);
+  border-radius: .37rem;
+}
+.arch-stack-cards { display: grid; text-align: center; gap: .12rem; }
+.arch-stack-cards strong {
+  background: var(--paper);
+  border: 1px solid #bcafe6;
+  border-radius: .3rem;
+  color: var(--violet-dark);
+  padding: .45rem .2rem;
+  font-size: .9rem;
+}
+.arch-stack-cards span { font-size: 1.25rem; line-height: 1; color: var(--violet-dark); }
+.arch-operations { display: grid; gap: .35rem; }
+.arch-width { padding: .68rem 0 0; margin: 0; }
+.arch-output { border-color: #5c967e; }
+.arch-output .arch-track li { background: #edf7f2; }
+.arch-weights {
+  margin: .95rem 0;
+  padding: .55rem .72rem;
+  border-left: 2px solid var(--violet);
+  background: var(--pale);
+  font-size: .88rem;
+}
+.arch-weights strong { margin-right: .32rem; }
+@media (max-width: 700px) {
+  .arch-flow { grid-template-columns: 1fr; gap: 1.4rem; }
+  .arch-stage:not(:last-child)::after {
+    content: "↓"; left: 0; top: auto; bottom: -1.36rem; width: 100%;
+    line-height: 1.3rem; transform: none;
+  }
+  .arch-track { gap: .64rem; }
+  .arch-track li { min-height: 3.15rem; }
+  .arch-track li:not(:last-child)::after { bottom: -.72rem; }
+  .arch-stack-cards { max-width: 10rem; }
+}
+
+#architecture-specs h2 { margin-bottom: .42rem; }
+.model-specs-base { color: var(--muted); margin: 0 0 1.5rem; }
+.model-specs-columns { display: grid; grid-template-columns: 1fr 1.12fr; gap: clamp(1rem, 4.6vw, 3.65rem); margin-bottom: .85rem; }
+.model-specs-group { border-top: 2px solid var(--violet); min-width: 0; }
+.model-specs-group h3 { font-size: clamp(1.15rem, 2.5vw, 1.47rem); margin: .7rem 0 .58rem; }
+.spec-purpose-table { table-layout: fixed; }
+.spec-purpose-table th, .spec-purpose-table td {
+  padding: .41rem .39rem;
+  font-size: clamp(.82rem, 1.17vw, 1rem);
+  line-height: 1.28;
+  overflow-wrap: break-word;
+}
+.spec-purpose-table thead th { color: var(--violet-dark); background: var(--pale); }
+.spec-purpose-table thead th:nth-child(1) { width: 27%; }
+.spec-purpose-table thead th:nth-child(2) { width: 23%; }
+.spec-purpose-table thead th:nth-child(3) { width: 50%; }
+.spec-purpose-table tbody th { font-weight: 650; color: var(--ink); }
+.spec-purpose-table tbody td:nth-child(2) { font-weight: 700; }
+.spec-purpose-table tbody td:nth-child(3) { color: var(--muted); }
+#block .block-steps p { font-size: .96rem; line-height: 1.4; }
+#block .equation-strip { font-size: .94rem; }
+@media (max-width: 700px) {
+  .model-specs-columns { grid-template-columns: 1fr; }
+  .model-specs-base { margin-bottom: 1rem; }
+}
+@media (max-width: 700px) {
+  .spec-purpose-table thead th:nth-child(1) { width: 29%; }
+  .spec-purpose-table thead th:nth-child(2) { width: 28%; }
+  .spec-purpose-table thead th:nth-child(3) { width: 43%; }
+  .spec-purpose-table th, .spec-purpose-table td { padding-inline: .32rem; }
+}
+
+.model-config { margin: 0 0 .9rem; }
+.model-config summary {
+  width: fit-content;
+  padding: .38rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: .32rem;
+  color: var(--violet-dark);
+  font-size: .88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.model-config summary:hover { background: var(--pale); }
+.model-config pre {
+  max-height: 16rem;
+  margin: .55rem 0 0;
+  padding: .75rem .9rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: .32rem;
+  background: var(--pale);
+  color: var(--ink);
+  font-size: .82rem;
+  line-height: 1.45;
+}
+
+.config-architecture { margin: .65rem 0 0; }
+.config-architecture-flow {
+  display: grid;
+  grid-template-columns: .8fr 1fr 1.85fr .85fr 1fr;
+  align-items: center;
+  gap: 1.22rem;
+}
+.config-layer {
+  position: relative;
+  min-width: 0;
+  padding: .58rem .62rem;
+  border: 1px solid var(--line);
+  border-radius: .33rem;
+  background: var(--pale);
+  font-size: .92rem;
+  line-height: 1.28;
+}
+.config-layer span { display: block; color: var(--muted); font-size: .85em; margin-top: .16rem; }
+.config-layer:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: 1.22rem;
+  transform: translateY(-50%);
+  text-align: center;
+  color: var(--violet-dark);
+  font-weight: 700;
+}
+.config-decoder { background: var(--lilac); }
+.config-decoder ol { margin: .4rem 0 0; padding: .35rem .5rem; background: var(--paper); list-style: none; }
+.config-decoder li { padding: .26rem 0; }
+.config-decoder li + li { border-top: 1px solid var(--line); }
+.config-decoder li strong { font-size: .88em; }
+.config-layer-output { background: #edf7f2; }
+.config-architecture figcaption { margin: .48rem 0 0; color: var(--muted); font-size: .84rem; }
+@media (max-width: 800px) {
+  .config-architecture-flow { grid-template-columns: minmax(0,1fr); gap: 1.1rem; }
+  .config-layer:not(:last-child)::after {
+    content: "↓";
+    top: 100%;
+    left: 0;
+    width: 100%;
+    transform: none;
+    line-height: 1.1rem;
+  }
+}
+
+/* Classroom derivations use the same step order as the PowerPoint notes. */
+.slide.course { padding: clamp(1rem, 2vw, 2rem); }
+.slide.course:not(#loss) h2 { font-size:clamp(1.7rem, 3vw, 2.6rem); margin:0 0 .6rem; }
+.course .kicker { color:var(--violet-dark); white-space:pre-wrap; }
+.course-equation { font: 1.25rem/1.6 'Cambria Math', 'DejaVu Sans', var(--khmer);
+  color: white; background:var(--ink); padding:.56rem 1rem; text-align:center; white-space:pre-wrap; overflow-wrap:anywhere; }
+.course-body { display:grid; grid-template-columns:1.18fr 1fr; gap:2rem; padding:1.15rem 0 .35rem; }
+.course-body ol { margin:0; padding-left:1.7rem; }
+.course-body li { padding-left:.3rem; }
+.course-body li::marker { color:var(--violet); font-weight:bold; }
+.course-body p { font-size:1.02rem; margin:.18rem 0 .86rem; line-height:1.43; }
+.course-body strong, .course-body figcaption { font-size:1.11rem; font-weight:700; }
+.course-body figure { margin:0; min-width:0; }
+.course-body figcaption { margin-bottom:.65rem; color:var(--violet-dark); }
+.course-body table { font-variant-numeric:tabular-nums; min-width:0; }
+.course-body :is(th,td) { text-align:center; padding:.49rem .4rem; font-size:1rem; }
+.course-body th { background:var(--pale); }
+.course-body .focus { background:var(--violet); color:white; }
+.course-body [lang=km] { font-family:var(--khmer); }
+.course-bar { display:grid; grid-template-columns:4rem 1fr 4.4rem; align-items:center; gap:.5rem; padding:.45rem 0; }
+.course-bar > div { background:var(--pale); }
+.course-bar > div > div { height:.83rem; background:#a799e9; }
+.course-bar > div > .focus { background:var(--violet); }
+.course-insight { background:var(--lilac); padding:.8rem 1.05rem; font-weight:600; font-size:1.04rem; }
+.step-control { color:var(--violet-dark); margin-top:.8rem; font-size:.92rem; min-height:2.2rem; }
+#notes-text { white-space:pre-line; line-height:1.65; }
+@media (max-width: 760px) {
+  .course-body { grid-template-columns:minmax(0, 1fr); gap:.25rem; }
+  .course-equation { font-size:1rem; }
+  .course-body :is(th,td) { font-size:.9rem; padding:.4rem .27rem; }
+  .course-body figure {margin-bottom:.8rem;}
+}
+
+#decoder-workflow { padding-block: .6rem; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#intro" aria-label="Go to first slide"><span class="brand-mark" aria-hidden="true">∑</span><span>SeaLLM <small>7B v2.5</small></span></a>
+    <label class="sr-only" for="slide-jump">Go to slide</label>
+    <select id="slide-jump" aria-label="Go to slide"></select>
+    <button id="notes-button" type="button" aria-controls="presenter-notes" aria-expanded="false">Notes</button>
+    <button class="primary" id="fullscreen" type="button">Full screen</button>
+  </header>
+  <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+  <main id="deck">
+    <section class="slide intro" id="intro" data-title="Introduction" data-sources="card,paper,tokenizer,run">
+      <div class="intro-copy">
+        <p class="kicker">Institute of Technology of Cambodia · Applied Mathematics and Statistics</p>
+        <h1>SeaLLM<br><span>7B v2.5</span></h1>
+        <p class="subtitle">Next-token prediction in Khmer</p>
+        <p>SeaLLM v2.5 started with Gemma 7B. Alibaba DAMO Academy trained it further on several languages, including Khmer.</p>
+      </div>
+      <div class="intro-visual">
+        <div class="intro-word" lang="km">ខ្មែរ</div>
+        <p>Which token completes ខ្មែ?</p>
+      </div>
+    </section>
+
+    <section class="slide" id="math-foundations" data-title="Math you need for SeaLLM" data-sources="code,attentionMath" hidden>
+      <h2>Math you need for SeaLLM</h2>
+      <div class="split math-foundations-grid">
+        <div>
+          <h3>Embedding lookup</h3>
+          <div class="formula">
+            <math aria-label="x sub t equals square root of d times the embedding row for token ID t">
+              <msub><mi>x</mi><mi>t</mi></msub><mo>=</mo><msqrt><mi>d</mi></msqrt>
+              <mi>E</mi><mo>[</mo><msub><mi>id</mi><mi>t</mi></msub><mo>]</mo>
+            </math>
+          </div>
+          <p>Each token ID picks a row from the embedding table, then Gemma scales it by the square root of its width <em>d</em>.</p>
+        </div>
+        <div>
+          <h3>Matrix multiplication</h3>
+          <div class="formula">
+            <math aria-label="q equals u times W sub Q">
+              <mi>q</mi><mo>=</mo><mi>u</mi><msub><mi>W</mi><mi>Q</mi></msub>
+            </math>
+          </div>
+          <p>Here each token is a row. In the worked calculation a token is a column, so the corresponding matrix multiplies it from the left.</p>
+        </div>
+        <div>
+          <h3>Attention weights</h3>
+          <div class="formula">
+            <math aria-label="A equals softmax of Q K transpose divided by the square root of head width plus the causal mask">
+              <mi>A</mi><mo>=</mo><mi>softmax</mi><mo>(</mo>
+              <mfrac>
+                <mrow><mi>Q</mi><msup><mi>K</mi><mi mathvariant="normal">T</mi></msup></mrow>
+                <msqrt><msub><mi>d</mi><mi>h</mi></msub></msqrt>
+              </mfrac>
+              <mo>+</mo><mi>M</mi><mo>)</mo>
+            </math>
+          </div>
+          <p>Queries and keys give matching scores. Softmax turns the scores into weights, and the mask <em>M</em> blocks future tokens.</p>
+        </div>
+        <div>
+          <h3>Weighted sum</h3>
+          <div class="formula">
+            <math aria-label="output equals A times V">
+              <mtext>output</mtext><mo>=</mo><mi>A</mi><mi>V</mi>
+            </math>
+          </div>
+          <p>The weights decide how much to take from each visible token’s value.</p>
+        </div>
+      </div>
+      <p class="callout"><strong>One attention coordinate.</strong> With weights 0.25 and 0.75 and values 2 and 6, the output is
+        <math aria-label="0.25 times 2 plus 0.75 times 6 equals 5">
+          <mn>0.25</mn><mo>(</mo><mn>2</mn><mo>)</mo><mo>+</mo><mn>0.75</mn><mo>(</mo><mn>6</mn><mo>)</mo><mo>=</mo><mn>5</mn>
+        </math>.
+      </p>
+    </section>
+
+    <section class="slide" id="architecture-specs" data-title="Model architecture" data-sources="config,code,gemma,weights" hidden>
+      <h2>SeaLLM 7B v2.5 architecture</h2>
+      <p class="model-specs-base">Decoder-only Transformer based on Gemma 7B</p>
+      <div class="model-specs-columns">
+        <section class="model-specs-group" aria-labelledby="model-specs-size">
+          <h3 id="model-specs-size">Model dimensions</h3>
+          <table class="spec-purpose-table" aria-labelledby="model-specs-size">
+            <thead><tr><th scope="col">Component</th><th scope="col">Value</th><th scope="col">What it’s used for</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Vocabulary size</th><td>256,000</td><td>Sets how many token IDs the model can score.</td></tr>
+              <tr><th scope="row">Embedding width</th><td>3,072</td><td>Sets the size of each token vector.</td></tr>
+              <tr><th scope="row">Decoder blocks</th><td>28</td><td>Update token vectors repeatedly to build context.</td></tr>
+              <tr><th scope="row">Total parameters</th><td>8,537,680,896</td><td>Counts the model’s learned values.</td></tr>
+              <tr><th scope="row">Output layer</th><td>Tied, 256,000 scores</td><td>Scores possible next tokens using the embedding table.</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="model-specs-group" aria-labelledby="model-specs-block">
+          <h3 id="model-specs-block">Inside each decoder block</h3>
+          <table class="spec-purpose-table" aria-labelledby="model-specs-block">
+            <thead><tr><th scope="col">Component</th><th scope="col">Value</th><th scope="col">What it’s used for</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Query heads</th><td>16</td><td>Look for relevant context in parallel.</td></tr>
+              <tr><th scope="row">Key/value heads</th><td>16 each</td><td>Keys guide matching. Values carry the information to combine.</td></tr>
+              <tr><th scope="row">Head dimension</th><td>256</td><td>Sets the width of each query, key, and value.</td></tr>
+              <tr><th scope="row">Position encoding</th><td>RoPE</td><td>Lets attention scores reflect relative position.</td></tr>
+              <tr><th scope="row">Normalization</th><td>RMSNorm</td><td>Rescales vectors before each sublayer and after the stack.</td></tr>
+              <tr><th scope="row">Feed-forward width</th><td>24,576</td><td>Expands each token’s features before projecting back.</td></tr>
+              <tr><th scope="row">Gate</th><td>GeGLU</td><td>Controls how strongly each feature passes through.</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+      <details id="config-architecture-diagram" class="model-config">
+        <summary>Architecture diagram</summary>
+        <figure class="config-architecture" aria-label="SeaLLM decoder-only Transformer structure">
+          <div class="config-architecture-flow">
+            <div class="config-layer">
+              <strong>Token IDs</strong>
+              <span>Up to 8,192 positions in the configuration</span>
+            </div>
+            <div class="config-layer">
+              <strong>Token embeddings</strong>
+              <span>256,000 rows × 3,072 coordinates</span>
+            </div>
+            <section class="config-layer config-decoder" aria-label="Stack of 28 decoder blocks">
+              <strong>28 decoder blocks</strong>
+              <ol aria-label="Layers inside each block">
+                <li><strong>RMSNorm</strong></li>
+                <li><strong>Causal self-attention + residual</strong><span>RoPE on queries and keys<br>16 query heads · 16 key/value heads<br>256 dimensions per head</span></li>
+                <li><strong>RMSNorm</strong></li>
+                <li><strong>GeGLU feed-forward + residual</strong><span>3,072 → 24,576 → 3,072</span></li>
+              </ol>
+            </section>
+            <div class="config-layer">
+              <strong>Final RMSNorm</strong>
+              <span>3,072 coordinates per position</span>
+            </div>
+            <div class="config-layer config-layer-output">
+              <strong>Vocabulary projection</strong>
+              <span>256,000 logits per position</span>
+            </div>
+          </div>
+          <figcaption>The embedding and vocabulary projection layers share one weight matrix.</figcaption>
+        </figure>
+      </details>
+      <details id="slide-model-config" class="model-config">
+        <summary>Full <code>config.json</code></summary>
+        <pre tabindex="0" aria-label="SeaLLM 7B v2.5 configuration"><code>{
+  "_name_or_path": "seallm-7b-v2.5-v1",
+  "architectures": [
+    "GemmaForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 2,
+  "eos_token_id": 1,
+  "head_dim": 256,
+  "hidden_act": "gelu",
+  "hidden_activation": null,
+  "hidden_size": 3072,
+  "initializer_range": 0.02,
+  "intermediate_size": 24576,
+  "max_position_embeddings": 8192,
+  "model_type": "gemma",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 16,
+  "pad_token_id": 0,
+  "rms_norm_eps": 1e-06,
+  "rope_scaling": null,
+  "rope_theta": 10000.0,
+  "torch_dtype": "bfloat16",
+  "transformers_version": "4.40.0.dev0",
+  "use_cache": true,
+  "vocab_size": 256000
+}
+</code></pre>
+      </details>
+    </section>
+
+    <section class="slide" id="architecture" data-title="Architecture" data-sources="config,code,circuits" hidden>
+      <p class="kicker">Architecture</p><h2>How the model predicts the next token</h2>
+      <ol class="pipeline" aria-label="Prediction process">
+        <li><strong>Tokenizer</strong><span>Text becomes token IDs</span></li>
+        <li><strong>Embedding</strong><span>One vector of 3,072 numbers per token</span></li>
+        <li><strong>Decoder stack</strong><span>28 causal blocks</span></li>
+        <li><strong>Final RMSNorm</strong><span>Rescales each hidden state</span></li>
+        <li><strong>Output layer</strong><span>256,000 scores per position</span></li>
+      </ol>
+      <div class="split">
+        <div>
+          <h3>Look up the token</h3>
+          <div class="formula">
+            <math display="block">
+              <msub><mi>x</mi><mi>t</mi></msub><mo>=</mo><msqrt><mi>d</mi></msqrt><mo>×</mo>
+              <mi>E</mi><mrow><mo>[</mo><msub><mi>id</mi><mi>t</mi></msub><mo>]</mo></mrow>
+            </math>
+          </div>
+          <p>At position <em>t</em>, take the token’s row from <em>E</em>, then scale it by the square root of the embedding width <em>d</em>.</p>
+        </div>
+        <div>
+          <h3>Score the next token</h3>
+          <div class="formula">
+            <math display="block">
+              <msub><mi>logits</mi><mi>t</mi></msub><mo>=</mo><mi>E</mi><mo>&InvisibleTimes;</mo><msub><mi>z</mi><mi>t</mi></msub>
+            </math>
+          </div>
+          <p><em>z<sub>t</sub></em> is the final vector at that position. Each row of <em>E</em> gives one score. Softmax turns the scores into probabilities.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="block" data-title="Decoder block" data-sources="config,code,gemma" hidden>
+      <p class="kicker">Architecture</p><h2>What happens in one decoder block?</h2>
+      <div class="split">
+        <div class="block-steps">
+          <h3>Attention and residual</h3>
+          <div class="formula">
+            <math display="block">
+              <mi>r</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>Attention</mi><mo>&ApplyFunction;</mo>
+              <mrow><mo>(</mo><mi>RMSNorm</mi><mo>&ApplyFunction;</mo><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>)</mo></mrow>
+            </math>
+          </div>
+          <p><strong>Why attention?</strong> It mixes information from the current and earlier tokens. RoPE rotates queries and keys so scores reflect relative position (base <strong>10,000</strong>). The mask hides future tokens.</p>
+          <h3>Feed-forward and residual</h3>
+          <div class="formula">
+            <math display="block">
+              <mi>h</mi><mo>=</mo><mi>r</mi><mo>+</mo><mi>MLP</mi><mo>&ApplyFunction;</mo>
+              <mrow><mo>(</mo><mi>RMSNorm</mi><mo>&ApplyFunction;</mo><mrow><mo>(</mo><mi>r</mi><mo>)</mo></mrow><mo>)</mo></mrow>
+            </math>
+          </div>
+          <p><strong>Why feed-forward?</strong> GeGLU controls how strongly features pass through for each token. The down-projection restores the width to 3,072 so the block can add the update to <em>r</em> and carry the incoming vector forward.</p>
+        </div>
+        <dl class="specs">
+          <div><dt>Query heads</dt><dd>16</dd></div><div><dt>Key/value heads</dt><dd>16</dd></div>
+          <div><dt>Head size</dt><dd>256</dd></div><div><dt>Concatenated width</dt><dd>4,096</dd></div>
+          <div><dt>Feed-forward width</dt><dd>24,576</dd></div><div><dt>RMSNorm epsilon</dt><dd>10<sup>−6</sup></dd></div>
+        </dl>
+      </div>
+      <div class="equation-strip">
+        <span><strong>Why RMSNorm?</strong> It controls vector magnitudes before each sublayer by dividing by <math><msqrt><mrow><mi>mean</mi><mo>&ApplyFunction;</mo><mrow><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></mrow><mo>+</mo><mi>ε</mi></mrow></msqrt></math>, then applies a learned scale.</span>
+        <span>
+          <math>
+            <mi>GeGLU</mi><mo>=</mo><mi>GELU</mi><mo>&ApplyFunction;</mo>
+            <mrow><mo>(</mo><msub><mi>W</mi><mi>g</mi></msub><mo>&InvisibleTimes;</mo><mi>n</mi><mo>)</mo></mrow><mo>⊙</mo>
+            <msub><mi>W</mi><mi>up</mi></msub><mo>&InvisibleTimes;</mo><mi>n</mi>
+          </math>, with <math><mi>n</mi><mo>=</mo><mi>RMSNorm</mi><mo>&ApplyFunction;</mo><mrow><mo>(</mo><mi>r</mi><mo>)</mo></mrow></math>.
+        </span>
+      </div>
+    </section>
+
+    <section class="slide" id="architecture-workflow" data-title="Architecture workflow" data-sources="config,code,run" hidden>
+      <p class="kicker">Architecture</p>
+      <h2>SeaLLM architecture workflow</h2>
+      <div class="arch-flow" role="group" aria-label="One forward pass from input to output">
+        <section class="arch-stage">
+          <h3>Input</h3>
+          <ol class="arch-track">
+            <li><strong>Khmer text</strong><span class="arch-khmer" lang="km">ខ្មែ</span></li>
+            <li><strong>Tokenizer</strong><span>4 token IDs</span></li>
+            <li><strong>Embedding lookup</strong><span>4 vectors × 3,072 coordinates</span></li>
+          </ol>
+        </section>
+        <section class="arch-stage arch-hidden">
+          <h3>Hidden layers</h3>
+          <div class="arch-stack">
+            <div class="arch-stack-cards" aria-label="Blocks 1 through 28">
+              <strong>Block 1</strong><span aria-hidden="true">⋮</span><strong>Block 28</strong>
+            </div>
+            <div class="arch-operations">
+              <strong>Inside every block</strong>
+              <span>RMSNorm, causal attention with RoPE, residual add</span>
+              <span>RMSNorm, GeGLU feed-forward, residual add</span>
+            </div>
+          </div>
+          <p class="arch-width">The sequence keeps its 4 × 3,072 shape through all 28 blocks.</p>
+        </section>
+        <section class="arch-stage arch-output">
+          <h3>Output</h3>
+          <ol class="arch-track">
+            <li><strong>Final RMSNorm</strong><span>Use the last position’s vector</span></li>
+            <li><strong>Output projection</strong><span>256,000 next-token scores</span></li>
+            <li><strong>Softmax</strong><span>Next-token probabilities</span></li>
+          </ol>
+        </section>
+      </div>
+      <p class="arch-weights"><strong>Shared weights</strong> The same embedding matrix does the input lookup and the output scoring.</p>
+    </section>
+
+    <section class="slide" id="decoder-workflow" data-title="Decoder workflow" data-sources="config,code,run" hidden>
+      <h2 class="sr-only">SeaLLM decoder workflow</h2>
+      <iframe id="decoder-workflow-frame" data-src="decoder-workflow.html" title="Animated SeaLLM decoder workflow" allowfullscreen></iframe>
+      <p class="workflow-link"><a href="decoder-workflow.html" target="_blank" rel="noopener">Open diagram in a new tab</a></p>
+    </section>
+
+    <section class="slide" id="attention" data-title="Attention demo" data-sources="config,attentionMath,circuits,demoCode" hidden>
+      <p class="kicker">Live demo</p><h2>Which tokens can attention see?</h2>
+      <div class="split demo-layout">
+        <div>
+          <div class="formula">
+            <math display="block">
+              <mi>A</mi><mo>=</mo><mi>softmax</mi><mo>&ApplyFunction;</mo>
+              <mrow>
+                <mo>(</mo>
+                <mfrac>
+                  <mrow><mi>Q</mi><mo>&InvisibleTimes;</mo><msup><mi>K</mi><mi mathvariant="normal">T</mi></msup></mrow>
+                  <msqrt><msub><mi>d</mi><mi>h</mi></msub></msqrt>
+                </mfrac>
+                <mo>+</mo><mi>M</mi><mo>)</mo>
+              </mrow>
+            </math>
+          </div>
+          <div class="formula">
+            <math display="block"><mi>output</mi><mo>=</mo><mi>A</mi><mo>&InvisibleTimes;</mo><mi>V</mi></math>
+          </div>
+          <p><em>Q</em> holds the queries, <em>K</em> the keys, and <em>V</em> the values. The mask <em>M</em> makes future tokens get zero weight.</p>
+          <p class="fine">Here the Khmer example uses tokens in rows. The demo head has width <em>d<sub>h</sub></em> = 2. SeaLLM’s head width is 256, so its divisor is √256 = 16.</p>
+          <label for="query-position">Choose the query token</label>
+          <select id="query-position"><option value="0">1 · ខ</option><option value="1">2 · ◌្</option><option value="2">3 · ម</option><option value="3" selected>4 · ◌ែ</option><option value="4">5 · រ</option></select>
+          <label for="query-strength">Query scale <output id="query-value" for="query-strength">1.0</output></label>
+          <input type="range" id="query-strength" min="0" max="3" step=".1" value="1">
+        </div>
+        <div class="result-panel">
+          <p id="attention-query" class="fine"></p>
+          <div class="table-scroll"><table><thead><tr><th>Position</th><th>Key</th><th>Value</th><th>Score</th><th>Weight</th></tr></thead><tbody id="attention-rows"></tbody></table></div>
+          <div id="attention-output" class="result-emphasis" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="parameters" data-title="Parameter count" data-sources="config,code,weights" hidden>
+      <p class="kicker">Architecture</p><h2>How we counted the 8,537,680,896 parameters</h2>
+      <div class="split">
+        <div class="table-scroll"><table><thead><tr><th>Component</th><th>Calculation</th><th>Parameters</th></tr></thead><tbody>
+          <tr><th>Shared embedding</th><td>V × d</td><td>786,432,000</td></tr><tr><th>Attention per block</th><td>4 × d × h</td><td>50,331,648</td></tr>
+          <tr><th>Feed-forward per block</th><td>3 × d × f</td><td>226,492,416</td></tr><tr><th>RMSNorm per block</th><td>2 × d</td><td>6,144</td></tr>
+          <tr><th>Final RMSNorm</th><td>d</td><td>3,072</td></tr>
+        </tbody></table></div>
+        <div><h3>Count the shared matrix once</h3>
+          <div class="formula">
+            <math display="block">
+              <mi>P</mi><mo>=</mo><mi>V</mi><mo>&InvisibleTimes;</mo><mi>d</mi><mo>+</mo><mi>L</mi><mo>&InvisibleTimes;</mo>
+              <mrow><mo>(</mo><mn>4</mn><mi>d</mi><mi>h</mi><mo>+</mo><mn>3</mn><mi>d</mi><mi>f</mi><mo>+</mo><mn>2</mn><mi>d</mi><mo>)</mo></mrow>
+              <mo>+</mo><mi>d</mi>
+            </math>
+          </div>
+          <p>Vocabulary <em>V</em> = 256,000, embedding width <em>d</em> = 3,072, combined head width <em>h</em> = 16 × 256, feed-forward width <em>f</em> = 24,576, and blocks <em>L</em> = 28.</p>
+          <p>We checked the total against the checkpoint. It lists <strong>17,075,361,792 bytes</strong>, at two bytes per bfloat16 parameter.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" id="training" data-title="Training process" data-sources="card,paper,loss" hidden>
+      <p class="kicker">Training</p><h2>How Gemma became SeaLLM</h2>
+      <ol class="pipeline training">
+        <li><strong>Continued pretraining</strong><span>Next-token prediction on regional web text, CC-News, Wikipedia and scholarly material. Language filtering retained Khmer and other regional languages.</span></li>
+        <li><strong>Hybrid stage</strong><span>The paper describes mixing general pretraining text with instruction examples before full supervised tuning.</span></li>
+        <li><strong>Multilingual SFT</strong><span>Masked cross-entropy on answer tokens. Data includes instructions, reasoning, dialogue and safety examples.</span></li>
+        <li><strong>Preference alignment</strong><span>SeaLLM ranked pairs of responses, and Direct Preference Optimization used those preferences for alignment.</span></li>
+      </ol>
+      <p class="callout"><strong>Optimizer</strong> The public model card and paper leave the optimizer for this checkpoint unspecified.</p>
+    </section>
+
+    <section class="slide" id="loss" data-title="Training loss" data-sources="demoCode,lossMath" hidden>
+      <p class="kicker">Live demo</p><h2>Training loss for the next Khmer token</h2>
+      <p class="fine">Simulation for ខ្មែ → រ. Each epoch updates three example logits directly. Try one epoch at learning rate 0.5, then reset and compare.</p>
+      <div class="split loss-layout">
+        <form id="loss-form">
+          <div class="formula">
+            <math display="block">
+              <mi>L</mi><mo>=</mo><mrow><mo>−</mo><mi>ln</mi><mo>&ApplyFunction;</mo><mrow><mo>(</mo><msub><mi>p</mi><mi>target</mi></msub><mo>)</mo></mrow></mrow>
+            </math>
+          </div>
+          <p><em>p<sub>target</sub></em> is the probability of the correct token. A higher probability gives a lower loss.</p>
+          <div class="loss-fields loss-basics">
+            <label for="loss-epochs">Epoch limit<input id="loss-epochs" type="number" min="1" max="500" step="1" value="1" required></label>
+            <label for="learning-rate">Learning rate<input id="learning-rate" type="number" min=".001" max="5" step="any" value=".5" required></label>
+          </div>
+          <div class="demo-actions">
+            <button id="loss-start" class="primary" type="submit">Start training</button>
+            <button id="loss-reset" type="button" disabled>Reset</button>
+          </div>
+          <details class="loss-details" id="loss-advanced">
+            <summary>Advanced settings</summary>
+            <label for="loss-target">Target token<select id="loss-target"><option value="0">រ</option><option value="1">ក</option><option value="2">ម</option></select></label>
+            <fieldset class="starting-logits">
+              <legend>Starting logits</legend>
+              <div class="loss-fields">
+                <label for="logit-0">រ<input id="logit-0" type="number" min="-20" max="20" step="any" value="1.62250793" required></label>
+                <label for="logit-1">ក<input id="logit-1" type="number" min="-20" max="20" step="any" value="0.22656002" required></label>
+                <label for="logit-2">ម<input id="logit-2" type="number" min="-20" max="20" step="any" value="-1.39594791" required></label>
+              </div>
+            </fieldset>
+            <div class="formula formula-stack">
+              <math display="block">
+                <msub><mi>p</mi><mi>i</mi></msub><mo>=</mo>
+                <mfrac>
+                  <msup><mi>e</mi><msub><mi>ℓ</mi><mi>i</mi></msub></msup>
+                  <mrow><msub><mo>∑</mo><mi>j</mi></msub><msup><mi>e</mi><msub><mi>ℓ</mi><mi>j</mi></msub></msup></mrow>
+                </mfrac>
+              </math>
+              <math display="block">
+                <msub><mi>ℓ</mi><mi>i</mi></msub><mo>←</mo><msub><mi>ℓ</mi><mi>i</mi></msub><mo>−</mo><mi>η</mi><mo>&InvisibleTimes;</mo>
+                <mrow><mo>(</mo><msub><mi>p</mi><mi>i</mi></msub><mo>−</mo><msub><mi>c</mi><mi>i</mi></msub><mo>)</mo></mrow>
+              </math>
+            </div>
+            <p class="fine"><em>ℓ<sub>i</sub></em> is the score before softmax. <em>η</em> is the learning rate. <em>c<sub>i</sub></em> is 1 for the target token and 0 for the others.</p>
+          </details>
+        </form>
+        <div class="result-panel loss-panel">
+          <p id="loss-value" class="result-emphasis" aria-live="polite"></p>
+          <canvas id="loss-chart" role="img" aria-label="Cross-entropy loss versus epoch"></canvas>
+          <details id="loss-probabilities" class="loss-details" hidden><summary>Next-token probabilities</summary><div id="loss-bars" class="bars" aria-label="Current next-token probabilities"></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="vocabulary" data-title="Shared vocabulary" data-sources="card,paper,tokenizer,run" hidden>
+      <p class="kicker">Khmer tokenizer</p><h2>One vocabulary for many languages</h2>
+      <div class="split">
+        <div><p class="big-number">256,000</p><h3>entries shared with Gemma</h3><p>SeaLLM kept Gemma’s vocabulary. It supports Khmer, English, Chinese, Indonesian, Vietnamese, Lao, Malay, Burmese and Tagalog, among other languages.</p>
+          <p>We counted entries by writing system using Unicode. Some entries count under more than one script. English and Indonesian, for example, share Latin entries.</p></div>
+        <div class="table-scroll"><table><thead><tr><th>Script</th><th>Vocabulary entries</th></tr></thead><tbody id="script-counts"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="slide" id="tokenizer" data-title="Tokenizer demo" data-sources="tokenizer,run" hidden>
+      <p class="kicker">Live demo</p><h2>Let’s split one Khmer word into tokens</h2>
+      <div class="split demo-layout">
+        <form id="token-form">
+          <label for="token-input">Input text</label>
+          <textarea id="token-input" maxlength="320" rows="3" lang="km">ខ្មែរ</textarea>
+          <div class="demo-actions"><button class="primary" type="submit">Tokenize</button><label class="check"><input type="checkbox" id="nfc" checked> Normalize to NFC</label></div>
+          <div id="presets" class="preset-list" aria-label="Verified examples"></div>
+          <p class="fine">Try one of the examples or type your own text. The first custom input may take a moment while the browser downloads the tokenizer.</p>
+        </form>
+        <div class="result-panel"><p id="token-status" class="result-emphasis" aria-live="polite"></p><ol id="token-pieces" class="pieces" aria-label="Token pieces and IDs"></ol>
+          <p class="fine">▁ shows a space. We add a dotted circle so marks that normally sit on a letter are easier to see.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" id="udhr" data-title="UDHR experiment" data-sources="tokenizer,udhr,run" hidden>
+      <p class="kicker">Experiment</p><h2>How many tokens does the UDHR use?</h2>
+      <div class="split demo-layout">
+        <div><p>We counted tokens in Articles 1–30 of the Universal Declaration of Human Rights in Khmer, English, Indonesian and Vietnamese. We used NFC normalization and skipped headings and special tokens.</p>
+          <label for="article-choice">Articles to compare</label><select id="article-choice"><option value="all">All 30 articles</option></select>
+          <p id="article-ratio" class="result-emphasis" aria-live="polite"></p>
+          <p class="fine">We ran the released v2.5 tokenizer ourselves. Table 1 in the paper covers v1 and v2.</p></div>
+        <div class="result-panel"><div id="article-bars" class="bars"></div></div>
+      </div>
+    </section>
+
+    <section class="slide" id="statistics" data-title="UDHR statistics" data-sources="articleCounts,studyCode,spreadMath" hidden>
+      <p class="kicker">Statistics</p><h2>Does the result hold for each article?</h2>
+      <div class="table-scroll"><table><thead><tr><th>Language</th><th>Total</th><th>Mean</th><th>Median</th><th>Sample SD</th><th>Min–max</th></tr></thead><tbody id="stat-rows"></tbody></table></div>
+      <div class="split stat-notes">
+        <div>
+          <h3>Mean and spread</h3>
+          <div class="formula stat-formulas">
+            <math display="block">
+              <mover accent="true"><mi>x</mi><mo>¯</mo></mover><mo>=</mo>
+              <mfrac>
+                <mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>x</mi><mi>i</mi></msub></mrow>
+                <mi>n</mi>
+              </mfrac>
+            </math>
+            <math display="block">
+              <mi>s</mi><mo>=</mo>
+              <msqrt>
+                <mfrac>
+                  <mrow>
+                    <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover>
+                    <msup><mrow><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>¯</mo></mover><mo>)</mo></mrow><mn>2</mn></msup>
+                  </mrow>
+                  <mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow>
+                </mfrac>
+              </msqrt>
+            </math>
+          </div>
+          <p><em>x<sub>i</sub></em> counts the tokens in article <em>i</em>. Here <em>n</em> = 30. The sample standard deviation <em>s</em> measures how much those counts vary.</p>
+        </div>
+        <div><h3>Compare the same article</h3><p id="paired-result"></p><p>We calculated Khmer ÷ English for each article. Article 1, for example, gives 187 ÷ 32 = 5.84. Translation wording and length can affect the ratio.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" id="conclusion" data-title="Conclusion and sources" data-sources="card,paper,config,code,weights,tokenizer,udhr,run" hidden>
+      <p class="kicker">Conclusion</p><h2>What we found about Khmer</h2>
+      <div class="split"><div><p class="big-number">5.29×</p><h3>as many tokens for Khmer as English in this UDHR test</h3><p>When a Khmer word splits into small pieces, it takes up more room in the model’s input. We would need a separate test to measure the quality of its answers.</p></div>
+      <div class="source-guide"><h3>Where we got the numbers</h3><p><strong>Architecture</strong><br>Hugging Face configuration and Gemma code</p><p><strong>Training</strong><br>Nguyen et al. (2024), <em>SeaLLMs – Large Language Models for Southeast Asia</em>, arXiv:2312.00738v2</p><p><strong>Khmer and UDHR counts</strong><br>Released tokenizer, UDHR XML editions, and our results</p></div></div>
+    </section>
+
+    <section class="slide" id="appendix" data-title="All Khmer-script entries" data-sources="tokenizer,run" hidden>
+      <p class="kicker">Appendix</p><h2>All 88 Khmer-script vocabulary entries</h2>
+      <p>Search by token ID, Khmer text or U+ code. The codes show which characters are stored in each token.</p>
+      <label class="sr-only" for="vocab-search">Filter by ID, piece or code point</label><input type="search" id="vocab-search" placeholder="Filter by ID, text or code point">
+      <p id="vocab-count" class="fine" aria-live="polite"></p><div id="vocab-list" class="vocab-grid"></div>
+    </section>
+  </main>
+  <aside id="presenter-notes" hidden><strong>Speaker notes</strong><p id="notes-text"></p></aside>
+  <footer class="controls">
+    <button id="prev" type="button">Previous</button><span id="position" aria-live="polite">1 / 41</span><button id="next" class="primary" type="button">Next</button>
+    <p class="keyboard-tip">Use the left and right arrow keys to change slides.</p>
+  </footer>
+  <noscript><p>This presentation needs JavaScript for slide navigation and demos.</p></noscript>
+  <script type="module">const flowURL = URL.createObjectURL(new Blob(["<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>SeaLLM 7B v2.5 decoder workflow</title>\n<style>\n:root{font-family:Arial,sans-serif;background:#eeeaf6;color:#26233d}\n*{box-sizing:border-box}\nbody{margin:0;display:flex;flex-direction:column;align-items:center}\n.controls{width:min(1280px,100%);min-height:62px;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}\nbutton{border:1px solid #cfc4e6;border-radius:7px;padding:9px 13px;background:#fff;color:#3f2a74;cursor:pointer;font:700 15px Arial,sans-serif}\nbutton#start{background:#5a3e9c;border-color:#5a3e9c;color:#fff}\nbutton:disabled{opacity:.5;cursor:default}\nbutton:focus-visible{outline:3px solid #8a66c7;outline-offset:2px}\n#status{color:#493865;font-size:15px;margin-left:4px}\n#viewport{position:relative;overflow:hidden}\n#slide{width:1280px;height:750px;position:absolute;transform-origin:top left;background:#faf8fd;border-top:7px solid #51378f}\nh1,p{margin:0}\nh1{position:absolute;left:56px;top:23px;font-size:39px;letter-spacing:-1px}\n.subtitle{position:absolute;left:57px;top:70px;color:#5e566f;font-size:16px}\n.region{position:absolute;left:56px;top:188px;width:1170px;height:423px;border:1px solid #d5c7ed;border-radius:15px;background:#efebf8}\n.group{position:absolute;color:#523982;font-size:14px;font-weight:700;letter-spacing:.3px}\n.group span{font-weight:400;color:#685b7d}\n.node{position:absolute;display:flex;align-items:center;justify-content:space-between;gap:9px;padding:4px 13px;border:1px solid #d4c9e8;border-radius:8px;background:#fff;color:#2c2442;line-height:1.14;z-index:2}\n.node strong{font-size:16px;white-space:nowrap}\n.node .math{font:18px Georgia,serif;color:#482e77;text-align:right}\n.node .muted{font:14px Arial,sans-serif;color:#514764}\n.node .kh{font-family:\"Noto Sans Khmer\",\"Khmer Sangam MN\",\"Khmer UI\",\"Leelawadee UI\",sans-serif;font-size:22px}\n.node .long{font-size:16.5px}\n.node.done{background:#f6f1ff;border-color:#af9ad2}\n.node.active{background:#ede3ff;border-color:#6843ac;box-shadow:0 0 0 2px #6843ac}\n.node.output.active{background:#e4f6ee;border-color:#257b60;box-shadow:0 0 0 2px #257b60}\n.node.add{background:#e8dff6}\n.node.add.active{background:#e1d1fa}\n.lines{position:absolute;left:0;top:0;z-index:1;overflow:visible}\n.edge{fill:none;stroke:#9787b3;stroke-width:2;marker-end:url(#arrow)}\n.edge.skip{stroke-dasharray:7 5;stroke:#9175b8}\n.edge.passed{stroke:#65459e;stroke-width:2.4;marker-end:url(#arrow-done)}\n.edge.now{stroke:#5e38aa;stroke-width:3;marker-end:url(#arrow-on)}\n#signal{fill:#663caa;stroke:#fff;stroke-width:1.2}\n.legend{position:absolute;font-size:12px;color:#5a457d;z-index:1;background:#efebf8;padding:1px 4px}\n.note{position:absolute;left:56px;top:711px;font-size:13px;color:#635b73}\n.note a{color:#583b89}\n@media(max-width:620px){.controls{gap:5px}.controls button{padding:7px 8px;font-size:13px}#status{font-size:13px}}\n</style>\n</head>\n<body>\n<nav class=\"controls\" aria-label=\"Workflow animation controls\">\n  <button id=\"start\">Start</button><button id=\"back\">Back</button><button id=\"next\">Next</button><button id=\"reset\">Reset</button><button id=\"full\">Full screen</button>\n  <span id=\"status\" role=\"status\">Ready</span>\n</nav>\n<div id=\"viewport\">\n<main id=\"slide\" aria-label=\"SeaLLM decoder workflow\">\n  <h1>SeaLLM 7B v2.5 decoder workflow</h1>\n  <p class=\"subtitle\">Khmer text through one forward pass</p>\n  <div class=\"region\" aria-hidden=\"true\"></div>\n  <div class=\"group\" style=\"left:73px;top:200px\">DECODER BLOCK <span>\u00b7 28 blocks in sequence</span></div>\n  <div class=\"group\" style=\"left:112px;top:223px\">CAUSAL ATTENTION</div>\n  <div class=\"group\" style=\"left:729px;top:223px\">FEED-FORWARD NETWORK</div>\n  <svg class=\"lines\" width=\"1280\" height=\"743\" viewBox=\"0 0 1280 743\" aria-hidden=\"true\">\n    <defs>\n      <marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 Z\" fill=\"#9787b3\"/></marker>\n      <marker id=\"arrow-done\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 Z\" fill=\"#65459e\"/></marker>\n      <marker id=\"arrow-on\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 Z\" fill=\"#5e38aa\"/></marker>\n    </defs>\n    <path class=\"edge\" data-to=\"E\" d=\"M456 133 H514\"/>\n    <path class=\"edge\" data-to=\"X\" d=\"M895 165 V177 H634 V258 H620\"/>\n    <path class=\"edge\" data-to=\"N\" d=\"M365 275 V287\"/>\n    <path class=\"edge\" data-to=\"Q\" d=\"M365 322 V334\"/>\n    <path class=\"edge\" data-to=\"R\" d=\"M365 375 V388\"/>\n    <path class=\"edge\" data-to=\"A\" d=\"M365 420 V433\"/>\n    <path class=\"edge\" data-to=\"O\" d=\"M365 477 V490\"/>\n    <path class=\"edge\" data-to=\"Y\" d=\"M365 529 V543\"/>\n    <path class=\"edge skip\" data-to=\"Y\" d=\"M112 259 H82 V567 H110\"/>\n    <path class=\"edge\" data-to=\"U\" d=\"M618 556 H675 V264 H727\"/>\n    <path class=\"edge\" data-to=\"G\" d=\"M957 287 V346\"/>\n    <path class=\"edge\" data-to=\"H\" d=\"M957 409 V543\"/>\n    <path class=\"edge skip\" data-to=\"H\" d=\"M618 575 H727\"/>\n    <path class=\"edge\" data-to=\"F\" d=\"M957 587 V632 H223 V650\"/>\n    <path class=\"edge\" data-to=\"L\" d=\"M391 673 H422\"/>\n    <path class=\"edge\" data-to=\"S\" d=\"M783 673 H814\"/>\n    <circle id=\"signal\" r=\"5.5\" visibility=\"hidden\"/>\n  </svg>\n  <span class=\"legend\" style=\"left:65px;top:406px\">x</span>\n  <span class=\"legend\" style=\"left:636px;top:580px\">Carry r</span>\n  <div class=\"node\" data-step=\"T\" style=\"left:56px;top:105px;width:400px;height:60px\"><strong>Tokenizer</strong><span class=\"math\"><span class=\"kh\" lang=\"km\">\u1781\u17d2\u1798\u17c2</span> \u2192 4 token IDs</span></div>\n  <div class=\"node\" data-step=\"E\" style=\"left:516px;top:105px;width:710px;height:60px\"><strong>Embedding lookup</strong><span class=\"math\">x\u1d62 = \u221ad \u00d7 E[id\u1d62] <span class=\"muted\">with d = 3,072</span></span></div>\n  <div class=\"node\" data-step=\"X\" style=\"left:112px;top:243px;width:506px;height:32px\"><strong>Block input</strong><span class=\"math\">x</span></div>\n  <div class=\"node\" data-step=\"N\" style=\"left:112px;top:288px;width:506px;height:34px\"><strong>Normalize</strong><span class=\"math\">u = RMSNorm(x)</span></div>\n  <div class=\"node\" data-step=\"Q\" style=\"left:112px;top:335px;width:506px;height:40px\"><strong>Project each token</strong><span class=\"math\">q\u1d62 = W<sub>Q</sub>u\u1d62, k\u1d62 = W<sub>K</sub>u\u1d62, v\u1d62 = W<sub>V</sub>u\u1d62</span></div>\n  <div class=\"node\" data-step=\"R\" style=\"left:112px;top:389px;width:506px;height:31px\"><strong>Apply RoPE</strong><span class=\"math\">Rotate Q and K by position</span></div>\n  <div class=\"node\" data-step=\"A\" style=\"left:112px;top:434px;width:506px;height:43px\"><strong>Attention weights</strong><span class=\"math\">A = softmax(Q\u2032K\u2032\u1d40 / \u221a256 + M)</span></div>\n  <div class=\"node\" data-step=\"O\" style=\"left:112px;top:491px;width:506px;height:38px\"><strong>Mix values</strong><span class=\"math long\">AV per head <span class=\"muted\">\u00b7 concatenate 16 heads and project</span></span></div>\n  <div class=\"node add\" data-step=\"Y\" style=\"left:112px;top:544px;width:506px;height:43px\"><strong>Residual add</strong><span class=\"math\">r = x + Attention(u)</span></div>\n  <div class=\"node\" data-step=\"U\" style=\"left:729px;top:243px;width:455px;height:44px\"><strong>Normalize</strong><span class=\"math\">n = RMSNorm(r)</span></div>\n  <div class=\"node\" data-step=\"G\" style=\"left:729px;top:347px;width:455px;height:62px\"><strong>GeGLU</strong><span class=\"math long\">g = GELU(W<sub>gate</sub>n) \u2299 (W<sub>up</sub>n)</span></div>\n  <div class=\"node add\" data-step=\"H\" style=\"left:729px;top:544px;width:455px;height:43px\"><strong>Project and add</strong><span class=\"math\">h = r + W<sub>down</sub>g</span></div>\n  <div class=\"node output\" data-step=\"F\" style=\"left:56px;top:651px;width:335px;height:45px\"><strong>Final normalization</strong><span class=\"math long\">z = RMSNorm(h)</span></div>\n  <div class=\"node output\" data-step=\"L\" style=\"left:424px;top:651px;width:359px;height:45px\"><strong>Vocabulary scores</strong><span class=\"math\">\u2113 = Ez <span class=\"muted\">\u00b7 256,000 logits</span></span></div>\n  <div class=\"node output\" data-step=\"S\" style=\"left:816px;top:651px;width:410px;height:45px\"><strong>Next-token probabilities</strong><span class=\"math long\">p\u1d62 = exp(\u2113\u1d62) / \u03a3\u2c7c exp(\u2113\u2c7c)</span></div>\n  <p class=\"note\">Dashed arrows carry residuals. Rows hold tokens after rotation of Q and K. M hides future tokens. The final normalization follows block 28. <a href=\"https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5/blob/main/config.json\">Model config</a></p>\n</main>\n</div>\n<script>\nconst steps=[\n [\"T\",\"Tokenizer\"],[\"E\",\"Embedding lookup\"],[\"X\",\"Decoder block input\"],\n [\"N\",\"First RMSNorm\"],[\"Q\",\"Query, key and value projections\"],[\"R\",\"RoPE\"],\n [\"A\",\"Attention weights\"],[\"O\",\"Weighted values\"],[\"Y\",\"Attention residual\"],\n [\"U\",\"Second RMSNorm\"],[\"G\",\"GeGLU\"],[\"H\",\"Feed-forward residual\"],\n [\"F\",\"Final normalization after block 28\"],[\"L\",\"Vocabulary scores\"],[\"S\",\"Next-token probabilities\"]\n];\nconst get=id=>document.getElementById(id);\nconst rank=new Map(steps.map(([key],i)=>[key,i]));\nconst nodes=[...document.querySelectorAll(\"[data-step]\")];\nconst edges=[...document.querySelectorAll(\"[data-to]\")];\nconst reduced=matchMedia(\"(prefers-reduced-motion:reduce)\");\nlet current=-1;\nlet timer=null;\nlet pulse=null;\nfunction stopPulse(){\n  if(pulse!==null)cancelAnimationFrame(pulse);\n  pulse=null;\n  get(\"signal\").setAttribute(\"visibility\",\"hidden\");\n}\nfunction animateSignal(edge){\n  stopPulse();\n  if(!edge||reduced.matches)return;\n  const signal=get(\"signal\");\n  const length=edge.getTotalLength();\n  const duration=Math.min(540,Math.max(230,length*1.08));\n  const begin=performance.now();\n  signal.setAttribute(\"visibility\",\"visible\");\n  function move(now){\n    const fraction=Math.min((now-begin)/duration,1);\n    const point=edge.getPointAtLength(length*fraction);\n    signal.setAttribute(\"cx\",point.x);\n    signal.setAttribute(\"cy\",point.y);\n    if(fraction<1)pulse=requestAnimationFrame(move);\n    else stopPulse();\n  }\n  pulse=requestAnimationFrame(move);\n}\nfunction render(animate=false){\n  nodes.forEach(node=>{\n    const i=rank.get(node.dataset.step);\n    node.classList.toggle(\"active\",i===current);\n    node.classList.toggle(\"done\",i<current);\n    if(i===current)node.setAttribute(\"aria-current\",\"step\");\n    else node.removeAttribute(\"aria-current\");\n  });\n  edges.forEach(edge=>{\n    const i=rank.get(edge.dataset.to);\n    edge.classList.toggle(\"now\",i===current);\n    edge.classList.toggle(\"passed\",i<current);\n  });\n  get(\"back\").disabled=current<0;\n  get(\"next\").disabled=current===steps.length-1;\n  get(\"reset\").disabled=current<0;\n  get(\"start\").textContent=timer!==null?\"Pause\":current<0?\"Start\":current===steps.length-1?\"Replay\":\"Resume\";\n  get(\"status\").textContent=current<0?\"Ready\":(current+1)+\" / \"+steps.length+\" \u00b7 \"+steps[current][1];\n  if(animate)animateSignal(edges.find(edge=>rank.get(edge.dataset.to)===current&&!edge.classList.contains(\"skip\")));\n  else stopPulse();\n}\nfunction pause(){\n  if(timer!==null)clearTimeout(timer);\n  timer=null;\n}\nfunction schedule(){\n  timer=setTimeout(()=>{\n    current++;\n    if(current===steps.length-1)pause();\n    else schedule();\n    render(true);\n  },current===4||current===7||current===10?1650:1080);\n}\nfunction toggle(){\n  if(timer!==null){pause();render();return;}\n  if(current<0||current===steps.length-1){current=0;}\n  schedule();\n  render(true);\n}\nfunction manual(offset){\n  pause();\n  current=Math.max(-1,Math.min(current+offset,steps.length-1));\n  render(true);\n}\nget(\"start\").onclick=toggle;\nget(\"back\").onclick=()=>manual(-1);\nget(\"next\").onclick=()=>manual(1);\nget(\"reset\").onclick=()=>{pause();current=-1;render();};\nget(\"full\").onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{});};\ndocument.addEventListener(\"keydown\",event=>{\n  if(event.key===\"ArrowRight\"){event.preventDefault();manual(1);}\n  if(event.key===\"ArrowLeft\"){event.preventDefault();manual(-1);}\n});\nfunction fit(){\n  const controls=document.querySelector(\".controls\").offsetHeight+10;\n  const scale=Math.min(innerWidth/1280,Math.max(1,innerHeight-controls)/750,1.4);\n  get(\"slide\").style.transform=\"scale(\"+scale+\")\";\n  get(\"viewport\").style.width=1280*scale+\"px\";\n  get(\"viewport\").style.height=750*scale+\"px\";\n}\nwindow.addEventListener(\"resize\",fit);\nfit();\nrender();\n<\/script>\n</body>\n</html>\n"], {type:'text/html;charset=utf-8'}));
+document.querySelector('#decoder-workflow-frame').dataset.src = flowURL;
+document.querySelector('.workflow-link a').href = flowURL;
+// Worked lesson shared with the classroom PowerPoint. Numeric examples use teaching weights.
+const lesson = [
+  {
+    "key": "khmer-sequence",
+    "part": "Input",
+    "title": "What comes after ខ្មែ?",
+    "question": "Read the first four pieces of ខ្មែរ. Which token completes the word?",
+    "formula": "w₁, …, wₜ  →  wₜ₊₁",
+    "lines": [
+      [
+        "Start with text",
+        "ខ្ញុំរៀនភាសាខ្មែរ means “I study Khmer.” The tokenizer produces 17 IDs without special tokens."
+      ],
+      [
+        "Zoom in",
+        "The last five IDs also encode ខ្មែរ on its own. We restart the position count at 1 for this word."
+      ],
+      [
+        "Hide the ending",
+        "Use positions 1–4 as context. The correct answer at position 5 is រ, ID 240175."
+      ]
+    ],
+    "cap": "Measured token IDs",
+    "rows": [
+      [
+        "Position",
+        "Piece",
+        "ID"
+      ],
+      [
+        "1",
+        "ខ",
+        "243106"
+      ],
+      [
+        "2",
+        "◌្",
+        "239532"
+      ],
+      [
+        "3",
+        "ម",
+        "240970"
+      ],
+      [
+        "4",
+        "◌ែ",
+        "243580"
+      ],
+      [
+        "5",
+        "រ",
+        "240175"
+      ]
+    ],
+    "insight": "The dotted circle makes a combining mark visible. It adds no token.",
+    "notes": "Read the sentence aloud, then cover the final row. A token is an entry in the vocabulary. A Khmer word can require several entries. We counted this sentence with the pinned tokenizer, NFC text and no BOS, EOS or chat template. Positions 13–17 of the sentence form our five-token example. The training label comes from the observed text.",
+    "km": "យើងប្រើបួនថូខិនដំបូង ដើម្បីទាយថូខិនទីប្រាំ គឺអក្សរ រ។",
+    "refs": "tokenizer,run,studyCode",
+    "label": "Tokenizer measurement",
+    "focus": 5
+  },
+  {
+    "key": "shift",
+    "part": "Input",
+    "title": "One word gives four training targets",
+    "question": "How can the decoder learn from every position at once?",
+    "formula": "zₜ  →  pₜ  →  wₜ₊₁",
+    "lines": [
+      [
+        "Make the input",
+        "Keep the tokens in order. At position t, the decoder can use tokens 1 through t."
+      ],
+      [
+        "Shift the labels",
+        "Pair each state zₜ with the next observed token. The first state predicts the coeng mark."
+      ],
+      [
+        "Stop at the boundary",
+        "Here we omit start and end tokens. With five pieces we can score four transitions."
+      ]
+    ],
+    "cap": "Inputs and next labels",
+    "rows": [
+      [
+        "t",
+        "Visible prefix",
+        "Target"
+      ],
+      [
+        "1",
+        "ខ",
+        "◌្"
+      ],
+      [
+        "2",
+        "ខ្",
+        "ម"
+      ],
+      [
+        "3",
+        "ខ្ម",
+        "◌ែ"
+      ],
+      [
+        "4",
+        "ខ្មែ",
+        "រ"
+      ]
+    ],
+    "insight": "The label moves one place ahead. The mask keeps the answer out of the input at that position.",
+    "notes": "The full training sequence is known, so the four predictions can be calculated in parallel. Each query has a different visibility limit. The row at t = 4 is our running calculation. The last state has no next label in this isolated example. In generation, the next token must be chosen before it becomes new context.",
+    "km": "នៅទីតាំងនីមួយៗ ម៉ូដែលប្រើអ្វីដែលបានឃើញ ដើម្បីទាយថូខិនបន្ទាប់។",
+    "refs": "run,loss,attentionMath",
+    "label": "Training setup",
+    "focus": 4
+  },
+  {
+    "key": "two-scales",
+    "part": "Input",
+    "title": "Which numbers come from SeaLLM?",
+    "question": "Keep the measured IDs, then shrink the arithmetic so we can do it by hand.",
+    "formula": "ID 243580  →  x₄  →  z₄  →  score for រ",
+    "lines": [
+      [
+        "Keep the evidence",
+        "The text, vocabulary IDs and article counts come from the released tokenizer."
+      ],
+      [
+        "Choose small weights",
+        "We assign two numbers to each token and use one decoder block. All scores below are illustrative."
+      ],
+      [
+        "Keep the same question",
+        "At position 4, how much probability will the model assign to the correct next token?"
+      ]
+    ],
+    "cap": "Model and classroom sizes",
+    "rows": [
+      [
+        "Quantity",
+        "SeaLLM",
+        "Example"
+      ],
+      [
+        "Width",
+        "3,072",
+        "2"
+      ],
+      [
+        "Heads",
+        "16",
+        "1"
+      ],
+      [
+        "Head width",
+        "256",
+        "2"
+      ],
+      [
+        "Blocks",
+        "28",
+        "1"
+      ],
+      [
+        "Outputs",
+        "256,000",
+        "3"
+      ]
+    ],
+    "insight": "The small model teaches the calculation. Its probabilities do not measure SeaLLM’s accuracy.",
+    "notes": "The real model also has a 24,576-wide feed-forward layer and shares its input and output embedding weights. Our hand calculation uses a single intermediate channel and a separate three-row output matrix. We round for display only. The project did not load the full weights or collect actual hidden states.",
+    "km": "លេខសម្គាល់ថូខិនមកពីការវាស់ជាក់ស្តែង។ តម្លៃវ៉ិចទ័រតូចៗជាឧទាហរណ៍សម្រាប់គណនា។",
+    "refs": "run,config,code",
+    "label": "Model comparison",
+    "focus": -1
+  },
+  {
+    "key": "embedding-step",
+    "part": "Decoder",
+    "title": "Look up a vector for each token",
+    "question": "How does ID 243580 become the input vector x₄?",
+    "formula": "xₜ = √d × E[idₜ]",
+    "lines": [
+      [
+        "Choose a row",
+        "E stores one vector per vocabulary ID. SeaLLM has 256,000 rows and 3,072 columns."
+      ],
+      [
+        "Scale by width",
+        "Gemma multiplies the row by √d. With d = 2, choose E[243580] = (√2, √2)."
+      ],
+      [
+        "Multiply each coordinate",
+        "√2 × √2 = 2, so x₄ = (2, 2). Keep this vector for the first residual addition."
+      ]
+    ],
+    "cap": "Five illustrative inputs",
+    "rows": [
+      [
+        "t",
+        "ID",
+        "Scaled xₜ"
+      ],
+      [
+        "1",
+        "243106",
+        "(2, −2)"
+      ],
+      [
+        "2",
+        "239532",
+        "(−2, 2)"
+      ],
+      [
+        "3",
+        "240970",
+        "(−2, −2)"
+      ],
+      [
+        "4",
+        "243580",
+        "(2, 2)"
+      ],
+      [
+        "5",
+        "240175",
+        "(2, 2)"
+      ]
+    ],
+    "insight": "The ID selects a row. A larger ID does not mean a larger embedding.",
+    "notes": "In the real model, √3072 is about 55.43. We display vectors as tuples but treat them as columns in the board equations. For every row of this example the unscaled embedding equals the displayed vector divided by √2. Two toy rows happen to coincide. Row 5 is present to test the mask during parallel training.",
+    "km": "លេខសម្គាល់ថូខិនជ្រើសរើសជួរដេកមួយពីតារាងវ៉ិចទ័រ។",
+    "refs": "code,config",
+    "label": "Worked example",
+    "focus": 4
+  },
+  {
+    "key": "rms-step",
+    "part": "Decoder",
+    "title": "Rescale the input with RMSNorm",
+    "question": "Why normalize before computing queries, keys and values?",
+    "formula": "RMSNorm(x) = (1 + w) ⊙ x / √(mean(x²) + ε)",
+    "lines": [
+      [
+        "Square the features",
+        "For x₄ = (2, 2), the squares are (4, 4). Their mean is (4 + 4) / 2 = 4."
+      ],
+      [
+        "Take the square root",
+        "Use ε = 0 for these nonzero examples. The denominator is √4 = 2. SeaLLM uses ε = 0.000001."
+      ],
+      [
+        "Apply a learned scale",
+        "Set w = (0, 0) for this example. Each scale is 1, so u₄ = (2 / 2, 2 / 2) = (1, 1)."
+      ]
+    ],
+    "cap": "Normalized inputs",
+    "rows": [
+      [
+        "Position",
+        "xₜ",
+        "uₜ"
+      ],
+      [
+        "1",
+        "(2, −2)",
+        "(1, −1)"
+      ],
+      [
+        "2",
+        "(−2, 2)",
+        "(−1, 1)"
+      ],
+      [
+        "3",
+        "(−2, −2)",
+        "(−1, −1)"
+      ],
+      [
+        "4",
+        "(2, 2)",
+        "(1, 1)"
+      ],
+      [
+        "5",
+        "(2, 2)",
+        "(1, 1)"
+      ]
+    ],
+    "insight": "RMSNorm rescales features within one token. The symbol ⊙ means coordinate-by-coordinate multiplication.",
+    "notes": "The root mean square measures the size of this vector. There is no mean subtraction. Epsilon protects the denominator for small inputs. Gemma parameterizes the scale as one plus a learned vector, with separate weights for each normalization. The residual stream still carries the original x₄.",
+    "km": "យើងគណនាឫសការេនៃមធ្យមភាគការេ ហើយចែកតម្លៃនីមួយៗនឹងលទ្ធផលនេះ។",
+    "refs": "code,config",
+    "label": "Worked example",
+    "focus": 4
+  },
+  {
+    "key": "qkv-step",
+    "part": "Decoder",
+    "title": "Build a query, a key and a value",
+    "question": "What does each projection do with the same input u = (a, b)?",
+    "formula": "q = W_Q u       k = W_K u       v = W_V u",
+    "lines": [
+      [
+        "Query asks what to find",
+        "Let q = (a + b, 0). For u₄ = (1, 1), the first row gives 1 × 1 + 1 × 1 = 2."
+      ],
+      [
+        "Key describes a match",
+        "Let k = ((a + b) / 2, 0). For position 4 this gives (1, 0)."
+      ],
+      [
+        "Value carries content",
+        "Let v = (2a, b). For position 4 this gives (2, 1). We will mix values using attention weights."
+      ]
+    ],
+    "cap": "Before position rotation",
+    "rows": [
+      [
+        "t",
+        "q",
+        "k",
+        "v"
+      ],
+      [
+        "1",
+        "(0, 0)",
+        "(0, 0)",
+        "(2, −1)"
+      ],
+      [
+        "2",
+        "(0, 0)",
+        "(0, 0)",
+        "(−2, 1)"
+      ],
+      [
+        "3",
+        "(−2, 0)",
+        "(−1, 0)",
+        "(−2, −1)"
+      ],
+      [
+        "4",
+        "(2, 0)",
+        "(1, 0)",
+        "(2, 1)"
+      ],
+      [
+        "5",
+        "(2, 0)",
+        "(1, 0)",
+        "(2, 1)"
+      ]
+    ],
+    "insight": "Each projection uses its own learned matrix. Our simple choices keep every product visible.",
+    "notes": "The rows of W_Q are (1, 1) and (0, 0). W_K is half of W_Q. W_V has rows (2, 0) and (0, 1). Multiply each row by the same input column. For position 3, a and b are both −1, so the query is (−2, 0). In SeaLLM all 16 heads together project 3,072 input coordinates to 4,096 coordinates for each of Q, K and V.",
+    "km": "Query ស្វែងរកព័ត៌មាន។ Key ជួយវាស់ភាពស៊ីគ្នា។ Value ផ្ទុកព័ត៌មានដែលត្រូវបូកបញ្ចូល។",
+    "refs": "code,config",
+    "label": "Worked example",
+    "focus": 4
+  },
+  {
+    "key": "rope-step",
+    "part": "Decoder",
+    "title": "Rotate queries and keys by position",
+    "question": "How does the position of a token affect its attention score?",
+    "formula": "R(θ)(a, b) = (a cos θ − b sin θ, a sin θ + b cos θ)",
+    "lines": [
+      [
+        "Choose a teaching angle",
+        "Use θ = (t − 1) × 90° here. The fourth token has angle 270°, so cos θ = 0 and sin θ = −1."
+      ],
+      [
+        "Rotate the query",
+        "For (2, 0), the new coordinates are 2 × 0 − 0 × (−1) = 0 and 2 × (−1) + 0 × 0 = −2."
+      ],
+      [
+        "Rotate each key",
+        "At t = 4, (1, 0) becomes (0, −1). The third key rotates 180° from (−1, 0) to (1, 0)."
+      ]
+    ],
+    "cap": "Keys after rotation",
+    "rows": [
+      [
+        "t",
+        "Angle",
+        "Rotated key"
+      ],
+      [
+        "1",
+        "0°",
+        "(0, 0)"
+      ],
+      [
+        "2",
+        "90°",
+        "(0, 0)"
+      ],
+      [
+        "3",
+        "180°",
+        "(1, 0)"
+      ],
+      [
+        "4",
+        "270°",
+        "(0, −1)"
+      ],
+      [
+        "5",
+        "360°",
+        "(1, 0)"
+      ]
+    ],
+    "insight": "RoPE changes the query–key comparison by relative position. The value vectors stay unchanged.",
+    "notes": "The quarter-turn schedule is a teaching choice. For a real head, each coordinate pair uses its own frequency. With zero-based position p and pair index i, the angle in radians is p / 10000^(2i / 256). Pair 0 at position 3 uses 3 radians. The dot product of two rotated vectors depends on the difference between their angles. From this point q and k denote rotated vectors.",
+    "km": "RoPE បង្វិល Query និង Key តាមទីតាំង ដើម្បីឱ្យម៉ូដែលអាចប្រើព័ត៌មានអំពីចម្ងាយរវាងថូខិន។",
+    "refs": "code,config",
+    "label": "Worked example",
+    "focus": 4
+  },
+  {
+    "key": "column-layout",
+    "part": "Attention",
+    "title": "Read the attention matrix by column",
+    "question": "Why can the triangle on the board look different from the one in code?",
+    "formula": "S = KᵀQ / √dₕ + T       A = softmax_columns(S)       Y = VA",
+    "lines": [
+      [
+        "Label both axes",
+        "Column t asks the question. Row j supplies a key. Entry (j, t) starts with the dot product kⱼᵀqₜ."
+      ],
+      [
+        "Check the shapes",
+        "Q, K and V each have 2 rows and 5 columns. KᵀQ is 5 × 5. Each column of A sums to 1."
+      ],
+      [
+        "Multiply by V",
+        "Multiplying (2 × 5) by (5 × 5) gives five output vectors of width 2. We follow column 4."
+      ]
+    ],
+    "cap": "Mask T with queries across",
+    "rows": [
+      [
+        "Key",
+        "q₁",
+        "q₂",
+        "q₃",
+        "q₄",
+        "q₅"
+      ],
+      [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "2",
+        "−∞",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "3",
+        "−∞",
+        "−∞",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "4",
+        "−∞",
+        "−∞",
+        "−∞",
+        "0",
+        "0"
+      ],
+      [
+        "5",
+        "−∞",
+        "−∞",
+        "−∞",
+        "−∞",
+        "0"
+      ]
+    ],
+    "insight": "With tokens in rows, transpose the layout and use row softmax on QKᵀ / √dₕ + Tᵀ, then multiply by V.",
+    "notes": "The photos show Y = V times the weights. We use that column convention consistently and make the axes explicit. Some symbols on the board are faint. If QᵀK is written with tokens in columns, queries index rows. Transpose that score matrix before using it in the column formula. The causal rule is invariant. A key j is allowed exactly when j ≤ t.",
+    "km": "អានជួរឈរទីបួនពីលើចុះក្រោម។ ទីតាំងទីប្រាំនៅពេលអនាគត ដូច្នេះត្រូវបិទវា។",
+    "refs": "attentionMath,code",
+    "label": "Classroom notation",
+    "focus": -1
+  },
+  {
+    "key": "dot-step",
+    "part": "Attention",
+    "title": "Score the match at position four",
+    "question": "Which keys match q₄ = (0, −2) after the rotation?",
+    "formula": "sⱼ₄ = (kⱼ · q₄) / √dₕ + Tⱼ₄",
+    "lines": [
+      [
+        "Multiply matching coordinates",
+        "Key 4 is (0, −1). The dot product is 0 × 0 + (−1) × (−2) = 2. Key 3 gives 1 × 0 + 0 × (−2) = 0."
+      ],
+      [
+        "Scale the score",
+        "The example uses √2. The fourth score is 2 / √2 ≈ 1.4142. A real head divides by √256 = 16."
+      ],
+      [
+        "Apply the mask",
+        "Add 0 for keys 1–4. Add −∞ for key 5, so its score becomes −∞ even if its raw match is large."
+      ]
+    ],
+    "cap": "Column 4 of the scores",
+    "rows": [
+      [
+        "Key",
+        "Dot",
+        "Mask",
+        "Score"
+      ],
+      [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "2",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "3",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "4",
+        "2",
+        "0",
+        "1.4142"
+      ],
+      [
+        "5",
+        "0",
+        "−∞",
+        "−∞"
+      ]
+    ],
+    "insight": "A raw score of zero can receive attention. Only the masked score gives exactly zero weight here.",
+    "notes": "With more dimensions, the sum of products can grow in scale. Dividing by the square root of the head width limits extreme scores before softmax. This is a fixed divisor, distinct from the number of visible tokens. Ask what would happen to a fifth raw score of 100. The mask still removes it.",
+    "km": "ពិន្ទុសូន្យនៅតែអាចទទួលទម្ងន់។ ពិន្ទុដកអនន្តទទួលទម្ងន់សូន្យ។",
+    "refs": "attentionMath,config",
+    "label": "Worked example",
+    "focus": 4
+  },
+  {
+    "key": "weight-step",
+    "part": "Attention",
+    "title": "Turn the scores into weights",
+    "question": "How much information should each position contribute?",
+    "formula": "αⱼ⁴ = exp(sⱼ₄) / Σᵢ exp(sᵢ₄)",
+    "lines": [
+      [
+        "Exponentiate",
+        "Each zero becomes 1. The fourth score gives exp(√2) ≈ 4.1133. The masked score gives 0."
+      ],
+      [
+        "Add the results",
+        "The common denominator is 1 + 1 + 1 + 4.1133 + 0 = 7.1133."
+      ],
+      [
+        "Divide and check",
+        "Each earlier key gets 1 / 7.1133 ≈ 0.1406. Key 4 gets 4.1133 / 7.1133 ≈ 0.5783."
+      ]
+    ],
+    "cap": "Attention over positions",
+    "rows": [
+      [
+        "Key 1",
+        "14.06%"
+      ],
+      [
+        "Key 2",
+        "14.06%"
+      ],
+      [
+        "Key 3",
+        "14.06%"
+      ],
+      [
+        "Key 4",
+        "57.83%"
+      ],
+      [
+        "Key 5",
+        "0%"
+      ]
+    ],
+    "insight": "These weights sum to 1 before rounding. They tell us how much each input position contributes.",
+    "notes": "The superscript 4 names the query position. It is not a fourth power. Check that three times 0.14058271 plus 0.57825188 is approximately one. Softmax can also subtract the maximum score first to avoid overflow. Later we apply the same function to a different axis, the vocabulary.",
+    "km": "ទម្ងន់ទាំងអស់របស់ Query មួយបូកគ្នាស្មើ ១។ ថូខិនទីប្រាំមានទម្ងន់សូន្យ។",
+    "refs": "attentionMath,code",
+    "label": "Worked example",
+    "focus": 3
+  },
+  {
+    "key": "values-step",
+    "part": "Attention",
+    "title": "Mix the values one coordinate at a time",
+    "question": "What information reaches the fourth position?",
+    "formula": "y₄ = α₁⁴v₁ + α₂⁴v₂ + α₃⁴v₃ + α₄⁴v₄ + α₅⁴v₅",
+    "lines": [
+      [
+        "Multiply each value",
+        "Key 4 contributes 0.57825 × (2, 1) ≈ (1.15650, 0.57825). Key 5 contributes (0, 0)."
+      ],
+      [
+        "Add the first coordinates",
+        "0.28117 − 0.28117 − 0.28117 + 1.15650 ≈ 0.87534 using full precision."
+      ],
+      [
+        "Add the second coordinates",
+        "−0.14058 + 0.14058 − 0.14058 + 0.57825 ≈ 0.43767. Together these give y₄."
+      ]
+    ],
+    "cap": "Contribution to y₄",
+    "rows": [
+      [
+        "j",
+        "vⱼ",
+        "First",
+        "Second"
+      ],
+      [
+        "1",
+        "(2, −1)",
+        "0.2812",
+        "−0.1406"
+      ],
+      [
+        "2",
+        "(−2, 1)",
+        "−0.2812",
+        "0.1406"
+      ],
+      [
+        "3",
+        "(−2, −1)",
+        "−0.2812",
+        "−0.1406"
+      ],
+      [
+        "4",
+        "(2, 1)",
+        "1.1565",
+        "0.5783"
+      ],
+      [
+        "5",
+        "(2, 1)",
+        "0",
+        "0"
+      ]
+    ],
+    "insight": "The head returns y₄ ≈ (0.87534, 0.43767). Each feature has its own weighted sum.",
+    "notes": "This is the expanded version of Y = VA from the board. All five terms are shown so the zero is visible. Multiplication by 0 removes the target vector even if its features are large. The visible values can have negative coordinates, so the weighted output can be smaller than the largest contribution. All later arithmetic uses unrounded numbers.",
+    "km": "គុណវ៉ិចទ័រ Value នីមួយៗនឹងទម្ងន់របស់វា រួចបូកតាមសមាសធាតុ។",
+    "refs": "attentionMath,code",
+    "label": "Worked example",
+    "focus": 4
+  },
+  {
+    "key": "residual-step",
+    "part": "Decoder",
+    "title": "Add the attention result back",
+    "question": "How do several heads fit into one decoder block?",
+    "formula": "r₄ = x₄ + Wₒ concat(head₁, …, headₕ)",
+    "lines": [
+      [
+        "Join the heads",
+        "SeaLLM concatenates 16 vectors of width 256. This creates 16 × 256 = 4,096 features."
+      ],
+      [
+        "Project to the input width",
+        "The output matrix maps 4,096 features back to 3,072. With one small head, use the identity matrix."
+      ],
+      [
+        "Add the saved input",
+        "(2, 2) + (0.87534, 0.43767) gives the updated state r₄ ≈ (2.87534, 2.43767)."
+      ]
+    ],
+    "cap": "First residual addition",
+    "rows": [
+      [
+        "Vector",
+        "First",
+        "Second"
+      ],
+      [
+        "Input x₄",
+        "2",
+        "2"
+      ],
+      [
+        "Attention",
+        "0.87534",
+        "0.43767"
+      ],
+      [
+        "Sum r₄",
+        "2.87534",
+        "2.43767"
+      ]
+    ],
+    "insight": "The skip connection carries the original features forward while attention adds context.",
+    "notes": "Concatenation places head vectors side by side. The output projection can mix information from different heads. Residual addition requires equal dimensions. The attention projection Wₒ here is different from the vocabulary scoring matrix W₀ in the classroom output equation. The subscript o means attention output.",
+    "km": "យើងបូកលទ្ធផល Attention ទៅនឹងវ៉ិចទ័រដើម ដើម្បីរក្សាព័ត៌មានដើម។",
+    "refs": "code,config",
+    "label": "Worked example",
+    "focus": 3
+  },
+  {
+    "key": "gate-step",
+    "part": "Decoder",
+    "title": "Compute the feed-forward gate",
+    "question": "How does a block change features within one position?",
+    "formula": "F(n) = W_down [ GELU(W_gate n) ⊙ (W_up n) ]",
+    "lines": [
+      [
+        "Normalize again",
+        "RMS(r₄) ≈ 2.66550. Divide both coordinates by it to get n ≈ (1.07872, 0.91453)."
+      ],
+      [
+        "Calculate two branches",
+        "Choose gate row (1, 0) and up row (0, 2). The gate input is 1.07872. The up branch gives 1.82905."
+      ],
+      [
+        "Gate and project down",
+        "GELU(1.07872) ≈ 0.92714. Multiply by 1.82905 to get 1.69578. A column (1, −1) maps it back to two features."
+      ]
+    ],
+    "cap": "One intermediate channel",
+    "rows": [
+      [
+        "Operation",
+        "Result"
+      ],
+      [
+        "Gate input g",
+        "1.07872"
+      ],
+      [
+        "GELU(g)",
+        "0.92714"
+      ],
+      [
+        "Up branch",
+        "1.82905"
+      ],
+      [
+        "Product",
+        "1.69578"
+      ],
+      [
+        "Down",
+        "(1.69578, −1.69578)"
+      ]
+    ],
+    "insight": "The real feed-forward layer expands 3,072 features to 24,576, then returns to 3,072.",
+    "notes": "The example uses the tanh approximation GELU(g) = 0.5g × [1 + tanh(√(2/π) × (g + 0.044715g³))]. Cube g, multiply by 0.044715, add g, and scale by √(2/π). Apply tanh, add one and multiply by half of g. The gate modulates the up branch separately in each channel. Unlike attention, this step processes each position independently.",
+    "km": "សាខាមួយបង្កើតតម្លៃ ហើយសាខាមួយទៀតគ្រប់គ្រងថាតម្លៃប៉ុន្មានត្រូវឆ្លងកាត់។",
+    "refs": "code,config",
+    "label": "Worked example",
+    "focus": 4
+  },
+  {
+    "key": "state-step",
+    "part": "Decoder",
+    "title": "Finish the block and recover z₄",
+    "question": "Which vector reaches the vocabulary output layer?",
+    "formula": "h₄ = r₄ + F(n)       z₄ = RMSNorm(h₄)",
+    "lines": [
+      [
+        "Add the second residual",
+        "2.87534 + 1.69578 ≈ 4.57112. The other component is 2.43767 − 1.69578 ≈ 0.74189."
+      ],
+      [
+        "Repeat the block",
+        "Our one-block model stops here. SeaLLM sends the updated state through 27 further blocks with their own weights."
+      ],
+      [
+        "Apply the final RMSNorm",
+        "Divide the two example features by their RMS, about 3.27456. The result is z₄ ≈ (1.39595, 0.22656)."
+      ]
+    ],
+    "cap": "From r₄ to z₄",
+    "rows": [
+      [
+        "State",
+        "First",
+        "Second"
+      ],
+      [
+        "r₄",
+        "2.87534",
+        "2.43767"
+      ],
+      [
+        "F(n)",
+        "1.69578",
+        "−1.69578"
+      ],
+      [
+        "h₄",
+        "4.57112",
+        "0.74189"
+      ],
+      [
+        "z₄",
+        "1.39595",
+        "0.22656"
+      ]
+    ],
+    "insight": "The classroom symbol z₄ now represents the final state after the visible prefix ខ្មែ.",
+    "notes": "The RMS value is the square root of the mean of 4.57112 squared and 0.74189 squared. In the full architecture the final normalization follows the entire stack. Do not insert an extra final norm between blocks. Each real token keeps 3,072 coordinates throughout the residual stream.",
+    "km": "បន្ទាប់ពីប្លុកចុងក្រោយ យើងធ្វើ RMSNorm ម្តងទៀត មុននឹងគណនាពិន្ទុ។",
+    "refs": "code,config",
+    "label": "Worked example",
+    "focus": 4
+  },
+  {
+    "key": "logit-step",
+    "part": "Prediction",
+    "title": "Score three possible Khmer endings",
+    "question": "How does z₄ turn into one score for each candidate?",
+    "formula": "ℓ = W₀ z₄ + b       ℓᵢ = gᵢ · z₄ + bᵢ",
+    "lines": [
+      [
+        "Build a small output layer",
+        "Use three candidate rows gᵢ and zero biases. Each row has two features, matching z₄."
+      ],
+      [
+        "Score the target រ",
+        "Use row (1, 1). Compute 1 × 1.39595 + 1 × 0.22656 + 0 ≈ 1.62251."
+      ],
+      [
+        "Score the other candidates",
+        "The row for ក keeps the second feature. The row for ម negates the first feature."
+      ]
+    ],
+    "cap": "Illustrative output rows",
+    "rows": [
+      [
+        "Token",
+        "Row gᵢ",
+        "Logit"
+      ],
+      [
+        "រ",
+        "(1, 1)",
+        "1.62251"
+      ],
+      [
+        "ក",
+        "(0, 1)",
+        "0.22656"
+      ],
+      [
+        "ម",
+        "(−1, 0)",
+        "−1.39595"
+      ]
+    ],
+    "insight": "SeaLLM scores all 256,000 tokens using its shared embedding table E. Its output equation is ℓ = E z₄.",
+    "notes": "The board gives the general affine map. Here W₀ is the matrix with candidate vectors as rows. In this teaching calculation we deliberately choose separate output rows. The released Gemma architecture ties the output weights to the input table and has no output bias. A logit can be negative and has no probability interpretation until normalization.",
+    "km": "ថូខិននីមួយៗទទួលបានពិន្ទុមួយ។ ពិន្ទុទាំងនេះអាចមានតម្លៃអវិជ្ជមាន។",
+    "refs": "config,code,run",
+    "label": "Worked example",
+    "focus": 1
+  },
+  {
+    "key": "probability-step",
+    "part": "Prediction",
+    "title": "Convert logits to probabilities",
+    "question": "How likely is រ among our three teaching candidates?",
+    "formula": "pᵢ = exp(ℓᵢ − m) / Σⱼ exp(ℓⱼ − m)       m = max(ℓ)",
+    "lines": [
+      [
+        "Shift by the largest logit",
+        "Subtract 1.62251 from every score. This gives (0, −1.39595, −3.01846) and keeps the same probabilities."
+      ],
+      [
+        "Exponentiate and sum",
+        "The three weights are about 1, 0.24760 and 0.04888. Their sum is about 1.29647."
+      ],
+      [
+        "Divide each weight by the sum",
+        "For រ, compute 1 / 1.29647 ≈ 0.77132. The other two probabilities are 0.19098 and 0.03770."
+      ]
+    ],
+    "cap": "Example vocabulary softmax",
+    "rows": [
+      [
+        "រ",
+        "77.13%"
+      ],
+      [
+        "ក",
+        "19.10%"
+      ],
+      [
+        "ម",
+        "3.77%"
+      ]
+    ],
+    "insight": "Attention softmax chooses how to mix positions. Output softmax assigns probability to token IDs.",
+    "notes": "Subtracting the same maximum cancels a shared exponential factor. It also makes overflow less likely. Ask students to add the percentages. A distribution over three choices cannot be interpreted as the real 256,000-way SeaLLM prediction. This demonstration only explains the operation.",
+    "km": "Softmax បម្លែងពិន្ទុទៅជាប្រូបាប៊ីលីតេ ដែលបូកគ្នាស្មើ ១។",
+    "refs": "code,lossMath",
+    "label": "Worked example",
+    "focus": 0
+  },
+  {
+    "key": "generation-step",
+    "part": "Prediction",
+    "title": "Choose a token and continue",
+    "question": "What happens after the probability distribution is ready?",
+    "formula": "Greedy choice = argmaxᵢ pᵢ",
+    "lines": [
+      [
+        "Compare the options",
+        "Greedy decoding selects the largest probability. In our example, 0.77132 is highest, so we choose រ."
+      ],
+      [
+        "Append the chosen ID",
+        "Add ID 240175 to the four-token prefix and decode the five IDs together. The result is ខ្មែរ."
+      ],
+      [
+        "Form the next input",
+        "The new last position can now use all five pieces. Repeat until a stop token or length limit is reached."
+      ]
+    ],
+    "cap": "Example decoding",
+    "rows": [
+      [
+        "Stage",
+        "Text or ID"
+      ],
+      [
+        "Prefix",
+        "ខ្មែ"
+      ],
+      [
+        "Selected ID",
+        "240175"
+      ],
+      [
+        "Added piece",
+        "រ"
+      ],
+      [
+        "Decoded word",
+        "ខ្មែរ"
+      ]
+    ],
+    "insight": "During generation the model chooses the next token. During training the text supplies the correct token.",
+    "notes": "Sampling would draw from the distribution, so it might choose a lower-probability option. Greedy selection is deterministic for a unique maximum. Completing a word does not automatically stop a language model. The end-of-sequence token or a generation limit can stop the process. A real model can reuse earlier key and value projections in a cache.",
+    "km": "បន្ថែមអក្សរ រ ទៅខាងចុង រួចយើងបានពាក្យ ខ្មែរ។",
+    "refs": "run,code",
+    "label": "Worked example",
+    "focus": 4
+  },
+  {
+    "key": "target-step",
+    "part": "Training",
+    "title": "Read the loss for the correct answer",
+    "question": "How does the known target រ grade the prediction?",
+    "formula": "L₄ = −Σᵢ cᵢ ln(pᵢ) = −ln p₄(រ)",
+    "lines": [
+      [
+        "Mark the correct token",
+        "In the order រ, ក, ម the one-hot target is c = (1, 0, 0). Only the correct entry has value 1."
+      ],
+      [
+        "Select its probability",
+        "The terms for ក and ម vanish. We keep −1 × ln(0.771322…) ≈ 0.25965."
+      ],
+      [
+        "Compare a weaker prediction",
+        "If the correct token received 0.20, the loss would be −ln(0.20) ≈ 1.60944. Greater confidence in the right answer lowers loss."
+      ]
+    ],
+    "cap": "Contribution to cross-entropy",
+    "rows": [
+      [
+        "Token",
+        "cᵢ",
+        "pᵢ",
+        "Loss"
+      ],
+      [
+        "រ",
+        "1",
+        "0.77132",
+        "0.25965"
+      ],
+      [
+        "ក",
+        "0",
+        "0.19098",
+        "0"
+      ],
+      [
+        "ម",
+        "0",
+        "0.03770",
+        "0"
+      ]
+    ],
+    "insight": "The target index comes from the next token in the text, even when the model’s top guess is wrong.",
+    "notes": "The board uses −log p for the correct vocabulary index. Here we use the natural logarithm, so units are nats. This is a simplified three-candidate cross-entropy. In code, a loss function can take the logits and target index directly and evaluate log-softmax internally. Avoid applying softmax twice.",
+    "km": "យើងយកប្រូបាប៊ីលីតេរបស់ថូខិនត្រឹមត្រូវមកគណនា Loss។",
+    "refs": "loss,lossMath",
+    "label": "Worked example",
+    "focus": 1
+  },
+  {
+    "key": "sequence-loss",
+    "part": "Training",
+    "title": "Add the losses across the word",
+    "question": "How does the board’s sum become one training number?",
+    "formula": "L = Σₜ [−ln pₜ(wₜ₊₁)]       mean loss = L / N",
+    "lines": [
+      [
+        "Collect the target probabilities",
+        "Use 0.50, 0.25 and 0.80 as extra teaching values for positions 1–3. Keep our computed fourth value."
+      ],
+      [
+        "Add four negative logs",
+        "0.69315 + 1.38629 + 0.22314 + 0.25965 ≈ 2.56223. Each term grades a different next token."
+      ],
+      [
+        "Divide by scored targets",
+        "Here N = 4. The mean loss is 2.56223 / 4 ≈ 0.64056. The coeng-to-ម transition contributes the most."
+      ]
+    ],
+    "cap": "Four illustrative targets",
+    "rows": [
+      [
+        "t",
+        "Next",
+        "p",
+        "−ln p"
+      ],
+      [
+        "1",
+        "◌្",
+        "0.50",
+        "0.69315"
+      ],
+      [
+        "2",
+        "ម",
+        "0.25",
+        "1.38629"
+      ],
+      [
+        "3",
+        "◌ែ",
+        "0.80",
+        "0.22314"
+      ],
+      [
+        "4",
+        "រ",
+        "0.77132",
+        "0.25965"
+      ]
+    ],
+    "insight": "Count the labels included in the objective. Padding and ignored labels do not enter the mean.",
+    "notes": "The first three probabilities are independent examples for showing the sum, not outputs from the fourth-position calculation. The sum of negative logarithms is the negative logarithm of the product of the conditional probabilities. Ask why we divide by four rather than five. Only four next-token labels are available.",
+    "km": "មានថូខិនប្រាំ ប៉ុន្តែមានគោលដៅបួន។ ដូច្នេះយើងចែកផលបូក Loss នឹងបួន។",
+    "refs": "loss,lossMath",
+    "label": "Illustrative labels",
+    "focus": 2
+  },
+  {
+    "key": "gradient-step",
+    "part": "Training",
+    "title": "Take one gradient step",
+    "question": "How can a training update make the correct token more likely?",
+    "formula": "∂L / ∂ℓᵢ = pᵢ − cᵢ       ℓᵢ(new) = ℓᵢ − η(pᵢ − cᵢ)",
+    "lines": [
+      [
+        "Compute the gradient",
+        "Subtract (1, 0, 0) from the three probabilities. The target gradient is 0.77132 − 1 = −0.22868."
+      ],
+      [
+        "Use learning rate η = 0.5",
+        "For រ, calculate 1.62251 − 0.5 × (−0.22868) ≈ 1.73685. The other two logits decrease."
+      ],
+      [
+        "Recompute the probability",
+        "Softmax now gives រ about 0.80417. Its loss drops from 0.25965 to 0.21794."
+      ]
+    ],
+    "cap": "One direct logit update",
+    "rows": [
+      [
+        "Token",
+        "Gradient",
+        "New logit"
+      ],
+      [
+        "រ",
+        "−0.22868",
+        "1.73685"
+      ],
+      [
+        "ក",
+        "0.19098",
+        "0.13107"
+      ],
+      [
+        "ម",
+        "0.03770",
+        "−1.41480"
+      ]
+    ],
+    "insight": "This demo changes three scores directly. Full training backpropagates through the network to update weights.",
+    "notes": "Write the loss as log(sum(exp(logits))) minus the target logit. Differentiating the first term gives softmax. Differentiating the second subtracts 1 for the target. For an untied output row the gradient is (pᵢ − cᵢ) times z₄. The chain rule propagates this signal through earlier layers. The learning rate and update here are classroom choices.",
+    "km": "ពិន្ទុរបស់ រ កើនឡើង ហើយ Loss ថយចុះ បន្ទាប់ពីការកែតម្រូវមួយជំហាន។",
+    "refs": "demoCode,lossMath",
+    "label": "Training simulation",
+    "focus": 1
+  },
+  {
+    "key": "sft-step",
+    "part": "Training",
+    "title": "Which tokens count during fine-tuning?",
+    "question": "A student asks for the Khmer translation of “Khmer”. What should the model learn?",
+    "formula": "L = Σₜ mₜ Lₜ / Σₜ mₜ       mₜ ∈ {0, 1}",
+    "lines": [
+      [
+        "Give the prompt as context",
+        "Use “Write Khmer in Khmer script” as the prompt and ខ្មែរ as the answer. We omit chat formatting here."
+      ],
+      [
+        "Score only the answer",
+        "Assign 0 to prompt targets and 1 to each answer target. The final prompt state predicts the first answer piece ខ."
+      ],
+      [
+        "Average over five labels",
+        "If the first answer piece costs 0.40 and the remaining four cost 2.56223, the mean is 2.96223 / 5 ≈ 0.59245."
+      ]
+    ],
+    "cap": "Example loss mask",
+    "rows": [
+      [
+        "Target group",
+        "Mask",
+        "Counted"
+      ],
+      [
+        "Prompt",
+        "0",
+        "0"
+      ],
+      [
+        "First ខ",
+        "1",
+        "1"
+      ],
+      [
+        "Other pieces",
+        "1",
+        "4"
+      ],
+      [
+        "Total",
+        "",
+        "5"
+      ]
+    ],
+    "insight": "The causal mask controls what a query sees. The loss mask controls which answers receive a grade.",
+    "notes": "In an implementation, ignored prompt labels may use an ignore index such as −100. Those prompt tokens still affect the answer through attention. The new first answer loss is illustrative. We reuse four example losses for arithmetic. A real prompt changes the conditional probabilities. A chat template may add boundary or end tokens.",
+    "km": "ម៉ូដែលអានសំណួរជាបរិបទ ប៉ុន្តែយើងគណនា Loss លើផ្នែកចម្លើយប៉ុណ្ណោះក្នុងឧទាហរណ៍នេះ។",
+    "refs": "loss,paper",
+    "label": "Fine-tuning example",
+    "focus": 3
+  },
+  {
+    "key": "preference-step",
+    "part": "Training",
+    "title": "Compare two answers to one prompt",
+    "question": "How does direct preference optimization (DPO) use a chosen and a rejected answer?",
+    "formula": "Δ = ln(π₊ / π₋) − ln(ref₊ / ref₋)       L = ln(1 + exp(−βΔ))",
+    "lines": [
+      [
+        "Rank two answers",
+        "For “Write Khmer in Khmer script”, prefer ខ្មែរ over the incomplete ខ្មែ. Score whole answers under the same prompt."
+      ],
+      [
+        "Compare with a reference",
+        "Suppose the model favors the chosen answer 3 to 1 and the reference favors it 2 to 1. Then Δ = ln(3 / 2) ≈ 0.40547."
+      ],
+      [
+        "Compute the pair loss",
+        "Choose β = 1 for illustration. The loss is ln(1 + 2 / 3) ≈ 0.51083. Equal odds ratios would give ln 2 ≈ 0.69315."
+      ]
+    ],
+    "cap": "Illustrative sequence scores",
+    "rows": [
+      [
+        "Answer",
+        "Model π",
+        "Reference"
+      ],
+      [
+        "ខ្មែរ  (+)",
+        "0.30",
+        "0.20"
+      ],
+      [
+        "ខ្មែ  (−)",
+        "0.10",
+        "0.10"
+      ],
+      [
+        "Ratio",
+        "3",
+        "2"
+      ]
+    ],
+    "insight": "DPO rewards increased preference for the chosen answer relative to a fixed reference model.",
+    "notes": "This extends the class material to the training discussion in the project. Each number is a conditional probability of a complete answer including its stopping boundary. Other answers can take the remaining probability mass. Compute sequence log probabilities by summing token log probabilities. Beta controls the scale. These odds and beta are invented for teaching.",
+    "km": "យើងប្រៀបធៀបចម្លើយពីរ ហើយបង្រៀនម៉ូដែលឱ្យផ្តល់អាទិភាពដល់ចម្លើយដែលបានជ្រើស។",
+    "refs": "paper,dpo",
+    "label": "Preference example",
+    "focus": 1
+  },
+  {
+    "key": "parameter-step",
+    "part": "Evidence",
+    "title": "Rebuild the parameter total",
+    "question": "Where does the count of 8,537,680,896 unique weights come from?",
+    "formula": "Total = Vd + 28 × (4dh + 3df + 2d) + d",
+    "lines": [
+      [
+        "Count shared embeddings once",
+        "V = 256,000 and d = 3,072. The same table handles lookup and scoring. Vd = 786,432,000."
+      ],
+      [
+        "Build one block",
+        "With h = 4,096 and f = 24,576, add four attention projections, three feed-forward matrices and two norm vectors."
+      ],
+      [
+        "Repeat and finish",
+        "28 × 276,830,208 = 7,751,245,824. Add the embedding and 3,072 final norm weights to get the total."
+      ]
+    ],
+    "cap": "Weights per block",
+    "rows": [
+      [
+        "Component",
+        "Rule",
+        "Weights"
+      ],
+      [
+        "Attention",
+        "4dh",
+        "50,331,648"
+      ],
+      [
+        "MLP",
+        "3df",
+        "226,492,416"
+      ],
+      [
+        "Norms",
+        "2d",
+        "6,144"
+      ],
+      [
+        "Block",
+        "Sum",
+        "276,830,208"
+      ]
+    ],
+    "insight": "Cross-check the count with storage. The checkpoint lists 17,075,361,792 bytes at two bytes per weight.",
+    "notes": "In this formula h is total attention projection width, not head count. It equals 16 × 256. Q, K and V each map d to h, and the attention output maps h to d. The two MLP input branches and one output branch contribute three products d times f. The projections have no biases. The 7B name is the model family label.",
+    "km": "រាប់តារាងវ៉ិចទ័រតែម្តង ព្រោះផ្នែកបញ្ចូលនិងផ្នែកបញ្ចេញប្រើទម្ងន់រួមគ្នា។",
+    "refs": "config,code,weights",
+    "label": "Model calculation",
+    "focus": 4
+  },
+  {
+    "key": "article-step",
+    "part": "Evidence",
+    "title": "Read the Khmer results carefully",
+    "question": "Why do the token ratio and median article ratio differ?",
+    "formula": "Ratio of totals = 8,095 / 1,530 ≈ 5.29",
+    "lines": [
+      [
+        "Match the texts",
+        "Use the same 30 UDHR articles per language. Normalize to NFC, remove headings and encode each article separately."
+      ],
+      [
+        "Compare two summaries",
+        "Article 1 gives 187 / 32 ≈ 5.84. Sorting all 30 paired ratios gives a median of 5.37. Longer English articles weigh more in the total ratio."
+      ],
+      [
+        "Calculate the spread",
+        "The Khmer mean is 8,095 / 30 ≈ 269.83. Sum the squared deviations from the mean, divide by 29 and take the square root."
+      ]
+    ],
+    "cap": "Khmer article statistics",
+    "rows": [
+      [
+        "Statistic",
+        "Calculation",
+        "Value"
+      ],
+      [
+        "Mean",
+        "8,095 / 30",
+        "269.83"
+      ],
+      [
+        "Median",
+        "(238 + 239) / 2",
+        "238.50"
+      ],
+      [
+        "Variance",
+        "764,882.17 / 29",
+        "26,375.25"
+      ],
+      [
+        "Sample SD",
+        "√26,375.25",
+        "162.40"
+      ]
+    ],
+    "insight": "The 5.29× result measures token use in these translations. Answer quality needs a separate evaluation.",
+    "notes": "For article 1 the difference is 187 − 269.8333 = −82.8333. Square it and repeat for the other 29 articles. The sum is approximately 764,882.17. Use n − 1 for the sample variance used here. The median count is distinct from the median of ratios. For the latter, divide each Khmer article count by its English counterpart before sorting. Translation length and word choice affect all these ratios.",
+    "km": "លទ្ធផល ៥,២៩ ដង បង្ហាញពីចំនួនថូខិនក្នុងអត្ថបទទាំងនេះ។ វាមិនអាចប្រាប់ពីគុណភាពចម្លើយបានទេ។",
+    "refs": "articleCounts,run,spreadMath",
+    "label": "Measured results",
+    "focus": 4
+  }
+];
+
+
+
+// A chapter may have an existing interactive demo between its worked examples.
+function mountLesson() {
+  const placements = [
+    ['intro', 0, 2], ['decoder-workflow', 2, 11], ['attention', 11, 20],
+    ['training', 20, 22], ['preference-step', 22, 23], ['statistics', 23, 24],
+  ];
+  const notes = {};
+  const tag = (name, parent, text, style) => {
+    const node = document.createElement(name);
+    if (text !== undefined) node.textContent = text;
+    if (style) node.className = style;
+    parent.append(node);
+    return node;
+  };
+  for (const [anchor, start, end] of placements) {
+    const group = document.createDocumentFragment();
+    for (let i = start; i < end; i++) {
+      const item = lesson[i];
+      const section = tag('section', group, undefined, 'slide course');
+      section.hidden = true;
+      section.id = item.key;
+      section.dataset.title = item.title;
+      section.dataset.sources = item.refs;
+      notes[item.key] = item.notes + '\n\n' + item.km;
+      tag('p', section, item.part + '   /   ' + (i + 1) + ' of ' + lesson.length + '     ·     ' + item.label, 'kicker');
+      tag('h2', section, item.title);
+      tag('p', section, item.question, 'course-question');
+      const eq = tag('div', section, undefined, 'course-equation');
+      for (const piece of item.formula.split(/(_[A-Za-z]+)/)) {
+        if (piece.startsWith('_')) tag('sub', eq, piece.slice(1));
+        else eq.append(piece);
+      }
+      const cols = tag('div', section, undefined, 'course-body');
+      const list = tag('ol', cols);
+      for (const [heading, body] of item.lines) {
+        const li = tag('li', list);
+        tag('strong', li, heading);
+        tag('p', li, body);
+      }
+      const figure = tag('figure', cols);
+      tag('figcaption', figure, item.cap);
+      if (item.rows[0].at(-1).endsWith('%')) {
+        item.rows.forEach(([name, pct], j) => {
+          const bar = tag('div', figure, undefined, 'course-bar');
+          tag('span', bar, name);
+          const track = tag('div', bar);
+          tag('div', track, undefined, j === item.focus ? 'focus' : '').style.width = pct;
+          tag('b', bar, pct);
+        });
+      } else {
+        const table = tag('table', tag('div', figure, undefined, 'table-scroll'));
+        const head = tag('thead', table);
+        const body = tag('tbody', table);
+        item.rows.forEach((values, j) => {
+          const row = tag('tr', j ? body : head);
+          values.forEach((value, k) => {
+            const cell = tag(!j || !k ? 'th' : 'td', row, value);
+            if (!j || !k) cell.scope = !j ? 'col' : 'row';
+            if (j === item.focus || (item.key === 'column-layout' && k === 4))
+              cell.className = 'focus';
+            if (/[\u1780-\u17ff]/.test(value)) cell.lang = 'km';
+          });
+        });
+      }
+      const action = tag('button', figure, 'Show steps one at a time', 'step-control');
+      action.type = 'button';
+      const insight = tag('p', section, item.insight, 'course-insight');
+      let shown = item.lines.length;
+      action.addEventListener('click', () => {
+        shown = shown === item.lines.length ? 1 : shown + 1;
+        Array.from(list.children).forEach((li, index) => { li.hidden = index >= shown; });
+        insight.hidden = shown < item.lines.length;
+        action.textContent = insight.hidden ? 'Show step ' + (shown + 1) : 'Replay steps';
+      });
+    }
+    document.getElementById(anchor).after(group);
+  }
+  return notes;
+}
+
+const study = {"languages":{"eng":{"tokens":1530,"first":32,"chars":8247,"fallback":0,"source_tokens":1530,"counts":[32,101,14,23,18,14,42,28,13,35,98,43,38,49,27,87,27,55,38,24,84,60,100,21,101,129,59,25,102,43],"mean":51,"median":40.0,"sd":33.24413352447471,"span":[13,129]},"khm":{"tokens":8095,"first":187,"chars":8291,"fallback":0,"source_tokens":8095,"counts":[187,517,69,131,103,81,239,191,71,210,453,238,189,282,132,404,140,265,261,139,416,313,527,136,514,667,306,137,529,248],"mean":269.8333333333333,"median":238.5,"sd":162.40457852670528,"span":[69,667]},"ind":{"tokens":1998,"first":43,"chars":9803,"fallback":0,"source_tokens":1998,"counts":[43,134,15,26,34,18,55,35,19,52,112,65,43,69,44,100,33,71,50,30,113,66,130,32,119,161,74,37,159,59],"mean":66.6,"median":53.5,"sd":42.35205487014931,"span":[15,161]},"vie":{"tokens":2228,"first":47,"chars":8610,"fallback":0,"source_tokens":4473,"counts":[47,140,16,34,27,22,71,42,19,54,145,68,53,66,43,107,37,72,73,35,118,82,149,37,140,188,84,41,148,70],"mean":74.26666666666667,"median":67.0,"sd":46.59875189488362,"span":[16,188]}},"examples":[{"label":"Khmer word","text":"ខ្មែរ","pieces":[[243106,"ខ"],[239532,"្"],[240970,"ម"],[243580,"ែ"],[240175,"រ"]]},{"label":"Khmer sentence","text":"ខ្ញុំរៀនភាសាខ្មែរ","pieces":[[243106,"ខ"],[239532,"្"],[244362,"ញ"],[241997,"ុ"],[242257,"ំ"],[240175,"រ"],[246934,"ៀ"],[239928,"ន"],[244249,"ភ"],[239773,"ា"],[240755,"ស"],[239773,"ា"],[243106,"ខ"],[239532,"្"],[240970,"ម"],[243580,"ែ"],[240175,"រ"]]},{"label":"Khmer prefix","text":"ខ្មែ","pieces":[[243106,"ខ"],[239532,"្"],[240970,"ម"],[243580,"ែ"]]},{"label":"Khmer phrase","text":"សិទ្ធិមនុស្ស","pieces":[[240755,"ស"],[241842,"ិ"],[241750,"ទ"],[239532,"្"],[244456,"ធ"],[241842,"ិ"],[240970,"ម"],[239928,"ន"],[241997,"ុ"],[240755,"ស"],[239532,"្"],[240755,"ស"]]},{"label":"English phrase","text":"human rights","pieces":[[17877,"human"],[5691,"▁rights"]]},{"label":"Indonesian phrase","text":"hak asasi manusia","pieces":[[17964,"hak"],[685,"▁as"],[3283,"asi"],[47473,"▁manusia"]]},{"label":"Vietnamese phrase","text":"quyền con người","pieces":[[107280,"quy"],[13765,"ền"],[632,"▁con"],[12301,"▁người"]]}],"vocab":[[85225,"▁។"],[176345,"្រ"],[239532,"្"],[239773,"ា"],[239818,"។"],[239928,"ន"],[240175,"រ"],[240620,"ក"],[240755,"ស"],[240970,"ម"],[241020,"ប"],[241202,"ត"],[241294,"ង"],[241477,"ល"],[241750,"ទ"],[241842,"ិ"],[241997,"ុ"],[242058,"ី"],[242181,"យ"],[242243,"ព"],[242257,"ំ"],[242340,"់"],[242536,"វ"],[242553,"ដ"],[242797,"គ"],[242820,"ច"],[242843,"េ"],[242926,"ូ"],[243070,"អ"],[243084,"ជ"],[243106,"ខ"],[243409,"ោ"],[243505,"ើ"],[243580,"ែ"],[243679,"៩"],[243952,"ណ"],[243953,"១"],[243980,"ះ"],[244081,"ហ"],[244094,"៖"],[244249,"ភ"],[244362,"ញ"],[244441,"ថ"],[244456,"ធ"],[244475,"០"],[244519,"ៅ"],[244565,"ួ"],[245270,"៉"],[245286,"ផ"],[245505,"ៃ"],[245574,"ឹ"],[245634,"២"],[246122,"៨"],[246261,"័"],[246351,"៦"],[246643,"៥"],[246733,"៊"],[246933,"ឺ"],[246934,"ៀ"],[246944,"ឆ"],[246945,"ឡ"],[247021,"៣"],[247030,"ៗ"],[247219,"ឌ"],[247693,"ឃ"],[247694,"ឋ"],[247740,"៍"],[247857,"៌"],[247987,"៤"],[248090,"ឯ"],[248637,"៧"],[248666,"ៈ"],[248718,"ឈ"],[248733,"ឥ"],[249008,"ឧ"],[249082,"ឱ"],[249187,"៏"],[249644,"ឬ"],[250581,"ឪ"],[250684,"ឿ"],[250913,"៹"],[251436,"៸"],[251966,"ឲ"],[252438,"៚"],[252586,"៛"],[253056,"឵"],[254823,"ឍ"],[255547,"ឣ"]],"scripts":[["Khmer",88],["Lao",56],["Myanmar",124],["Han",23892],["Latin",186021]],"paired":{"median":5.365769230769231,"min":4.622448979591836,"max":6.868421052631579}};
+
+
+
+
+const find = selector => document.querySelector(selector);
+const lessonNotes = mountLesson();
+const slideList = Array.from(document.querySelectorAll('.slide'));
+const jump = find('#slide-jump');
+const repo = 'https://github.com/unbu-man/NLP-Project';
+const model = 'https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5';
+const source = {
+  dpo: ['DPO objective (Rafailov et al.)', 'https://arxiv.org/pdf/2305.18290#page=4'],
+  card: ['Model card', model],
+  config: ['Model dimensions (config.json)', `${model}/blob/main/config.json`],
+  code: ['Gemma model code', 'https://github.com/huggingface/transformers/blob/main/src/transformers/models/gemma/modeling_gemma.py'],
+  paper: ['Nguyen et al. (2024), arXiv:2312.00738v2', 'https://arxiv.org/pdf/2312.00738v2'],
+  gemma: ['Gemma report', 'https://arxiv.org/html/2403.08295v4'],
+  circuits: ['Transformer Circuits', 'https://transformer-circuits.pub/2021/framework/index.html'],
+  attentionMath: ['Attention formula (Vaswani et al., §3.2)', 'https://arxiv.org/pdf/1706.03762#page=4'],
+  weights: ['Checkpoint size (index file)', `${model}/blob/main/model.safetensors.index.json`],
+  tokenizer: ['Tokenizer file used in the study', `${model}/blob/5d4c0d04ed7bb32857114a2a61878997d1b7858c/tokenizer.json`],
+  udhr: ['UDHR texts (XML)', 'https://www.azcunadynamics.com/udhr'],
+  run: ['Results from our run', `${repo}/tree/main/results`],
+  articleCounts: ['Token counts by article (CSV)', `${repo}/blob/main/results/udhr_by_article.csv`],
+  studyCode: ['Tokenizer study code', `${repo}/blob/main/experiment/tokenizer_study.py`],
+  demoCode: ['Demo code', `${repo}/blob/main/docs/slides.js`],
+  lossMath: ['Cross-entropy formula (PyTorch)', 'https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html'],
+  spreadMath: ['Sample standard deviation (NIST)', 'https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm'],
+  loss: ['Causal language-model loss (Transformers)', 'https://github.com/huggingface/transformers/blob/main/src/transformers/loss/loss_utils.py'],
+};
+const speaker = {
+  ...lessonNotes,
+  intro: 'Before I explain the model, take a look at the Khmer word on the right. How many tokens would you guess it takes? I’ll show the answer in the demo, then compare Khmer and English on the same set of articles.',
+  'math-foundations': 'The embedding gives each token a vector. Matrix multiplication creates queries, keys, and values. Attention uses the queries and keys to decide how to mix the values. Work through the weighted sum at the bottom, then open the model configuration to see how large these vectors are in SeaLLM.',
+  'architecture-specs': 'SeaLLM v2.5 uses the Gemma 7B decoder architecture. Every block has the same design and its own weights. A head is 256 dimensions wide, so concatenating 16 head outputs gives 4,096. The attention output projection maps that back to the model width of 3,072. The input and output share the embedding table. The parameter count counts that table once and agrees with the checkpoint index.',
+  architecture: 'I’ll follow one token. First the tokenizer gives it an ID. That ID picks a row in the embedding matrix. After the decoder, the output layer uses the same matrix to score the possible next tokens.',
+  block: 'In the first equation, we add the attention result back to x. In the second, we do the same with the feed-forward result. In the GeGLU formula, the circled dot means we multiply the two vectors element by element.',
+  'architecture-workflow': 'Follow the diagram from left to right. The tokenizer gives four IDs for the prefix ខ្មែ. The target រ is withheld. The embedding table gives one vector per ID. Each decoder block updates those vectors and keeps their shape. After the last block, we score the vocabulary from the last position, then apply softmax. The same matrix serves as the input embedding table and the output projection.',
+  'decoder-workflow': 'I’ll click Start to follow one pass from Khmer token IDs to next-token probabilities. I can pause at RoPE or GeGLU. The dashed arrows show which vectors are added back. The decoder repeats this block structure 28 times before the final normalization.',
+  attention: 'Start at position 4. Key 5 is hidden. Reduce the scale to zero to get four equal weights of 0.25. Restore scale 1 to recover the worked result. Here the query is a row, so the table corresponds to column 4 on the classroom slide.',
+  parameters: 'Let’s count just the embedding first. There are 256,000 rows and 3,072 numbers in each row. The output layer uses those same numbers, so we count them once. Then we add the decoder blocks and the final normalization.',
+  training: 'The team started with Gemma and continued training on regional text, including Khmer. They then trained it to follow instructions and used preferences between answers. The sources describe those stages, but they leave the optimizer for this checkpoint unspecified.',
+  loss: 'Use one epoch at rate 0.5 to reproduce the worked update for រ. Reset and try more steps. Each epoch here updates three logits directly. Here p-target is the probability of the correct token. The demo starts with its initial scores, uses softmax to turn them into probabilities, then updates the scores once per epoch. I can reset and change the learning rate to compare the curves.',
+  vocabulary: 'We found 88 entries with a Khmer character in them. We counted scripts because several languages use the same pieces. For instance, a Latin entry can appear in both English and Indonesian.',
+  tokenizer: 'Here’s the word from the first slide. It uses five tokens. Notice that the coeng and the vowel sign get their own pieces. I’ll try a longer Khmer phrase next, and then an English phrase.',
+  udhr: 'I’ll start with all 30 articles. The bars show how many tokens the tokenizer used for each version. Now I’ll pick Article 1 so we can compare the translations for just that article.',
+  statistics: 'I divided the Khmer count by the English count for each matching article. The median was 5.37. The 5.29 from the previous slide came from dividing the two language totals across all 30 articles.',
+  conclusion: 'In this test, Khmer took about five times as many tokens as English. The first word we tried showed how that can happen when letters and marks split into separate pieces. To find out how well SeaLLM answers in Khmer, I’d need a separate test.',
+  appendix: 'The appendix has all 88 entries we found. I can search for a token ID from the demo and show exactly which Unicode characters are in that piece.',
+};
+
+function el(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value !== undefined) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+slideList.forEach((slide, index) => {
+  jump.add(new Option(`${index + 1}. ${slide.dataset.title}`, slide.id));
+  const sources = el('div', undefined, 'sources');
+  sources.append(el('strong', 'Sources'));
+  for (const key of slide.dataset.sources.split(',')) {
+    const [label, href] = source[key];
+    const link = el('a', label);
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    sources.append(link);
+  }
+  slide.append(sources);
+});
+
+const workflowFrame = find('#decoder-workflow-frame');
+let index = 0;
+function show(target) {
+  const next = Math.max(0, Math.min(slideList.length - 1, target));
+  const changed = next !== index;
+  index = next;
+  slideList.forEach((slide, i) => { slide.hidden = i !== index; });
+  const active = slideList[index];
+  if (active.id === 'decoder-workflow') {
+    if (!workflowFrame.hasAttribute('src')) workflowFrame.src = workflowFrame.dataset.src;
+  } else if (workflowFrame.hasAttribute('src')) {
+    workflowFrame.removeAttribute('src');
+  }
+  jump.value = active.id;
+  find('#prev').disabled = index === 0;
+  find('#next').disabled = index === slideList.length - 1;
+  find('#position').textContent = `${index + 1} / ${slideList.length}`;
+  find('#progress-bar').style.width = `${(index + 1) / slideList.length * 100}%`;
+  find('#notes-text').textContent = speaker[active.id];
+  if (changed) window.scrollTo(0, 0);
+}
+function go(target) {
+  if (target < 0 || target >= slideList.length) return;
+  history.pushState(null, '', `#${slideList[target].id}`);
+  show(target);
+}
+function fromHash() {
+  show(Math.max(0, slideList.findIndex(slide => `#${slide.id}` === location.hash)));
+}
+find('#prev').addEventListener('click', () => go(index - 1));
+find('#next').addEventListener('click', () => go(index + 1));
+jump.addEventListener('change', () => go(jump.selectedIndex));
+window.addEventListener('hashchange', fromHash);
+window.addEventListener('popstate', fromHash);
+find('#notes-button').addEventListener('click', () => {
+  const panel = find('#presenter-notes');
+  panel.hidden = !panel.hidden;
+  find('#notes-button').setAttribute('aria-expanded', String(!panel.hidden));
+  if (!panel.hidden) panel.scrollIntoView({ block: 'nearest' });
+});
+const fullscreen = find('#fullscreen');
+if (!document.documentElement.requestFullscreen) fullscreen.hidden = true;
+fullscreen.addEventListener('click', async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    fullscreen.textContent = 'Use browser full screen';
+  }
+});
+document.addEventListener('fullscreenchange', () => {
+  fullscreen.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+});
+document.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input, textarea, select, [contenteditable], #slide-model-config pre')) return;
+  const target = { ArrowRight: index + 1, PageDown: index + 1, ArrowLeft: index - 1, PageUp: index - 1, Home: 0, End: slideList.length - 1 }[event.key];
+  if (target === undefined) return;
+  event.preventDefault();
+  go(target);
+});
+
+const number = new Intl.NumberFormat('en-US');
+const decimal = new Intl.NumberFormat('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const languages = [['eng', 'English'], ['khm', 'Khmer'], ['ind', 'Indonesian'], ['vie', 'Vietnamese']];
+function addRow(tbody, values, highlight = false) {
+  const row = el('tr', undefined, highlight ? 'highlight' : undefined);
+  const heading = el('th', values[0]);
+  heading.scope = 'row';
+  row.append(heading, ...values.slice(1).map(value => el('td', value)));
+  tbody.append(row);
+}
+function softmax(scores) {
+  // Shifting every score by the same amount leaves softmax unchanged.
+  const highestScore = Math.max(...scores);
+  const weights = scores.map(score => Math.exp(score - highestScore));
+  const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
+  return weights.map(weight => weight / totalWeight);
+}
+function displayBars(container, entries, max, format) {
+  container.replaceChildren(...entries.map(({label, value, focus}) => {
+    const row = el('div', undefined, `bar-row${focus ? ' highlight' : ''}`);
+    const track = el('div', undefined, 'bar-track');
+    const fill = el('div', undefined, 'bar-fill');
+    track.setAttribute('aria-hidden', 'true');
+    fill.style.width = `${100 * value / max}%`;
+    track.append(fill);
+    row.append(el('span', label, 'bar-label'), track, el('strong', format(value)));
+    return row;
+  }));
+}
+
+// Attention demo: rotated vectors from the five-piece Khmer example.
+const queries = [[0, 0], [0, 0], [2, 0], [0, -2], [2, 0]];
+const keys = [[0, 0], [0, 0], [1, 0], [0, -1], [1, 0]];
+const values = [[2, -1], [-2, 1], [-2, -1], [2, 1], [2, 1]];
+const querySelect = find('#query-position');
+const scale = find('#query-strength');
+const formatVector = coordinates => `(${coordinates.map(value => Number(value.toFixed(5))).join(', ')})`;
+function drawAttention() {
+  const position = Number(querySelect.value);
+  const strength = Number(scale.value);
+  const query = queries[position].map(value => value * strength);
+  const scoreDivisor = Math.sqrt(query.length);
+
+  const scores = keys.map((key, tokenIndex) => {
+    // The mask gives future tokens zero weight after softmax.
+    if (tokenIndex > position) return -Infinity;
+    const dotProduct = key.reduce((sum, value, coordinate) => sum + value * query[coordinate], 0);
+    return dotProduct / scoreDivisor;
+  });
+  const weights = softmax(scores);
+  const output = query.map((_, coordinate) =>
+    values.reduce((sum, value, tokenIndex) => sum + weights[tokenIndex] * value[coordinate], 0));
+
+  find('#query-value').textContent = strength.toFixed(1);
+  find('#attention-query').textContent = `Query q = ${formatVector(query)}. Each allowed score is q · key ÷ √${query.length}.`;
+  const rows = find('#attention-rows');
+  rows.replaceChildren();
+  keys.forEach((key, tokenIndex) => {
+    const score = scores[tokenIndex];
+    addRow(rows, [
+      `Token ${tokenIndex + 1}`, formatVector(key), formatVector(values[tokenIndex]),
+      Number.isFinite(score) ? score.toFixed(3) : '−∞', weights[tokenIndex].toFixed(5),
+    ], tokenIndex === position);
+  });
+  find('#attention-output').textContent = `Weighted output ${formatVector(output)}`;
+}
+querySelect.addEventListener('change', drawAttention);
+scale.addEventListener('input', drawAttention);
+drawAttention();
+
+// Loss demo: learn three scores for one target token.
+const candidateWords = ['រ', 'ក', 'ម'];
+const lossForm = find('#loss-form');
+const lossAdvanced = find('#loss-advanced');
+const lossChart = find('#loss-chart');
+const lossSettings = lossForm.querySelectorAll('input, select');
+const lossStart = find('#loss-start');
+const lossReset = find('#loss-reset');
+const lossValue = find('#loss-value');
+const lossProbabilities = find('#loss-probabilities');
+let training;
+let trainingTimer;
+
+function crossEntropy(logits, targetIndex) {
+  // Compute -ln(p_target) directly from the shifted scores.
+  const highestLogit = Math.max(...logits);
+  const totalWeight = logits.reduce((sum, logit) => sum + Math.exp(logit - highestLogit), 0);
+  return Math.log(totalWeight) + (highestLogit - logits[targetIndex]);
+}
+function readLossSettings() {
+  return {
+    epochs: find('#loss-epochs').valueAsNumber,
+    rate: find('#learning-rate').valueAsNumber,
+    target: Number(find('#loss-target').value),
+    start: candidateWords.map((_, i) => find(`#logit-${i}`).valueAsNumber),
+  };
+}
+function paintLossChart() {
+  const {width, height} = lossChart.getBoundingClientRect();
+  if (!width || !height) return;
+  const ctx = lossChart.getContext('2d');
+  if (!ctx) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  lossChart.width = Math.round(width * dpr);
+  lossChart.height = Math.round(height * dpr);
+  ctx.scale(dpr, dpr);
+  const left = 46, top = 27, right = width - 17, bottom = height - 41;
+  const losses = training?.losses ?? [];
+  const last = losses.length - 1;
+  const maxEpoch = training?.epochs ?? 1;
+  const peak = Math.max(.01, losses[0] ?? 1);
+  const ceiling = Math.ceil(peak * 10) / 10;
+  const x = epoch => left + (right - left) * epoch / maxEpoch;
+  const y = loss => bottom - (bottom - top) * loss / ceiling;
+
+  ctx.fillStyle = '#535569';
+  ctx.font = '12px system-ui, sans-serif';
+  ctx.fillText('Cross-entropy', 0, 12);
+  ctx.strokeStyle = '#ddd9ea';
+  ctx.textAlign = 'right';
+  for (let tick = 0; tick <= 4; tick++) {
+    const value = ceiling * tick / 4;
+    const py = y(value);
+    ctx.beginPath(); ctx.moveTo(left, py); ctx.lineTo(right, py); ctx.stroke();
+    ctx.fillText(value.toFixed(5), left - 7, py + 4);
+  }
+  ctx.textAlign = 'center';
+  const ticks = training ? new Set([0, Math.floor(maxEpoch / 2), maxEpoch]) : [0];
+  for (const tick of ticks) ctx.fillText(String(tick), x(tick), bottom + 15);
+  ctx.fillText('Epoch', (left + right) / 2, height - 5);
+  if (!training) return;
+
+  ctx.strokeStyle = '#5541ad';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.moveTo(x(0), y(losses[0]));
+  for (let i = 1; i <= last; i++) ctx.lineTo(x(i), y(losses[i]));
+  ctx.stroke();
+  ctx.fillStyle = '#5541ad';
+  ctx.beginPath(); ctx.arc(x(last), y(losses[last]), 3.7, 0, Math.PI * 2); ctx.fill();
+}
+function drawLoss() {
+  const active = Boolean(training);
+  lossStart.disabled = active;
+  lossReset.disabled = !active;
+  lossSettings.forEach(field => { field.disabled = active; });
+  lossProbabilities.hidden = !active;
+  if (!active) {
+    lossValue.textContent = 'Start training to plot the initial loss.';
+    lossChart.setAttribute('aria-label', 'Cross-entropy loss versus epoch. No training run started.');
+    paintLossChart();
+    return;
+  }
+
+  const {logits, losses, target, epochs} = training;
+  const last = losses.length - 1;
+  const probs = softmax(logits);
+  displayBars(find('#loss-bars'), candidateWords.map((label, i) => ({label, value: probs[i], focus: i === target})), 1,
+    value => `${(value * 100).toFixed(1)}%`);
+  const description = `Epoch ${last} of ${epochs} · Cross-entropy ${losses[last].toFixed(5)}`;
+  lossValue.textContent = last ? `${description} (started at ${losses[0].toFixed(5)})` : description;
+  lossChart.setAttribute('aria-label', `Cross-entropy loss versus epoch. ${description}. Starting loss ${losses[0].toFixed(5)}.`);
+  paintLossChart();
+}
+function advanceEpoch() {
+  const {logits, rate, target, losses, epochs} = training;
+  const probabilities = softmax(logits);
+  // Apply ℓ_i ← ℓ_i − learningRate × (p_i − c_i) to each score.
+  training.logits = logits.map((logit, tokenIndex) => {
+    const label = tokenIndex === target ? 1 : 0;
+    const gradient = probabilities[tokenIndex] - label;
+    return logit - rate * gradient;
+  });
+  losses.push(crossEntropy(training.logits, target));
+  drawLoss();
+  if (losses.length - 1 === epochs) clearInterval(trainingTimer);
+}
+lossForm.addEventListener('submit', event => {
+  event.preventDefault();
+  if (training) return;
+  const {start, target, rate, epochs} = readLossSettings();
+  training = {target, rate, epochs, logits: start, losses: [crossEntropy(start, target)]};
+  drawLoss();
+  // Keep short runs readable and cap the wait for longer runs.
+  const interval = Math.max(32, Math.min(300, Math.ceil(8000 / epochs)));
+  trainingTimer = setInterval(advanceEpoch, interval);
+});
+lossAdvanced.addEventListener('invalid', () => { lossAdvanced.open = true; }, true);
+lossReset.addEventListener('click', () => {
+  clearInterval(trainingTimer);
+  training = undefined;
+  lossProbabilities.open = false;
+  drawLoss();
+  lossStart.focus();
+});
+drawLoss();
+new ResizeObserver(paintLossChart).observe(lossChart);
+
+// Tokenizer demo: show saved examples immediately and encode other text in the worker.
+study.scripts.forEach(([script, count]) => addRow(find('#script-counts'), [script, number.format(count)], script === 'Khmer'));
+const tokenStatus = find('#token-status');
+const tokenInput = find('#token-input');
+const tokenList = find('#token-pieces');
+const glyph = piece => /^\p{M}/u.test(piece) ? `◌${piece}` : piece.replaceAll('\n', '↵').replaceAll('\t', '⇥');
+let worker;
+let requestId = 0;
+function showTokens(pairs, origin) {
+  tokenStatus.textContent = `${pairs.length} ${pairs.length === 1 ? 'token' : 'tokens'} · ${origin}`;
+  tokenList.replaceChildren(...pairs.map(([id, piece]) => {
+    const item = el('li');
+    const label = el('span', glyph(piece));
+    label.title = Array.from(piece, c => `U+${c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`).join(' ');
+    item.append(label, el('small', String(id)));
+    return item;
+  }));
+}
+function onTokenError(message) {
+  tokenStatus.textContent = `${message} Verified examples are available below the text box.`;
+}
+function createWorker() {
+  const instance = new Worker(URL.createObjectURL(new Blob(["const toByte = byte => `<0x${byte.toString(16).toUpperCase().padStart(2, '0')}>`;\nconst byteEncoder = new TextEncoder();\n\n// Runtime for the normalizer, BPE and byte-fallback settings in the pinned release.\nfunction createTokenizer(config) {\n  const { model, normalizer, pre_tokenizer, added_tokens } = config;\n  if (model.type !== 'BPE' || !model.byte_fallback || pre_tokenizer !== null ||\n      normalizer.type !== 'Replace' || normalizer.pattern.String !== ' ' || normalizer.content !== '\u2581' ||\n      added_tokens.some(token => token.single_word || token.lstrip || token.rstrip || token.normalized)) {\n    throw new Error('This tokenizer file uses a different encoding configuration.');\n  }\n  const vocab = model.vocab;\n  const ranks = new Map(model.merges.map((pair, rank) => [Array.isArray(pair) ? pair.join(' ') : pair, rank]));\n  const special = new Map(added_tokens.map(token => [token.content, token.id]));\n  const specialPattern = new RegExp(`(${[...special.keys()].map(s => s.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')).join('|')})`);\n  const encodeBpe = text => {\n    const pieces = Array.from(text.replaceAll(' ', '\u2581')).flatMap(char =>\n      Object.hasOwn(vocab, char) ? [char] : Array.from(byteEncoder.encode(char), toByte));\n    while (pieces.length > 1) {\n      let best = Infinity;\n      let offset = -1;\n      for (let i = 0; i < pieces.length - 1; i++) {\n        const rank = ranks.get(`${pieces[i]} ${pieces[i + 1]}`);\n        if (rank !== undefined && rank < best) {\n          best = rank;\n          offset = i;\n        }\n      }\n      if (offset < 0) break;\n      pieces.splice(offset, 2, pieces[offset] + pieces[offset + 1]);\n    }\n    return pieces.map(piece => [vocab[piece], piece]);\n  };\n  return text => text.split(specialPattern).flatMap(part =>\n    special.has(part) ? [[special.get(part), part]] : encodeBpe(part));\n}\n\n\nconst revision = '5d4c0d04ed7bb32857114a2a61878997d1b7858c';\nconst url = `https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5/resolve/${revision}/tokenizer.json`;\nconst sha256 = 'd0d908b4f9326e0998815690e325b6abbd378978553e10627924dd825db7e243';\nlet pending;\n\nasync function loadTokenizer() {\n  const response = await fetch(url, { signal: AbortSignal.timeout(45000) });\n  if (!response.ok) throw new Error(`Tokenizer download returned HTTP ${response.status}.`);\n  const bytes = await response.arrayBuffer();\n  const hash = await crypto.subtle.digest('SHA-256', bytes);\n  const hex = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');\n  if (hex !== sha256) throw new Error('The downloaded tokenizer did not match the pinned revision.');\n  return createTokenizer(JSON.parse(new TextDecoder().decode(bytes)));\n}\n\nself.onmessage = async ({ data: { id, input } }) => {\n  try {\n    pending ??= loadTokenizer().catch(error => { pending = undefined; throw error; });\n    const encode = await pending;\n    self.postMessage({ id, pieces: encode(input) });\n  } catch (error) {\n    self.postMessage({ id, error: error.message });\n  }\n};\n"], {type: 'text/javascript'})), {type: 'module'});
+  instance.onmessage = ({data}) => {
+    if (data.id !== requestId) return;
+    if (data.error) onTokenError(data.error);
+    else showTokens(data.pieces, 'live encoding');
+  };
+  instance.onerror = () => {
+    instance.terminate();
+    worker = undefined;
+    if (tokenStatus.textContent === 'Loading and encoding with the released tokenizer…') onTokenError('The tokenizer could not load.');
+  };
+  return instance;
+}
+function runTokenizer() {
+  requestId++;
+  const input = find('#nfc').checked ? tokenInput.value.normalize('NFC') : tokenInput.value;
+  const preset = study.examples.find(item => item.text === input);
+  if (preset) { showTokens(preset.pieces, 'verified example'); return; }
+  if (!input) { showTokens([], 'empty input'); return; }
+  tokenList.replaceChildren();
+  tokenStatus.textContent = 'Loading and encoding with the released tokenizer…';
+  try {
+    worker ??= createWorker();
+    worker.postMessage({id: requestId, input});
+  } catch { onTokenError('The tokenizer could not start.'); }
+}
+find('#token-form').addEventListener('submit', event => { event.preventDefault(); runTokenizer(); });
+study.examples.forEach(example => {
+  const button = el('button', example.label);
+  button.type = 'button';
+  button.addEventListener('click', () => { tokenInput.value = example.text; runTokenizer(); });
+  find('#presets').append(button);
+});
+runTokenizer();
+
+// UDHR results: select one article or sum the same articles for each language.
+const article = find('#article-choice');
+const count = study.languages.eng.counts.length;
+for (let i = 0; i < count; i++) article.add(new Option(`Article ${i + 1}`, String(i)));
+function drawArticle() {
+  const choice = article.value;
+  const rows = languages.map(([code, label]) => {
+    const result = study.languages[code];
+    const tokenCount = choice === 'all' ? result.tokens : result.counts[Number(choice)];
+    return {label, value: tokenCount, focus: code === 'khm'};
+  });
+  displayBars(find('#article-bars'), rows, Math.max(...rows.map(row => row.value)), value => number.format(value));
+  const khmerCount = rows.find(row => row.label === 'Khmer').value;
+  const englishCount = rows.find(row => row.label === 'English').value;
+  const ratio = khmerCount / englishCount;
+  find('#article-ratio').textContent = `Khmer used ${ratio.toFixed(2)}× as many tokens as English.`;
+}
+article.addEventListener('change', drawArticle);
+drawArticle();
+languages.forEach(([code, label]) => {
+  const row = study.languages[code];
+  addRow(find('#stat-rows'), [label, number.format(row.tokens), decimal.format(row.mean), decimal.format(row.median),
+    decimal.format(row.sd), row.span.join('–')], code === 'khm');
+});
+const {min, median, max} = study.paired;
+find('#paired-result').textContent = `Median ${median.toFixed(2)}×. The ${count} article ratios range from ${min.toFixed(2)}× to ${max.toFixed(2)}×.`;
+
+const vocabSearch = find('#vocab-search');
+function drawVocab() {
+  const filter = vocabSearch.value.trim().toUpperCase();
+  const entries = study.vocab.map(([id, piece]) => [id, piece, Array.from(piece, c =>
+    `U+${c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`).join(' ')])
+    .filter(row => row.some(value => String(value).toUpperCase().includes(filter)));
+  find('#vocab-count').textContent = `Showing ${entries.length} of ${study.vocab.length} entries`;
+  find('#vocab-list').replaceChildren(...entries.map(([id, piece, points]) => {
+    const item = el('div', undefined, 'vocab-entry');
+    const text = el('span', glyph(piece), 'khmer-glyph');
+    text.lang = 'km';
+    item.append(el('strong', id), text, el('code', points));
+    return item;
+  }));
+}
+vocabSearch.addEventListener('input', drawVocab);
+drawVocab();
+fromHash();
+</script>
+</body>
+</html>

@@ -2,26 +2,34 @@
 
 Class project for the Department of Applied Mathematics and Statistics, Institute of Technology of Cambodia. Alibaba DAMO Academy adapted the pretrained Gemma 7B checkpoint to Southeast Asian languages, including Khmer.
 
-- [Class presentation (PowerPoint)](docs/SeaLLM_7B_v2.5_Presentation.pptx)
+- [Class presentation with speaker notes (PowerPoint)](docs/SeaLLM_7B_v2.5_Presentation.pptx) · [PDF handout](docs/SeaLLM_7B_v2.5_Presentation.pdf)
+- [Download the interactive class presentation](docs/SeaLLM_Class.html) and open the downloaded HTML in a browser.
 - [Report (Word)](docs/SeaLLM_7B_v2.5_Report.docx)
 - [Tokenizer study (notebook with saved results)](experiment/SeaLLM_Tokenizer_Study.ipynb)
 - [Reproduction script](experiment/tokenizer_study.py)
 
 ## Interactive presentation
 
-[Open the live browser presentation](https://rawcdn.githack.com/unbu-man/NLP-Project/5b1c93579e0218eeb93c85d786f72bcbe93fad39/docs/index.html). If the preview shows a notice, choose **Open the page**.
+**What comes after ខ្មែ?** The class lesson follows the first four pieces of ខ្មែរ as the decoder predicts រ. The [37-slide PowerPoint](docs/SeaLLM_7B_v2.5_Presentation.pptx) and 41-slide browser deck contain the same 24 worked steps. The browser also has live controls. Open **Notes** for the spoken explanations and Khmer prompts. Choose **Show steps one at a time** to walk through each calculation.
 
-The slides show how SeaLLM predicts the next token, how we counted its parameters, and what we found when we ran the tokenizer on Khmer and three other languages. Use **Notes** for a short explanation of each slide.
+| Topic | PowerPoint | Browser |
+|---|---:|---:|
+| Word split, target shift and architecture | 1–6 | 1–9 |
+| Model sizes, embeddings, RMSNorm, Q/K/V and RoPE | 7–11 | 10–14 |
+| Causal masking, attention weights and weighted values | 12–15 | 15–19 |
+| Residuals, GeGLU, logits, softmax and generation | 16–21 | 20–25 |
+| Cross-entropy and one gradient update | 22–24 | 26–28 |
+| Training, parameter counts and fine-tuning | 25–30 | 29–34 |
+| Tokenizer findings, article statistics and vocabulary | 31–37 | 35–41 |
 
-[Slide 2 introduces the math behind SeaLLM](https://rawcdn.githack.com/unbu-man/NLP-Project/5b1c93579e0218eeb93c85d786f72bcbe93fad39/docs/index.html#math-foundations). [Slide 3 shows the model architecture](https://rawcdn.githack.com/unbu-man/NLP-Project/5b1c93579e0218eeb93c85d786f72bcbe93fad39/docs/index.html#architecture-specs). Expand **Full config.json** to see all the released settings. Slide 5 explains [why each decoder block uses attention, RMSNorm and GeGLU](https://rawcdn.githack.com/unbu-man/NLP-Project/5b1c93579e0218eeb93c85d786f72bcbe93fad39/docs/index.html#block).
+The pinned tokenizer gives 17 tokens for ខ្ញុំរៀនភាសាខ្មែរ with no special tokens. Its last five IDs match the word in [the study](results/khmer_word_splits.csv). Use the sentence and prefix presets in the tokenizer demo to check them. The worked example uses invented two-dimensional weights, quarter-turn positional rotations and three output choices. All hidden states, probabilities and optimization steps in that example are illustrative. We measured tokenization and did not run the full checkpoint.
 
-Slide 6 shows the [architecture workflow](https://rawcdn.githack.com/unbu-man/NLP-Project/5b1c93579e0218eeb93c85d786f72bcbe93fad39/docs/index.html#architecture-workflow) from Khmer input to next-token probabilities.
+For the board layout, each query occupies a column. The score at row j and column t is the dot product of key j and query t divided by the square root of head width, plus a mask of −∞ if j > t. Softmax across keys makes each column sum to one. Transposing this arrangement gives the row layout in the animation.
 
-On Slide 7, click **Start** to follow the [decoder workflow](https://rawcdn.githack.com/unbu-man/NLP-Project/5b1c93579e0218eeb93c85d786f72bcbe93fad39/docs/index.html#decoder-workflow) one step at a time.
-
-On the training slide, choose the epoch limit and learning rate, then click **Start training** once. The graph adds one point per epoch. Click **Reset** to try different settings.
-
-The code follows the same steps shown on the slides. [Attention and training demo code](docs/slides.js) · [Tokenizer study script](experiment/tokenizer_study.py)
+- **Attention demo.** At position 4 with scale 1, verify the output (0.87534, 0.43767). Try scale 0 for four equal weights.
+- **Training demo.** Start with one epoch and learning rate 0.5. The example loss for រ drops from 0.25965 to 0.21794. Reset before changing the settings. This simulation updates logits directly.
+- **Present without Wi-Fi.** Download [SeaLLM_Class.html](docs/SeaLLM_Class.html) and open it locally. Built-in examples, notes and demos work offline. New custom tokenizer inputs require the Hugging Face download.
+- **Run from source.** From the repository root run `python -m http.server 8000`, then open [the class slides](http://localhost:8000/docs/) or [the first derivation](http://localhost:8000/docs/#khmer-sequence). [Worked examples](docs/course.js) · [Slide rendering](docs/lesson-view.js) · [Interactive calculations](docs/slides.js).
 
 The formulas are explained on the slides, with sources for [scaled dot-product attention](https://arxiv.org/pdf/1706.03762#page=4), [cross-entropy](https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html), and [sample standard deviation](https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm).
 

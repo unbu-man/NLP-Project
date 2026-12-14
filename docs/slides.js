@@ -1,11 +1,14 @@
+import { mountLesson } from './lesson-view.js';
 import { study } from './presentation-data.js';
 
 const find = selector => document.querySelector(selector);
+const lessonNotes = mountLesson();
 const slideList = Array.from(document.querySelectorAll('.slide'));
 const jump = find('#slide-jump');
 const repo = 'https://github.com/unbu-man/NLP-Project';
 const model = 'https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5';
 const source = {
+  dpo: ['DPO objective (Rafailov et al.)', 'https://arxiv.org/pdf/2305.18290#page=4'],
   card: ['Model card', model],
   config: ['Model dimensions (config.json)', `${model}/blob/main/config.json`],
   code: ['Gemma model code', 'https://github.com/huggingface/transformers/blob/main/src/transformers/models/gemma/modeling_gemma.py'],
@@ -25,17 +28,18 @@ const source = {
   loss: ['Causal language-model loss (Transformers)', 'https://github.com/huggingface/transformers/blob/main/src/transformers/loss/loss_utils.py'],
 };
 const speaker = {
+  ...lessonNotes,
   intro: 'Before I explain the model, take a look at the Khmer word on the right. How many tokens would you guess it takes? I’ll show the answer in the demo, then compare Khmer and English on the same set of articles.',
   'math-foundations': 'The embedding gives each token a vector. Matrix multiplication creates queries, keys, and values. Attention uses the queries and keys to decide how to mix the values. Work through the weighted sum at the bottom, then open the model configuration to see how large these vectors are in SeaLLM.',
   'architecture-specs': 'SeaLLM v2.5 uses the Gemma 7B decoder architecture. Every block has the same design and its own weights. A head is 256 dimensions wide, so concatenating 16 head outputs gives 4,096. The attention output projection maps that back to the model width of 3,072. The input and output share the embedding table. The parameter count counts that table once and agrees with the checkpoint index.',
   architecture: 'I’ll follow one token. First the tokenizer gives it an ID. That ID picks a row in the embedding matrix. After the decoder, the output layer uses the same matrix to score the possible next tokens.',
   block: 'In the first equation, we add the attention result back to x. In the second, we do the same with the feed-forward result. In the GeGLU formula, the circled dot means we multiply the two vectors element by element.',
-  'architecture-workflow': 'Follow the diagram from left to right. The tokenizer gives five IDs for this example. The embedding table gives one vector per ID. Each decoder block updates those vectors and keeps their shape. After the last block, we score the vocabulary from the last position, then apply softmax. The same matrix serves as the input embedding table and the output projection.',
+  'architecture-workflow': 'Follow the diagram from left to right. The tokenizer gives four IDs for the prefix ខ្មែ. The target រ is withheld. The embedding table gives one vector per ID. Each decoder block updates those vectors and keeps their shape. After the last block, we score the vocabulary from the last position, then apply softmax. The same matrix serves as the input embedding table and the output projection.',
   'decoder-workflow': 'I’ll click Start to follow one pass from Khmer token IDs to next-token probabilities. I can pause at RoPE or GeGLU. The dashed arrows show which vectors are added back. The decoder repeats this block structure 28 times before the final normalization.',
-  attention: 'I’ll choose the second token. See the zero in the third row? The third token comes later, so this query can’t use it. If I move the scale to zero, the two tokens it can see get equal weight.',
+  attention: 'Start at position 4. Key 5 is hidden. Reduce the scale to zero to get four equal weights of 0.25. Restore scale 1 to recover the worked result. Here the query is a row, so the table corresponds to column 4 on the classroom slide.',
   parameters: 'Let’s count just the embedding first. There are 256,000 rows and 3,072 numbers in each row. The output layer uses those same numbers, so we count them once. Then we add the decoder blocks and the final normalization.',
   training: 'The team started with Gemma and continued training on regional text, including Khmer. They then trained it to follow instructions and used preferences between answers. The sources describe those stages, but they leave the optimizer for this checkpoint unspecified.',
-  loss: 'Here p-target is the probability of the correct token. The demo starts with its initial scores, uses softmax to turn them into probabilities, then updates the scores once per epoch. I can reset and change the learning rate to compare the curves.',
+  loss: 'Use one epoch at rate 0.5 to reproduce the worked update for រ. Reset and try more steps. Each epoch here updates three logits directly. Here p-target is the probability of the correct token. The demo starts with its initial scores, uses softmax to turn them into probabilities, then updates the scores once per epoch. I can reset and change the learning rate to compare the curves.',
   vocabulary: 'We found 88 entries with a Khmer character in them. We counted scripts because several languages use the same pieces. For instance, a Latin entry can appear in both English and Indonesian.',
   tokenizer: 'Here’s the word from the first slide. It uses five tokens. Notice that the coeng and the vowel sign get their own pieces. I’ll try a longer Khmer phrase next, and then an English phrase.',
   udhr: 'I’ll start with all 30 articles. The bars show how many tokens the tokenizer used for each version. Now I’ll pick Article 1 so we can compare the translations for just that article.',
@@ -156,13 +160,13 @@ function displayBars(container, entries, max, format) {
   }));
 }
 
-// Attention demo: three tokens, with two coordinates in each vector.
-const queries = [[1, 0], [1, 2], [0, 2]];
-const keys = [[1, 0], [0, 1], [1, 1]];
-const values = [[2, 0], [0, 3], [2, 4]];
+// Attention demo: rotated vectors from the five-piece Khmer example.
+const queries = [[0, 0], [0, 0], [2, 0], [0, -2], [2, 0]];
+const keys = [[0, 0], [0, 0], [1, 0], [0, -1], [1, 0]];
+const values = [[2, -1], [-2, 1], [-2, -1], [2, 1], [2, 1]];
 const querySelect = find('#query-position');
 const scale = find('#query-strength');
-const formatVector = coordinates => `(${coordinates.map(value => Number(value.toFixed(2))).join(', ')})`;
+const formatVector = coordinates => `(${coordinates.map(value => Number(value.toFixed(5))).join(', ')})`;
 function drawAttention() {
   const position = Number(querySelect.value);
   const strength = Number(scale.value);
@@ -187,7 +191,7 @@ function drawAttention() {
     const score = scores[tokenIndex];
     addRow(rows, [
       `Token ${tokenIndex + 1}`, formatVector(key), formatVector(values[tokenIndex]),
-      Number.isFinite(score) ? score.toFixed(3) : '−∞', weights[tokenIndex].toFixed(3),
+      Number.isFinite(score) ? score.toFixed(3) : '−∞', weights[tokenIndex].toFixed(5),
     ], tokenIndex === position);
   });
   find('#attention-output').textContent = `Weighted output ${formatVector(output)}`;
@@ -197,7 +201,7 @@ scale.addEventListener('input', drawAttention);
 drawAttention();
 
 // Loss demo: learn three scores for one target token.
-const candidateWords = ['rights', 'being', 'law'];
+const candidateWords = ['រ', 'ក', 'ម'];
 const lossForm = find('#loss-form');
 const lossAdvanced = find('#loss-advanced');
 const lossChart = find('#loss-chart');
@@ -220,7 +224,7 @@ function readLossSettings() {
     epochs: find('#loss-epochs').valueAsNumber,
     rate: find('#learning-rate').valueAsNumber,
     target: Number(find('#loss-target').value),
-    start: candidateWords.map(word => find(`#logit-${word}`).valueAsNumber),
+    start: candidateWords.map((_, i) => find(`#logit-${i}`).valueAsNumber),
   };
 }
 function paintLossChart() {
@@ -250,7 +254,7 @@ function paintLossChart() {
     const value = ceiling * tick / 4;
     const py = y(value);
     ctx.beginPath(); ctx.moveTo(left, py); ctx.lineTo(right, py); ctx.stroke();
-    ctx.fillText(value.toFixed(2), left - 7, py + 4);
+    ctx.fillText(value.toFixed(5), left - 7, py + 4);
   }
   ctx.textAlign = 'center';
   const ticks = training ? new Set([0, Math.floor(maxEpoch / 2), maxEpoch]) : [0];
@@ -285,15 +289,15 @@ function drawLoss() {
   const probs = softmax(logits);
   displayBars(find('#loss-bars'), candidateWords.map((label, i) => ({label, value: probs[i], focus: i === target})), 1,
     value => `${(value * 100).toFixed(1)}%`);
-  const description = `Epoch ${last} of ${epochs} · Cross-entropy ${losses[last].toFixed(3)}`;
-  lossValue.textContent = last ? `${description} (started at ${losses[0].toFixed(3)})` : description;
-  lossChart.setAttribute('aria-label', `Cross-entropy loss versus epoch. ${description}. Starting loss ${losses[0].toFixed(3)}.`);
+  const description = `Epoch ${last} of ${epochs} · Cross-entropy ${losses[last].toFixed(5)}`;
+  lossValue.textContent = last ? `${description} (started at ${losses[0].toFixed(5)})` : description;
+  lossChart.setAttribute('aria-label', `Cross-entropy loss versus epoch. ${description}. Starting loss ${losses[0].toFixed(5)}.`);
   paintLossChart();
 }
 function advanceEpoch() {
   const {logits, rate, target, losses, epochs} = training;
   const probabilities = softmax(logits);
-  // Apply z_i ← z_i − learningRate × (p_i − y_i) to each score.
+  // Apply ℓ_i ← ℓ_i − learningRate × (p_i − c_i) to each score.
   training.logits = logits.map((logit, tokenIndex) => {
     const label = tokenIndex === target ? 1 : 0;
     const gradient = probabilities[tokenIndex] - label;

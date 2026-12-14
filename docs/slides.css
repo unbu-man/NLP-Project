@@ -201,7 +201,7 @@ tr.highlight { background: var(--lilac); }
 #decoder-workflow-frame {
   display: block;
   width: 100%;
-  height: clamp(18rem, 72vh, 47rem);
+  height: clamp(18rem, min(69vh, calc(100svh - 17rem)), 47rem);
   border: 1px solid var(--line);
   border-radius: .5rem;
 }
@@ -403,3 +403,38 @@ tr.highlight { background: var(--lilac); }
     line-height: 1.1rem;
   }
 }
+
+/* Classroom derivations use the same step order as the PowerPoint notes. */
+.slide.course { padding: clamp(1rem, 2vw, 2rem); }
+.slide.course:not(#loss) h2 { font-size:clamp(1.7rem, 3vw, 2.6rem); margin:0 0 .6rem; }
+.course .kicker { color:var(--violet-dark); white-space:pre-wrap; }
+.course-equation { font: 1.25rem/1.6 'Cambria Math', 'DejaVu Sans', var(--khmer);
+  color: white; background:var(--ink); padding:.56rem 1rem; text-align:center; white-space:pre-wrap; overflow-wrap:anywhere; }
+.course-body { display:grid; grid-template-columns:1.18fr 1fr; gap:2rem; padding:1.15rem 0 .35rem; }
+.course-body ol { margin:0; padding-left:1.7rem; }
+.course-body li { padding-left:.3rem; }
+.course-body li::marker { color:var(--violet); font-weight:bold; }
+.course-body p { font-size:1.02rem; margin:.18rem 0 .86rem; line-height:1.43; }
+.course-body strong, .course-body figcaption { font-size:1.11rem; font-weight:700; }
+.course-body figure { margin:0; min-width:0; }
+.course-body figcaption { margin-bottom:.65rem; color:var(--violet-dark); }
+.course-body table { font-variant-numeric:tabular-nums; min-width:0; }
+.course-body :is(th,td) { text-align:center; padding:.49rem .4rem; font-size:1rem; }
+.course-body th { background:var(--pale); }
+.course-body .focus { background:var(--violet); color:white; }
+.course-body [lang=km] { font-family:var(--khmer); }
+.course-bar { display:grid; grid-template-columns:4rem 1fr 4.4rem; align-items:center; gap:.5rem; padding:.45rem 0; }
+.course-bar > div { background:var(--pale); }
+.course-bar > div > div { height:.83rem; background:#a799e9; }
+.course-bar > div > .focus { background:var(--violet); }
+.course-insight { background:var(--lilac); padding:.8rem 1.05rem; font-weight:600; font-size:1.04rem; }
+.step-control { color:var(--violet-dark); margin-top:.8rem; font-size:.92rem; min-height:2.2rem; }
+#notes-text { white-space:pre-line; line-height:1.65; }
+@media (max-width: 760px) {
+  .course-body { grid-template-columns:minmax(0, 1fr); gap:.25rem; }
+  .course-equation { font-size:1rem; }
+  .course-body :is(th,td) { font-size:.9rem; padding:.4rem .27rem; }
+  .course-body figure {margin-bottom:.8rem;}
+}
+
+#decoder-workflow { padding-block: .6rem; }

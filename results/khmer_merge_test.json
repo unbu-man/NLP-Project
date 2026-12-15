@@ -1,0 +1,1117 @@
+{
+  "model": "SeaLLMs/SeaLLM-7B-v2.5",
+  "revision": "5d4c0d04ed7bb32857114a2a61878997d1b7858c",
+  "examples": {
+    "Where is ITC?": {
+      "ids": [
+        6006,
+        603,
+        163417,
+        235336
+      ],
+      "pieces": [
+        "Where",
+        "▁is",
+        "▁ITC",
+        "?"
+      ]
+    },
+    "ខ្ញុំ": {
+      "ids": [
+        243106,
+        239532,
+        244362,
+        241997,
+        242257
+      ],
+      "pieces": [
+        "ខ",
+        "្",
+        "ញ",
+        "ុ",
+        "ំ"
+      ]
+    },
+    "ខ្មែរ": {
+      "ids": [
+        243106,
+        239532,
+        240970,
+        243580,
+        240175
+      ],
+      "pieces": [
+        "ខ",
+        "្",
+        "ម",
+        "ែ",
+        "រ"
+      ]
+    },
+    "ក": {
+      "ids": [
+        240620
+      ],
+      "pieces": [
+        "ក"
+      ]
+    }
+  },
+  "train_articles": [
+    1,
+    20
+  ],
+  "test_articles": [
+    21,
+    30
+  ],
+  "base_tokens": 8095,
+  "history": [
+    {
+      "merges": 0,
+      "train": 4302,
+      "test": 3793,
+      "by_article": [
+        187,
+        517,
+        69,
+        131,
+        103,
+        81,
+        239,
+        191,
+        71,
+        210,
+        453,
+        238,
+        189,
+        282,
+        132,
+        404,
+        140,
+        265,
+        261,
+        139,
+        416,
+        313,
+        527,
+        136,
+        514,
+        667,
+        306,
+        137,
+        529,
+        248
+      ]
+    },
+    {
+      "merges": 16,
+      "train": 3645,
+      "test": 3211,
+      "by_article": [
+        157,
+        463,
+        56,
+        117,
+        93,
+        71,
+        181,
+        166,
+        64,
+        180,
+        396,
+        202,
+        152,
+        241,
+        108,
+        334,
+        113,
+        226,
+        209,
+        116,
+        362,
+        264,
+        427,
+        115,
+        433,
+        561,
+        262,
+        110,
+        461,
+        216
+      ]
+    },
+    {
+      "merges": 64,
+      "train": 2817,
+      "test": 2570,
+      "by_article": [
+        124,
+        385,
+        39,
+        78,
+        68,
+        52,
+        147,
+        130,
+        37,
+        141,
+        321,
+        159,
+        102,
+        202,
+        73,
+        280,
+        77,
+        175,
+        153,
+        74,
+        290,
+        214,
+        335,
+        90,
+        362,
+        462,
+        198,
+        82,
+        367,
+        170
+      ]
+    },
+    {
+      "merges": 128,
+      "train": 2253,
+      "test": 2218,
+      "by_article": [
+        102,
+        307,
+        35,
+        70,
+        55,
+        43,
+        117,
+        100,
+        25,
+        119,
+        264,
+        125,
+        75,
+        159,
+        50,
+        223,
+        60,
+        146,
+        120,
+        58,
+        251,
+        185,
+        291,
+        83,
+        313,
+        423,
+        171,
+        64,
+        308,
+        129
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "pair": [
+        "ា",
+        "ន"
+      ],
+      "training_occurrences": 84
+    },
+    {
+      "pair": [
+        "ា",
+        "រ"
+      ],
+      "training_occurrences": 67
+    },
+    {
+      "pair": [
+        "ក",
+        "ារ"
+      ],
+      "training_occurrences": 51
+    },
+    {
+      "pair": [
+        "ម",
+        "ាន"
+      ],
+      "training_occurrences": 50
+    },
+    {
+      "pair": [
+        "្",
+        "ន"
+      ],
+      "training_occurrences": 48
+    },
+    {
+      "pair": [
+        "្",
+        "ដ"
+      ],
+      "training_occurrences": 39
+    },
+    {
+      "pair": [
+        "ិ",
+        "ទ"
+      ],
+      "training_occurrences": 37
+    },
+    {
+      "pair": [
+        "្",
+        "ធ"
+      ],
+      "training_occurrences": 34
+    },
+    {
+      "pair": [
+        "ស",
+        "្"
+      ],
+      "training_occurrences": 33
+    },
+    {
+      "pair": [
+        "ជ",
+        "ា"
+      ],
+      "training_occurrences": 33
+    },
+    {
+      "pair": [
+        "ស",
+        "ិទ"
+      ],
+      "training_occurrences": 32
+    },
+    {
+      "pair": [
+        "សិទ",
+        "្ធ"
+      ],
+      "training_occurrences": 32
+    },
+    {
+      "pair": [
+        "ន",
+        "ិ"
+      ],
+      "training_occurrences": 31
+    },
+    {
+      "pair": [
+        "ប",
+        "់"
+      ],
+      "training_occurrences": 29
+    },
+    {
+      "pair": [
+        "ប",
+        "្រ"
+      ],
+      "training_occurrences": 29
+    },
+    {
+      "pair": [
+        "ា",
+        "ព"
+      ],
+      "training_occurrences": 28
+    },
+    {
+      "pair": [
+        "និ",
+        "ង"
+      ],
+      "training_occurrences": 27
+    },
+    {
+      "pair": [
+        "សិទ្ធ",
+        "ិ"
+      ],
+      "training_occurrences": 27
+    },
+    {
+      "pair": [
+        "ា",
+        "ម"
+      ],
+      "training_occurrences": 24
+    },
+    {
+      "pair": [
+        "្",
+        "ល"
+      ],
+      "training_occurrences": 23
+    },
+    {
+      "pair": [
+        "គ",
+        "្រ"
+      ],
+      "training_occurrences": 23
+    },
+    {
+      "pair": [
+        "ុ",
+        "ង"
+      ],
+      "training_occurrences": 22
+    },
+    {
+      "pair": [
+        "ភ",
+        "ាព"
+      ],
+      "training_occurrences": 21
+    },
+    {
+      "pair": [
+        "ក",
+        "្ន"
+      ],
+      "training_occurrences": 21
+    },
+    {
+      "pair": [
+        "ក្ន",
+        "ុង"
+      ],
+      "training_occurrences": 21
+    },
+    {
+      "pair": [
+        "ត",
+        "ិ"
+      ],
+      "training_occurrences": 21
+    },
+    {
+      "pair": [
+        "ន",
+        "ុ"
+      ],
+      "training_occurrences": 20
+    },
+    {
+      "pair": [
+        "្ន",
+        "ា"
+      ],
+      "training_occurrences": 19
+    },
+    {
+      "pair": [
+        "ម",
+        "នុ"
+      ],
+      "training_occurrences": 18
+    },
+    {
+      "pair": [
+        "ទ",
+        "ា"
+      ],
+      "training_occurrences": 18
+    },
+    {
+      "pair": [
+        "ស",
+        "់"
+      ],
+      "training_occurrences": 18
+    },
+    {
+      "pair": [
+        "គ្រ",
+        "ប់"
+      ],
+      "training_occurrences": 18
+    },
+    {
+      "pair": [
+        "មនុ",
+        "ស្"
+      ],
+      "training_occurrences": 17
+    },
+    {
+      "pair": [
+        "មនុស្",
+        "ស"
+      ],
+      "training_occurrences": 17
+    },
+    {
+      "pair": [
+        "ស",
+        "េ"
+      ],
+      "training_occurrences": 17
+    },
+    {
+      "pair": [
+        "ដ",
+        "ែ"
+      ],
+      "training_occurrences": 17
+    },
+    {
+      "pair": [
+        "គ",
+        "្"
+      ],
+      "training_occurrences": 17
+    },
+    {
+      "pair": [
+        "្",
+        "ម"
+      ],
+      "training_occurrences": 17
+    },
+    {
+      "pair": [
+        "ស",
+        "ម"
+      ],
+      "training_occurrences": 16
+    },
+    {
+      "pair": [
+        "ដ",
+        "ោ"
+      ],
+      "training_occurrences": 16
+    },
+    {
+      "pair": [
+        "ដោ",
+        "យ"
+      ],
+      "training_occurrences": 16
+    },
+    {
+      "pair": [
+        "ត",
+        "្រ"
+      ],
+      "training_occurrences": 16
+    },
+    {
+      "pair": [
+        "ិ",
+        "ត"
+      ],
+      "training_occurrences": 16
+    },
+    {
+      "pair": [
+        "មាន",
+        "សិទ្ធិ"
+      ],
+      "training_occurrences": 16
+    },
+    {
+      "pair": [
+        "ខ",
+        "្ល"
+      ],
+      "training_occurrences": 16
+    },
+    {
+      "pair": [
+        "ខ្ល",
+        "ួ"
+      ],
+      "training_occurrences": 16
+    },
+    {
+      "pair": [
+        "ខ្លួ",
+        "ន"
+      ],
+      "training_occurrences": 16
+    },
+    {
+      "pair": [
+        "ជ",
+        "ន"
+      ],
+      "training_occurrences": 16
+    },
+    {
+      "pair": [
+        "ប",
+        "ាន"
+      ],
+      "training_occurrences": 16
+    },
+    {
+      "pair": [
+        "ំ",
+        "ង"
+      ],
+      "training_occurrences": 15
+    },
+    {
+      "pair": [
+        "ណ",
+        "ាម"
+      ],
+      "training_occurrences": 15
+    },
+    {
+      "pair": [
+        "្",
+        "យ"
+      ],
+      "training_occurrences": 15
+    },
+    {
+      "pair": [
+        "ក",
+        "់"
+      ],
+      "training_occurrences": 14
+    },
+    {
+      "pair": [
+        "គ្",
+        "មាន"
+      ],
+      "training_occurrences": 14
+    },
+    {
+      "pair": [
+        "ស",
+        "ា"
+      ],
+      "training_occurrences": 14
+    },
+    {
+      "pair": [
+        "ត្រ",
+        "ូ"
+      ],
+      "training_occurrences": 14
+    },
+    {
+      "pair": [
+        "ត្រូ",
+        "វ"
+      ],
+      "training_occurrences": 14
+    },
+    {
+      "pair": [
+        "គ្រប់",
+        "រ"
+      ],
+      "training_occurrences": 14
+    },
+    {
+      "pair": [
+        "គ្រប់រ",
+        "ូ"
+      ],
+      "training_occurrences": 14
+    },
+    {
+      "pair": [
+        "គ្រប់រូ",
+        "ប"
+      ],
+      "training_occurrences": 14
+    },
+    {
+      "pair": [
+        "ើ",
+        "យ"
+      ],
+      "training_occurrences": 13
+    },
+    {
+      "pair": [
+        "ព",
+        "្រ"
+      ],
+      "training_occurrences": 13
+    },
+    {
+      "pair": [
+        "្នា",
+        "ក់"
+      ],
+      "training_occurrences": 13
+    },
+    {
+      "pair": [
+        "ស",
+        "ន"
+      ],
+      "training_occurrences": 13
+    },
+    {
+      "pair": [
+        "សេ",
+        "រ"
+      ],
+      "training_occurrences": 12
+    },
+    {
+      "pair": [
+        "សេរ",
+        "ី"
+      ],
+      "training_occurrences": 12
+    },
+    {
+      "pair": [
+        "ក",
+        "្ដ"
+      ],
+      "training_occurrences": 12
+    },
+    {
+      "pair": [
+        "្",
+        "ប"
+      ],
+      "training_occurrences": 12
+    },
+    {
+      "pair": [
+        "ព",
+        "ី"
+      ],
+      "training_occurrences": 12
+    },
+    {
+      "pair": [
+        "ំ",
+        "ព"
+      ],
+      "training_occurrences": 12
+    },
+    {
+      "pair": [
+        "ដែ",
+        "ល"
+      ],
+      "training_occurrences": 12
+    },
+    {
+      "pair": [
+        "ទា",
+        "ំង"
+      ],
+      "training_occurrences": 11
+    },
+    {
+      "pair": [
+        "ក្ដ",
+        "ី"
+      ],
+      "training_occurrences": 11
+    },
+    {
+      "pair": [
+        "ោ",
+        "ះ"
+      ],
+      "training_occurrences": 11
+    },
+    {
+      "pair": [
+        "ែ",
+        "ង"
+      ],
+      "training_occurrences": 11
+    },
+    {
+      "pair": [
+        "ួ",
+        "យ"
+      ],
+      "training_occurrences": 11
+    },
+    {
+      "pair": [
+        "ជា",
+        "តិ"
+      ],
+      "training_occurrences": 11
+    },
+    {
+      "pair": [
+        "សេរី",
+        "ភាព"
+      ],
+      "training_occurrences": 10
+    },
+    {
+      "pair": [
+        "ញ",
+        "្"
+      ],
+      "training_occurrences": 10
+    },
+    {
+      "pair": [
+        "េ",
+        "ះ"
+      ],
+      "training_occurrences": 10
+    },
+    {
+      "pair": [
+        "ា",
+        "យ"
+      ],
+      "training_occurrences": 10
+    },
+    {
+      "pair": [
+        "ឡ",
+        "ើយ"
+      ],
+      "training_occurrences": 10
+    },
+    {
+      "pair": [
+        "ើ",
+        "ស"
+      ],
+      "training_occurrences": 10
+    },
+    {
+      "pair": [
+        "រ",
+        "ប"
+      ],
+      "training_occurrences": 10
+    },
+    {
+      "pair": [
+        "រប",
+        "ស់"
+      ],
+      "training_occurrences": 10
+    },
+    {
+      "pair": [
+        "ទ",
+        "ួ"
+      ],
+      "training_occurrences": 10
+    },
+    {
+      "pair": [
+        "ទួ",
+        "ល"
+      ],
+      "training_occurrences": 10
+    },
+    {
+      "pair": [
+        "មនុស្ស",
+        "គ្រប់រូប"
+      ],
+      "training_occurrences": 10
+    },
+    {
+      "pair": [
+        "ា",
+        "ហ"
+      ],
+      "training_occurrences": 10
+    },
+    {
+      "pair": [
+        "ាហ",
+        "៍"
+      ],
+      "training_occurrences": 10
+    },
+    {
+      "pair": [
+        "ំ",
+        "ណ"
+      ],
+      "training_occurrences": 9
+    },
+    {
+      "pair": [
+        "ត",
+        "្ដ"
+      ],
+      "training_occurrences": 9
+    },
+    {
+      "pair": [
+        "ឡើយ",
+        "។"
+      ],
+      "training_occurrences": 9
+    },
+    {
+      "pair": [
+        "ណាម",
+        "្នាក់"
+      ],
+      "training_occurrences": 9
+    },
+    {
+      "pair": [
+        "ល",
+        "់"
+      ],
+      "training_occurrences": 9
+    },
+    {
+      "pair": [
+        "ជ",
+        "្រ"
+      ],
+      "training_occurrences": 9
+    },
+    {
+      "pair": [
+        "ម",
+        "ក"
+      ],
+      "training_occurrences": 8
+    },
+    {
+      "pair": [
+        "អ",
+        "ា"
+      ],
+      "training_occurrences": 8
+    },
+    {
+      "pair": [
+        "ប្រ",
+        "ក"
+      ],
+      "training_occurrences": 8
+    },
+    {
+      "pair": [
+        "ង",
+        "្"
+      ],
+      "training_occurrences": 8
+    },
+    {
+      "pair": [
+        "ិ",
+        "ន"
+      ],
+      "training_occurrences": 8
+    },
+    {
+      "pair": [
+        "្",
+        "វ"
+      ],
+      "training_occurrences": 8
+    },
+    {
+      "pair": [
+        "ល",
+        "ើ"
+      ],
+      "training_occurrences": 8
+    },
+    {
+      "pair": [
+        "ទ",
+        "េ"
+      ],
+      "training_occurrences": 8
+    },
+    {
+      "pair": [
+        "ឱ",
+        "្យ"
+      ],
+      "training_occurrences": 8
+    },
+    {
+      "pair": [
+        "របស់",
+        "ខ្លួន"
+      ],
+      "training_occurrences": 8
+    },
+    {
+      "pair": [
+        "ា",
+        "ប់"
+      ],
+      "training_occurrences": 8
+    },
+    {
+      "pair": [
+        "អ",
+        "ំព"
+      ],
+      "training_occurrences": 8
+    },
+    {
+      "pair": [
+        "អំព",
+        "ើ"
+      ],
+      "training_occurrences": 8
+    },
+    {
+      "pair": [
+        "សា",
+        "សន"
+      ],
+      "training_occurrences": 7
+    },
+    {
+      "pair": [
+        "ៀ",
+        "ត"
+      ],
+      "training_occurrences": 7
+    },
+    {
+      "pair": [
+        "ន",
+        "េះ"
+      ],
+      "training_occurrences": 7
+    },
+    {
+      "pair": [
+        "ម",
+        "ិន"
+      ],
+      "training_occurrences": 7
+    },
+    {
+      "pair": [
+        "ទេ",
+        "ស"
+      ],
+      "training_occurrences": 7
+    },
+    {
+      "pair": [
+        "ក",
+        "ម"
+      ],
+      "training_occurrences": 7
+    },
+    {
+      "pair": [
+        "គ្មាន",
+        "ជន"
+      ],
+      "training_occurrences": 7
+    },
+    {
+      "pair": [
+        "គ្មានជន",
+        "ណាម្នាក់"
+      ],
+      "training_occurrences": 7
+    },
+    {
+      "pair": [
+        "ត",
+        "ាម"
+      ],
+      "training_occurrences": 7
+    },
+    {
+      "pair": [
+        "ឬ",
+        "ការ"
+      ],
+      "training_occurrences": 7
+    },
+    {
+      "pair": [
+        "មាន",
+        "ការ"
+      ],
+      "training_occurrences": 7
+    },
+    {
+      "pair": [
+        "ព",
+        "ិ"
+      ],
+      "training_occurrences": 7
+    },
+    {
+      "pair": [
+        "ើ",
+        "ត"
+      ],
+      "training_occurrences": 6
+    },
+    {
+      "pair": [
+        "ែ",
+        "ក"
+      ],
+      "training_occurrences": 6
+    },
+    {
+      "pair": [
+        "គ",
+        "្នា"
+      ],
+      "training_occurrences": 6
+    },
+    {
+      "pair": [
+        "ស្",
+        "ម"
+      ],
+      "training_occurrences": 6
+    },
+    {
+      "pair": [
+        "ប្រក",
+        "ាន"
+      ],
+      "training_occurrences": 6
+    },
+    {
+      "pair": [
+        "ប្រកាន",
+        "់"
+      ],
+      "training_occurrences": 6
+    },
+    {
+      "pair": [
+        "ណាម",
+        "ួយ"
+      ],
+      "training_occurrences": 6
+    }
+  ]
+}

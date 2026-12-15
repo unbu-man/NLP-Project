@@ -1,6 +1,6 @@
 # SeaLLM 7B v2.5 · Details
 
-**[Present SeaLLM in class](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Lecture.html)** · [Earlier 29-slide PDF](SeaLLM_Lecture.pdf) · [Offline HTML](SeaLLM_Lecture.html)
+**[Present SeaLLM in class](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Lecture.html)** · [Earlier 29-slide PDF](SeaLLM_Lecture.pdf) · [Offline HTML](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Lecture.html?offline=1)
 
 [Read the complete English and Khmer presentation script](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Lecture.html#script-1)
 

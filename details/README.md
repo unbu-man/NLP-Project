@@ -1,5 +1,9 @@
 # SeaLLM 7B v2.5 · Details
 
+**[Open the combined team speaking guide](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Team_Guide.html#s1)** · [Lecture review](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Team_Guide.html#s1) · [Architecture](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Team_Guide.html#s13) · [Training](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Team_Guide.html#s25) · [Khmer comparison and solutions](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Team_Guide.html#s37)
+
+This version pairs 44 selected slides from [Doeun Bunheng’s original guide](https://doeunbunheng.github.io/NLP_model_seallm_v2.5/SeaLLM_Speaking_Guide.html) with seven interactive examples from the lecture. Try the [next-character scores](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Team_Guide.html#s24), [validation curve](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Team_Guide.html#s35), [88 Khmer pieces](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Team_Guide.html#s42) and [held-out merge experiment](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Team_Guide.html#s48). The team’s six-language comparison includes the preamble. The separate merge experiment tests only Khmer article bodies 21–30.
+
 **[Present SeaLLM in class](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Lecture.html)** · [Earlier 29-slide PDF](SeaLLM_Lecture.pdf) · [Offline HTML](SeaLLM_Lecture.html)
 
 [Read the complete English and Khmer presentation script](https://raw.githack.com/unbu-man/NLP-Project/details/details/SeaLLM_Lecture.html#script-1)

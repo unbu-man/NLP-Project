@@ -244,6 +244,77 @@ body.speaking .dlghead{background:#e1e8ef}
 .lect .arithmetic{font: .75em Georgia,serif;background:#e4ecf4;color:#173663;padding:.3em .5em}
 @media (max-aspect-ratio:6/5){#dialog .lect.workdetail{font-size:17px}#dialog .lect.workdetail .trace{font-size:.81em}.lect .arithmetic{font-size:.88em}}
 
+
+.lect .course .ctls{gap:.37em;margin:.15em 0 .55em}
+.lect .course .ctls :is(button,select){font: .67em/1.4 var(--mono);border:1.4px solid #222;padding:.18em .48em;min-height:2em}
+.lect .course .ctls select{font-family:'Noto Serif Khmer',serif;font-size:.75em}
+.lect .course .ctls .mint,.lect .course .ctls [aria-pressed=true]{background:#acd7ce}
+.lect .course .ctls .yellow{background:#f9dd88}
+.lect .course .ctls .salmon{background:#efb59f}
+.lect .course .ctls button:hover{box-shadow:inset 0 0 0 1px #111}
+.cxCaption{font-size:.77em;line-height:1.35;margin-bottom:.48em}
+.cxMats{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:.3em;align-items:center;margin:.9em 0}
+.cxMat{display:grid;grid-template-columns:1.4em repeat(4,1fr);text-align:center;align-items:center;font-size:.67em;line-height:1.7}
+.lect .cxMat button{font: .87em Georgia,serif;border:1px solid #b0b0ac;margin:-.5px;height:2.54em;padding:0;min-width:0}
+.lect .cxMat button.rowOn{border-block:2px solid #174076;z-index:1;font-weight:bold;color:#143663}
+.cxMat b{grid-column:1/-1;margin-top:.38em;font-weight:400;font-style:italic}
+.cxRows{margin:.38em 0 .66em}
+.cxRows>div{display:flex;align-items:center;margin:.25em 0;font-size:.83em}
+.cxRows span{width:4em}
+.cxRows b{display:block;font-weight:400;width:3em;text-align:center;line-height:1.65;border:1px solid #252525;margin-left:-1px}
+.cxRows>div+div b{background:#fff2c6}
+.cxCount{margin-left:auto;font-size:.8em}
+.cxPanels{display:grid;grid-template-columns:1.55fr 1fr;gap:1.2em;min-height:10.3em}
+.lect .cxSamples table{font: .72em/1.33 Georgia,"Noto Serif Khmer",serif;font-variant-numeric:tabular-nums}
+.lect .cxSamples :is(td,th){text-align:center;padding:.2em .12em;white-space:nowrap}
+.lect .cxSamples th{font-weight:400}
+.lect .cxSamples tr:last-child td{background:#e4f3ed}
+.cxBottom{display:flex;gap:.9em;align-items:center;font-size:.86em;margin-top:.33em;flex-wrap:wrap}
+.cxBottom span:first-child{margin-right:auto}
+.lect .cxBottom button{border:1px solid #333}
+.cxResult{padding:.35em .8em;border:1.4px solid #262626;margin-bottom:.4em;font-size:1.15em}
+.cxGrid{display:grid;grid-template-columns:1.2fr repeat(6,1fr);text-align:center;margin:1em 0;font-size:.83em;align-items:stretch}
+.cxGrid div{border:1px solid #333;margin:-.5px;padding:.26em .06em}
+.cxGrid div:nth-child(7n+1){text-align:left;border:0}
+.lect .cxCode{font:.82em/1.65 var(--mono);color:ink;background:#f0eee9;white-space:pre-wrap;overflow-wrap:anywhere;padding:1em}
+#cxAnimation svg [data-t=cxBar]:hover rect:first-child{stroke:none;fill:#f6ecce}
+@media(max-aspect-ratio:6/5){
+.cxPanels{display:block}
+.cxMats{grid-template-columns:1fr auto 1fr;font-size:1.18em;gap:.16em}
+.cxMats>span:nth-child(4){display:none}
+.lect .cxMat button{min-height:1em!important}
+.lect .course .ctls :is(button,select){min-height:36px;font-size:.76em}
+.cxRows b{width:1.65em;line-height:1.9}
+.cxRows span{width:3.4em}
+.cxBottom{gap:.45em}
+.cxCaption{font-size:.9em}
+.lect .cxSamples table{font-size:.87em;margin-bottom:.75em}
+.lect .course input[type=text]{font-size:20px;margin-bottom:.45em}
+.cxGrid{font-size:.7em}
+.cxGrid div{display:grid;align-items:center}
+.lect .course .katex{font-size:.99em}
+}
+
+
+@media(min-aspect-ratio:6/5){
+ #stage:has(.cxPanels){padding-top:2.65cqw}
+ #stage:has(.cxPanels) .banner{margin-bottom:1.3cqw;padding-bottom:1cqw}
+ .cxPanels{min-height:0;grid-template-columns:1.4fr 1fr}
+ .lect .cxPanels .cxSamples table{font-size:.66em}
+ #cxMessage{margin:.4em 0 0;font-size:.73em}
+}
+@media(max-aspect-ratio:6/5){
+ .lect #cxResults table{font-size:.82em}
+ .lect #cxResults td{padding:.1em .06em}
+}
+.lect .cxCode{color:#172c31}
+#cxTraveller,#cxCopy{pointer-events:none}
+
+@media(max-aspect-ratio:6/5){
+ .lect .cxPanels .cxSamples table{font-size:.83em;margin-bottom:.4em}
+ .lect .cxPanels .cxSamples td{padding:.11em .06em}
+ #cxMessage{font-size:.83em}
+}
 </style></head><body><div id="talk"></div><button id="toTalk" data-t="return">← Lecture</button>
 <header><div class="identity"><div class="logo"><i></i><i></i><i></i></div><b>SeaLLM</b> <span>7B v2.5</span></div><div id="tabs"></div><button data-action="menu" aria-label="All slides" class="menu">☰ &nbsp; Slides</button></header>
 <progress id="prog" max="100" value="0"></progress>
@@ -1141,10 +1212,11 @@ const speechL=[
 'ក្នុងឧទាហរណ៍នេះ អត្ថបទខ្មែរប្រើទំហំបរិបទស្ទើរតែទាំងអស់។ យើងត្រូវទុកកន្លែងសម្រាប់សំណួរ និងចម្លើយផងដែរ។',
 'បទបង្ហាញនេះមានបីផ្នែក។ ដំបូងខ្ញុំពន្យល់ស្ថាបត្យកម្ម បន្ទាប់មកការបណ្ដុះបណ្ដាល ហើយចុងក្រោយប្រៀបធៀបភាសាខ្មែរនឹងភាសាផ្សេងៗ។'
 ]
-const sectionOf=id=>id===43?1:id>=30?0:id===1||id===29?-1:id<15?0:id<20||id>=23&&id<=26?1:2
+const sectionOf=id=>id>=43?1:id>=30?0:id===1||id===29?-1:id<15?0:id<20||id>=23&&id<=26?1:2
 function extraL(){
+ if(slide>=44)return courseSlide()
  if(slide>=30)return numerical()
- if(slide===29)return ['How does a token become a prediction?','How did the model learn to respond?','How much context does Khmer use?'].map((a,i)=>ln('<div style="margin:.78em 0">'+lb((i+1)+'. '+sectionsL[i],'jumpL',[2,15,20][i],null,'agenda')+'<div style="margin:.25em .76em" class="sm">'+a+'</div></div>')).join('')+controls(lb('Why រ?  →  worked example','jumpL',39,null,'run'),lb('All character probabilities','jumpL',41))
+ if(slide===29)return ['How does a token become a prediction?','How did the model learn to respond?','How much context does Khmer use?'].map((a,i)=>ln('<div style="margin:.78em 0">'+lb((i+1)+'. '+sectionsL[i],'jumpL',[2,15,20][i],null,'agenda')+'<div style="margin:.25em .76em" class="sm">'+a+'</div></div>')).join('')+controls(lb('Why រ?  →  worked example','jumpL',39,null,'run'),lb('Train','jumpL',45),lb('Generate →','jumpL',46))
  if(slide===27)return duo(ln('How many tokens belong to each language?')+ln('The vocabulary has no exclusive allocation by language.',1)+ln('We count an entry when it contains a character from a given script.',2)+ln('English, Malay, Indonesian, Vietnamese and Tagalog share Latin letters. A piece can match several scripts.',3,'sm'),ln('<div class="sm">'+tab(['Script','Matching entries'],DB.scripts.map(r=>[r.script==='Khmer'?golden(r.script):r.script,num(+r.entries)]))+'</div>')+ln('Thai uses the same scan on tokenizer.json.',2,'tiny'))
  if(slide===28)return ln('How much room remains for the question and the reply?')+ln(fig(980,183,DB.totals.slice(0,2).map((d,i)=>txt(124,44+75*i,d.language,24,'#111','end')+rect(140,15+i*75,694,41,'#e7ecf1','none')+rect(140,15+i*75,694*d.tokens_nfc/8192,41,i?rust:navy,'none')+txt(851,44+75*i,num(8192-d.tokens_nfc)+' left',20,navy,'start')).join('')+txt(490,173,'8,192-token context',20,navy)))+ln(defn('Khmer &nbsp; 8,192 − 8,095 = 97 tokens left'),1)+ln('Frequent splits leave less room for a reply. A long passage may need to be divided.',2)+ln('This estimate uses separate article counts. Formatting and joining the articles can change the total.',3,'sm')
  return contents()
@@ -1153,6 +1225,7 @@ function extraL(){
 
 let resumeL=false,backStep=false
 function pauseL(){
+ stopCourse()
  clearInterval(lectureClock);lectureClock=null
  const b=document.querySelector('[data-t=runL]');if(b)b.textContent='train'
 }
@@ -1200,7 +1273,7 @@ function renderL(){
  next.setAttribute('aria-label',next.title)
  document.querySelector('[data-t=menuL]').setAttribute('aria-label','Slides and details')
  document.querySelector('[data-t=backL]').disabled=where===1
- document.title=label+' · SeaLLM 7B v2.5'
+ if(slide===46)cxMoveDot();document.title=label+' · SeaLLM 7B v2.5'
 }
 function moveL(dir,skip=false){
  const i=orderL.indexOf(slide)
@@ -1230,7 +1303,7 @@ function notesL(onlySources){
  if(slide<30&&entry.detail&&![23,24].includes(slide))notes+='<p>'+entry.detail+'</p>'
  if(slide===20)notes+='<p>Byte-pair encoding starts from smaller units and repeatedly applies the highest-priority available merge. The resulting pieces map to vocabulary IDs. Try ខ្មែរ and សាលា. This local subset handles Khmer text and spaces without added special tokens.</p>'
  if(slide===26)notes+='<p>Keep the default data and use the prefix ខ្មែ. Train for about 80 steps, pause and check whether រ is most likely. Compare the two losses. The plotted axes show two coordinates from the small embedding table.</p>'
- let extra=slide>=35&&slide!==42?'Classroom calculations use the embedded Decoder with fixed initialization (seed 17), Adam at 0.025, all training targets and five sequences. Values are rounded only for display. Training lines are ខ្មែរ, ខ្មែរខ្មែរ, ខ្លា, សាលា and ភាសា.':slide>=30&&slide<=34?'Numbers in these diagrams illustrate matrix dimensions and indices. The SeaLLM dimensions appear after the worked example.':slide===27?'Thai was counted using the Unicode Script=Thai property over the same vocabulary. Script counts overlap.':slide===14?'Derived from the published tensor sizes. The output shares the embedding table. Each normalization contributes one learned scale per feature.':slide===22||slide===28?'The project measured NFC-normalized UDHR article bodies separately, omitting headings, the preamble, chat formatting and special tokens.':slide>=23&&slide<=26?'All plotted values come from this file’s small decoder. It trains on the current lines in memory. The chart does not measure the 7B checkpoint.':slide<=9&&slide>1?'Classroom notation uses one token per column. Diagram positions and feature counts illustrate the operation.':slide===17?'The curve is calculated directly from the selected probability using the natural logarithm.':''
+ let extra=slide>=44?courseSource():slide>=35&&slide!==42?'Classroom calculations use the embedded Decoder with fixed initialization (seed 17), Adam at 0.025, all training targets and five sequences. Values are rounded only for display. Training lines are ខ្មែរ, ខ្មែរខ្មែរ, ខ្លា, សាលា and ភាសា.':slide>=30&&slide<=34?'Numbers in these diagrams illustrate matrix dimensions and indices. The SeaLLM dimensions appear after the worked example.':slide===27?'Thai was counted using the Unicode Script=Thai property over the same vocabulary. Script counts overlap.':slide===14?'Derived from the published tensor sizes. The output shares the embedding table. Each normalization contributes one learned scale per feature.':slide===22||slide===28?'The project measured NFC-normalized UDHR article bodies separately, omitting headings, the preamble, chat formatting and special tokens.':slide>=23&&slide<=26?'All plotted values come from this file’s small decoder. It trains on the current lines in memory. The chart does not measure the 7B checkpoint.':slide<=9&&slide>1?'Classroom notation uses one token per column. Diagram positions and feature counts illustrate the operation.':slide===17?'The curve is calculated directly from the selected probability using the natural logarithm.':''
  popup((onlySources?'Sources · ':'')+labelsL[slide],(onlySources?'':notes)+controls(lb('Open detailed lesson →','detail',id),...(slide===13?[lb('Explore the block','detail','block')]:slide===15?[lb('Training data','detail','data')]:slide===18?[lb('Optimizer','detail','optimizer'),lb('One update','detail','walk')]:[]))+'<hr><p>'+extra+'</p>'+src.split(' ').map(x=>'<p>'+links(x)+'</p>').join(''))
 }
 function trainL(){
@@ -1239,6 +1312,7 @@ function trainL(){
  $('graphL').innerHTML=graphL();$('probsL').innerHTML=predictL(true)
 }
 function handleL(t,x,b){
+ if(t.startsWith("cx"))return courseAction(t,x,b)
  const n=Number(x)
  if(['traceChar','traceAt','checkpoint','selectrow','chooseHead','selectKey','chooseDim','chooseUnit','rolehead'].includes(t))return traceAction(t,n)
  if(t==='formulaWalk')return openWork(n)
@@ -1325,6 +1399,286 @@ const extensions=[
 ['What changes in SeaLLM?','architecture','config model demo','រូបមន្តដូចគ្នាអាចអនុវត្តលើម៉ូដែលធំ។ ចំនួនធាតុ ចំនួនក្បាល និងចំនួនប្លុកផ្លាស់ប្ដូរ។ SeaLLM ប្រើថូខិន ហើយប្រើតារាង E រួមគ្នា។','The small run makes the arithmetic readable. The actual checkpoint predicts vocabulary pieces. Reproducing a real SeaLLM probability requires running its tokenizer and weights for the exact prefix.'],
 ['Why training changes the bars','gradient','demo loss','បើគោលដៅគឺ រ ម៉ូដែលត្រូវបង្កើនពិន្ទុរបស់វា។ គម្លាតរវាងប្រូបាប៊ីលីតេនិងមួយ ជាដេរីវេនៃកំហុសតាមពិន្ទុរបស់ រ។','Both columns use the same Khmer prefix and random initialization. The later model uses 80 full-batch Adam steps at learning rate 0.025. Every eligible training pair contributes. A single example’s gradient illustrates the local direction.']
 ]
+orderL.splice(orderL.indexOf(20),0,44,45,46,47,48)
+extensions.push(
+ ['How the mask hides the answer','attention','demo math','យើងដាក់តម្លៃដកអនន្តនៅខាងលើអង្កត់ទ្រូង។ បន្ទាប់ពី softmax ទម្ងន់របស់ទីតាំងអនាគតស្មើសូន្យ។ សាកបិទម៉ាស ដើម្បីមើលថាតើម៉ូដែលអាចមើលឃើញចម្លើយឬអត់។','Read the selected row from left to right. The query is the current position. Each column is a key. A future column could reveal the answer during training, so the same triangular mask is applied to every head. This uses the first four input characters of ខ្មែរ at initialization.'],
+ ['Train a character decoder','train','demo loss adam','ជួរខាងក្រោមរំកិលមួយតួអក្សរ។ ចុច Train ហើយប្រៀបធៀបបន្ទាត់ទាំងពីរ។ ពេលកំហុសលើទិន្នន័យហ្វឹកហាត់ថយចុះ តែកំហុសលើទិន្នន័យផ្ទៀងផ្ទាត់កើនឡើង ម៉ូដែលអាចកំពុងចងចាំឧទាហរណ៍។','Follow one line in the batch at a time. Each step uses all eligible positions in all five lines. The training view shows one of these lines, changing every five updates. Compare the greedy continuations of ខ្មែ at successive checkpoints. Validation uses ភាសាខ្មែរ and never updates the weights. The lines are short enough to memorize. Check whether validation gets worse even as training loss falls.'],
+ ['Generate the next character','test','demo math','ចាប់ផ្ដើមពី ខ្មែ ហើយតាមចំណុចក្រហម។ ម៉ូដែលគណនាប្រូបាប៊ីលីតេរបស់តួអក្សរនីមួយៗ។ យើងយកតួអក្សរដែលមានប្រូបាប៊ីលីតេខ្ពស់បំផុតមកបន្ថែម រួចគណនាម្ដងទៀត។','The diagram follows the last position through a single pre-normalized block. The skip paths carry the original stream into each addition. The final normalization precedes the output matrix. Only the last score vector is used for generation. A bar opens its arithmetic. The next pass uses the longer prefix with unchanged weights.'],
+ ['Greedy decoding and sampling','test','demo','នៅពេលជ្រើសតម្លៃខ្ពស់បំផុត ចម្លើយដដែលតែងតែកើតឡើងសម្រាប់បុព្វបទដដែល។ បើជ្រើសតាមប្រូបាប៊ីលីតេ ចម្លើយអាចខុសគ្នា។ សាកប្ដូរសីតុណ្ហភាព ហើយចុច Generate ម្ដងទៀត។','Compare completions from the same start. Greedy decoding takes the largest probability. Sampling draws a fresh uniform number and finds its interval in the cumulative distribution. Larger temperatures flatten the distribution. The prompt and model stay fixed between runs. Generated strings may be misspelled.'],
+ ['From prediction to a reply','labels','demo loss card','ពេលហ្វឹកហាត់ទូទៅ យើងទស្សន៍ទាយតួបន្ទាប់គ្រប់ទីតាំង។ ពេលកែសម្រួលឱ្យឆ្លើយសំណួរ យើងអាចគិតកំហុសតែលើចម្លើយ។ សំណួរនៅតែជាបរិបទសម្រាប់ម៉ូដែល។','This is a conceptual supervised fine-tuning example. It uses phrase boxes to show a boundary, not the tokenizer’s segmentation. The question asks where ITC is. The answer is Phnom Penh. Response-only labels are one training design. The example does not claim SeaLLM’s authors used this exact mask or this example.']
+)
+function courseSource(){
+ return slide===48?'The question and reply are classroom examples. Counts refer to the displayed phrase boxes. See the model card for the adaptation stages.':'Course §§9.1–9.3 · Classroom calculation in this page’s Decoder. One block, two heads, four features and six hidden FFN units. Seed 17. Adam with learning rate 0.025. Training lines are ខ្មែរ, ខ្មែរខ្មែរ, ខ្លា, សាលា and ភាសា. Validation line is ភាសាខ្មែរ. No 7B weights are loaded. Slide 40 starts a separate run. Slides 41 and 42 share that run or use step 80 on direct entry. The run stops at 160 updates. Generation is limited to 16 code points for this demonstration.'
+}
+const sea='#cfe9e2',lagoon='#1e806c',brick='#b4463c',wheat='#fbe7a1'
+let cxNet=null,cxClock=0,cxRaf=0,cxPos=1,cxHead=0,cxMask=true,cxSnaps=[],cxDone=false
+let cxPrompt='ខ្មែ',cxTail='',cxStage=0,cxPlaying=false,cxFrame=0,cxPick=-1,cxSpeed=1,cxReply=true
+let cxTemp=1,cxRandom=true,cxSample='',cxHistory=[],cxStart='ខ្មែ'
+function cxConfig(f){
+ const backup={...opt};Object.assign(opt,exDefaults)
+ try{return f()}finally{Object.assign(opt,backup)}
+}
+function cxInit(n=0){
+ cxNet=cxConfig(()=>{let d=new Decoder(opt.text,opt.held);d.record();return d})
+ cxSnaps=[];cxSave();cxSteps(n);cxReset()
+}
+function cxReset(){
+ cxTail='';cxStage=0;cxFrame=0;cxPick=-1;cxSample='';cxHistory=[];cxDone=false
+}
+function cxSteps(n){
+ cxConfig(()=>{for(let j=0;j<n&&cxNet.n<160;j++){cxNet.step();if([5,10,20,40,80,160].includes(cxNet.n))cxSave()}})
+}
+function cxState(w){return cxNet.forward(Array.from(w)).out.at(-1)}
+function cxSave(){
+ let s='ខ្មែ',p=cxState(s).P[cxNet.id('រ')]
+ for(let i=0;i<6;i++)s+=cxNet.alphabet[best(cxState(s).P)]
+ cxSnaps.push([cxNet.n,s,p])
+}
+function stopCourse(){
+ clearInterval(cxClock);cxClock=0;cancelAnimationFrame(cxRaf);cxRaf=0;cxPlaying=false
+ const a=document.querySelector('#stage [data-t=cxTrain]'),b=document.querySelector('#stage [data-t=cxPlay]')
+ if(a){a.textContent=cxNet.n>=160?'Replay':'Train';a.className='mint'}
+ if(b){b.textContent=cxDone?'Replay':'Play';b.className='mint'}
+}
+function courseSlide(){
+ if(slide===44)return cxMaskView()
+ if(slide===48)return cxTune()
+ if(!cxNet)cxInit(slide===45?0:80)
+ if(slide===45)return cxTraining()
+ if(slide===46)return cxGenerate()
+ return cxSampler()
+}
+function cxMaskView(){
+ prepareExamples()
+ const w=Array.from('ខ្មែ'),d=exModels[0],o=d.forward(w,false,{mask:false}).out,S=o.map(r=>r.scores[cxHead]),T=S.map((r,i)=>r.map((_,j)=>cxMask&&j>i?-Infinity:0)),M=S.map((r,i)=>r.map((v,j)=>v+T[i][j])),A=M.map(softmax)
+ let mats=[S,T,M,A].map((m,k)=>'<div class="cxMat"><div></div>'+w.map(c=>'<span>'+vis(c)+'</span>').join('')+m.map((r,i)=>'<span>'+vis(w[i])+'</span>'+r.map((v,j)=>`<button data-t="cxRow" data-x="${i}" class="${i===cxPos?'rowOn':''}" style="background:${v===-Infinity?blush:k===3?'rgba(67,168,146,'+v+')':'white'}">${v===-Infinity?'−∞':v===0?'0':fmt(v,2)} </button>`).join('')).join('')+'<b>'+['Scores S','Mask T','S + T','Softmax A'][k]+'</b></div>')
+ const i=cxPos,next=Array.from('ខ្មែរ')[i+1],v=sum(A[i].slice(i+1))
+ return '<div class="course">'+controls(lb('Head 1','cxHead',0,cxHead===0),lb('Head 2','cxHead',1,cxHead===1),lb(cxMask?'Remove mask':'Apply mask','cxSwitch','',null,'yellow'),lb('How it works','cxExplain','mask'))+'<div class="cxMats">'+mats[0]+'<span>+</span>'+mats[1]+'<span>=</span>'+mats[2]+'<span>→</span>'+mats[3]+'</div>'+
+ ln('Row '+(i+1)+' predicts '+golden(kmBox(next))+'. Future positions receive '+apr(fmt(v*100,2)+'%')+' of its attention.',0,'sm')+
+ ln((!cxMask&&i<3?'The model can see the answer. Apply the mask to hide it.':i===3?'The last row has no future columns. Choose an earlier row.':'Tap any row. Adding −∞ before softmax makes each future weight zero.'),0,'sm')+'</div>'
+}
+function cxRows(){
+ const n=cxNet.n,w=cxNet.words[(1+Math.floor(n/5))%cxNet.words.length]
+ return '<div class="cxRows">'+['input','target'].map((label,i)=>'<div><span>'+label+'</span>'+w.slice(i,i+w.length-1).map(c=>'<b lang="km">'+vis(c)+'</b>').join('')+'</div>').join('')+'</div>'
+}
+function cxGraph(){
+ const d=cxNet,h=d.history,p=h.at(-1),ymax=Math.max(3,Math.ceil(Math.max(...h.flatMap(a=>a.slice(1)))))
+ const x=n=>45+530*n/160,y=v=>221-v*181/ymax
+ return fig(600,265,txt(6,18,'loss',18,ink,'start')+draw('M45 34V221H578')+range(4,j=>txt(33,y(j*ymax/3)+5,fmt(j*ymax/3,1),16,ink,'end')+draw('M45 '+y(j*ymax/3)+'H575','#d4dcdb',.8)).join('')+range(5,i=>txt(x(i*40),244,40*i,16)).join('')+txt(573,262,'step',16)+
+ '<path d="M'+x(d.n)+' 30V221" stroke="#666" stroke-dasharray="4 3"/>'+[1,2].map((k,i)=>{
+ const c=i?brick:lagoon,u=i?333:94
+ return draw('M'+u+' 14h32',c,3)+txt(u+41,20,(i?'validation  ':'train  ')+fmt(p[k]),19,c,'start')+draw('M'+h.map(a=>[x(a[0]),y(a[k])]).join('L'),c,2.8)+circle(x(d.n),y(p[k]),3,c,c)
+ }).join(''))
+}
+function cxTable(){
+ let a=cxSnaps.map(([n,s,p])=>[n,'<span lang="km">'+golden('ខ្មែ')+safe(s.slice(4))+'</span>',pct(p)])
+ return '<div class="cxSamples">'+tab(['Step','Greedy output','P(រ | ខ្មែ)'],a)+'</div>'
+}
+function cxTraining(){
+ return '<div class="course"><div class="cxCaption">Small Khmer model · The targets shift by one character.</div><div id="cxPairs">'+cxRows()+'</div>'+
+ controls(lb(cxClock?'Pause':cxNet.n===160?'Replay':'Train','cxTrain','',null,cxClock?'salmon':'mint'),lb('Step','cxOne'),lb('+40','cxForty'),lb('Reset','cxReset','',null,'yellow'),lb('Code','cxExplain','train'),lb('Generate →','jumpL',46),'<span class="cxCount" id="cxCount">Step '+cxNet.n+'</span>')+
+ '<div class="cxPanels"><div id="cxLoss">'+cxGraph()+'</div><div id="cxSamples">'+cxTable()+'</div></div><div class="cxCaption" id="cxMessage">'+cxMessage()+'</div></div>'
+}
+function cxMessage(){
+ const h=cxNet.history,a=h.reduce((u,v)=>u[2]<v[2]?u:v)
+ return cxNet.n<10?'Compare the same prefix at each checkpoint. Only the training lines update the weights.':'Best validation loss is '+fmt(a[2])+' at step '+a[0]+'. '+(h.at(-1)[2]>a[2]+.03?'The gap suggests overfitting.':'Watch the red curve as training continues.')
+}
+function cxUpdate(n){
+ cxReset();cxSteps(n)
+ if(cxNet.n>=160)stopCourse()
+ $('cxCount').textContent='Step '+cxNet.n
+ $('cxPairs').innerHTML=cxRows();$('cxLoss').innerHTML=cxGraph();$('cxSamples').innerHTML=cxTable();$('cxMessage').textContent=cxMessage()
+}
+
+
+const cxSeeds=['ខ្មែ','ខ','ភា','សា','ខ្','ភាសាខ្មែ']
+function cxSeedSelect(){
+ return '<select aria-label="Start text" id="cxSeed">'+cxSeeds.map(s=>'<option '+(cxPrompt===s?'selected':'')+'>'+s+'</option>').join('')+'</select>'
+}
+function cxChart(){
+ const mobile=matchMedia('(max-aspect-ratio:6/5)').matches
+ const W=mobile?555:1010,H=mobile?536:364,left=W-551,top=mobile?97:6,axis=H-44,base=top+94
+ const word=cxPrompt+cxTail,r=cxState(word),a=best(r.P),c=cxNet.alphabet[a],freq=r.P[a],width=(W-60)/9,xx=i=>39+width*(i+.5)
+ const row=mobile?64:92,tx=mobile?12:15,fsize=mobile?30:32
+ let flow=rect(left,top,548,135,'#d9ece7','#181818')+txt(left+12,top+23,'transformer',18,ink,'start')+
+ txt(left+280,top+124,'one decoder block',15)+
+ ar(`M${left+4} ${base}h16`)+ar(`M${left+80} ${base}H${left+240}`)+ar(`M${left+265} ${base}H${left+414}`)+ar(`M${left+438} ${base}h13`)+ar(`M${left+491} ${base}h14`)+ar(`M${left+524} ${base+15}v46`)
+ for(let j=0;j<2;j++){
+ const p=left+91+174*j
+ flow+=ar(`M${p} ${base}v-53h13`)+ar(`M${p+68} ${base-53}h18`)+ar(`M${p+140} ${base-53}h21v40`)+circle(p+161,base,12,blush)+txt(p+161,base+7,'+',22)
+ }
+ const boxes=[[20,base,60,'embed',blush],[104,base-53,55,'RMS',lav],[177,base-53,54,'Attn',sea],[278,base-53,55,'RMS',lav],[351,base-53,54,'FFN','#fff1be'],[451,base,40,'RMS',lav],[505,base,38,'W',blush]]
+ flow+=boxes.map(([x,y,w,s,color],i)=>obj('cxBlock',i,boxL(left+x,y-15,w,30,s,color,'',17))).join('')
+ let bars=draw(`M35 ${axis}H${W-4}`)+txt(4,axis-2,'0',16,ink,'start')
+ const ht=mobile?147:99
+ bars+=txt(4,axis-ht+4,'1',16,ink,'start')+draw(`M35 ${axis}V${axis-ht}`)
+ bars+=r.P.map((p,i)=>{
+ let h=ht*p,x=xx(i)
+ return obj('cxBar',i,rect(x-width*.47,axis-ht-25,width*.94,ht+66,'transparent','none')+
+ rect(x-width*.19,axis-Math.max(.45,h),width*.38,Math.max(.45,h),i===a?'#d85e47':'#8fc8b8','#252525')+txt(x,axis-h-9,fmt(p*100,p<.01?2:1)+'%',mobile?15:17,i===a?brick:ink)+txt(x,axis+32,glyph(cxNet.alphabet[i]),24))
+ }).join('')
+ const targetX=tx+Math.min(351,Array.from(word).length*17+12)
+ const paths=[`M${left+2} ${base}h89`,`M${left+91} ${base}v-53h41`,`M${left+132} ${base-53}h71`,`M${left+203} ${base-53}h49v53`,`M${left+252} ${base}h13v-53h41`,`M${left+306} ${base-53}h71`,`M${left+377} ${base-53}h49v53`,`M${left+426} ${base}h98v60`,`M${left+524} ${base+60}H${xx(a)}V${axis-ht*freq-46}`,`M${xx(a)} ${axis-ht*freq-46}V${base+68}H${mobile?1:8}V${row-10}H${targetX}`]
+ const skip=cxStage>=1&&cxStage<=3?`M${left+91} ${base}H${left+252}`:cxStage>=4&&cxStage<=6?`M${left+252} ${base}H${left+426}`:''
+ const show=cxStage===9
+ const msg=['Look up each character in E.','Normalize X before attention.','Both heads combine visible values.','Add the attention update Y to X.','Normalize the new state X + Y.','The gated FFN produces Z.','Add Z to the residual stream.','Normalize, then multiply by W.','Softmax gives one bar per character.','Append the highest bar and repeat.']
+ return fig(W,H,txt(tx,mobile?20:41,'input',mobile?21:22,ink,'start')+
+ txt(tx,row,word,fsize,'#111','start')+flow+bars+
+ `<path id="cxTrack" d="${paths[cxStage]}" fill="none" stroke="${show?'#252525':'none'}" stroke-dasharray="4 4" stroke-width="1.4"/>
+ <g id="cxTraveller" transform="translate(${left+2} ${base})">${show?boxL(-17,-18,34,36,glyph(c),wheat,'',23):circle(0,0,6,'#cf4f36','#451400')}</g>`+
+ (skip?`<path id="cxBypass" d="${skip}" stroke="none" fill="none"/><g id="cxCopy">${circle(0,0,5,'#cf4f36','#451400')}</g>`:'')+
+ (mobile?'':txt(tx+14,139,msg[cxStage],20,navy,'start')))+
+ (mobile?'<div class="cxCaption">'+msg[cxStage]+'</div>':'')+
+ '<div class="cxBottom"><span>Output &nbsp; <span lang="km">'+golden(cxPrompt)+cxTail+'</span></span><span>'+ (cxDone?'Reached the character limit.':('Next &nbsp; '+apr(kmBox(c))+' &nbsp; '+fmt(100*freq,2)+'%'))+'</span>'+lb('Why?','cxBar',a)+'</div>'
+}
+function cxGenerate(){
+ return '<div class="course">'+controls(cxSeedSelect(),lb(cxPlaying?'Pause':cxDone?'Replay':'Play','cxPlay','',null,cxPlaying?'salmon':'mint'),lb('Trace','cxStep'),lb('+1 char','cxAdd'),lb('Reset','cxUndo','',null,'yellow'),lb(cxSpeed+'×','cxSpeed'),lb('Step '+cxNet.n+' ▾','cxWeights'),lb('Code','cxExplain','generate'))+
+ '<div id="cxAnimation">'+cxChart()+'</div></div>'
+}
+function cxMoveDot(){
+ if(!$('cxTrack'))return
+ function move(path,dot,unit){
+ const q=path.getPointAtLength(Math.min(1,unit)*path.getTotalLength())
+ dot.setAttribute('transform','translate('+q.x+' '+q.y+')')
+ }
+ move($('cxTrack'),$('cxTraveller'),cxFrame)
+ if($('cxBypass'))move($('cxBypass'),$('cxCopy'),((cxStage-1)%3+cxFrame)/3)
+}
+function cxPaint(){
+ $('cxAnimation').innerHTML=cxChart();cxMoveDot()
+}
+function cxAdvance(skip=false){
+ if(cxDone){cxTail='';cxStage=0;cxDone=false}
+ cxFrame=0
+ if(skip||cxStage===9){
+ let r=cxState(cxPrompt+cxTail)
+ cxTail+=cxNet.alphabet[best(r.P)]
+ cxStage=0
+ if(Array.from(cxPrompt+cxTail).length>=16||Array.from(cxTail).length>=6){cxDone=true;stopCourse()}
+ }else cxStage++
+ cxPaint()
+}
+function cxAnimate(){
+ let last=performance.now()
+ const tick=now=>{
+ if(!cxPlaying||slide!==46)return
+ cxFrame+=Math.min(90,now-last)*cxSpeed/(cxStage===9?1300:cxStage===8?850:480);last=now
+ if(cxFrame>=1)cxAdvance()
+ else cxMoveDot()
+ if(cxPlaying)cxRaf=requestAnimationFrame(tick)
+ }
+ cxRaf=requestAnimationFrame(tick)
+}
+function cxDetail(i){
+ const w=cxPrompt+cxTail,r=cxState(w),c=cxNet.alphabet[i],s=r.L.a[i],z=sum(r.L.a.map(Math.exp))
+ if($('dialog').open)closePopup()
+ popup('Why '+glyph(c)+'?  ·  Step '+cxNet.n,'<div class="lect workdetail">'+duo(fullBars(cxNet,r,i,'cxBar'),outputCalc(cxNet,r,i)+ln(eqn`p_c=\frac{\exp(W_c f)}{\sum_j\exp(W_j f)}`,0,'center')+ln('P('+kmBox(c)+' | '+safe(w)+') ≈ '+fmt(Math.exp(s),4)+' / '+fmt(z,4)+' ≈ '+golden(fmt(r.P[i]*100,3)+'%'),0,'sm')+ln('The numerator uses the selected row. The denominator includes all nine characters.',0,'sm'))+'</div>')
+}
+function cxBlock(i){
+ let r=cxState(cxPrompt+cxTail)
+ const title=['Embedding','RMS normalization','Two attention heads','RMS normalization','Gated feed-forward network','Final normalization','Output scores'][i]
+ const v=[r.x,r.B,r.Y,r.N,r.Z,r.F,r.L][i]
+ const formula=[eqn`x_t=E[w_t]`,eqn`B=\frac{x}{\sqrt{\operatorname{mean}(x^2)+\epsilon}}`,eqn`Y=W_O[h_1;h_2]`,eqn`N=\operatorname{RMSNorm}(X+Y)`,eqn`Z=W_d(\operatorname{GELU}(W_gN)\odot W_uN)`,eqn`f=\operatorname{RMSNorm}(X+Y+Z)`,eqn`s_j=W_j f`][i]
+ const info=['Select the embedding row of the final input character.','Use the root mean square of the four coordinates to set their scale. The original vector follows the skip path.','Each head reads a weighted sum of value vectors. Join both head outputs and project them into four coordinates.','The first addition preserves the original embedding and adds the attention update.','The gate and up projections each produce six values. Multiply corresponding values and project down to four coordinates.','Add the FFN update. Normalize the result to make the final feature vector.','Each output row gives one dot product. Softmax turns all nine scores into a distribution.'][i]
+ popup(title,'<div class="lect workdetail">'+ln(formula)+ln(info)+ln('Last position after '+golden(cxPrompt+cxTail),0,'sm')+ln('['+digits(v.a,4)+']',0,'sm')+(i===2?r.weights.map((a,h)=>ln('Head '+(h+1)+' &nbsp; '+a.map((p,k)=>kmBox(Array.from(cxPrompt+cxTail)[k])+' '+pct(p)).join(' · '),0,'sm')).join(''):'')+'</div>')
+}
+
+
+function cxSampleText(){
+ let s=cxStart
+ cxHistory=[]
+ for(let i=0;i<Math.min(6,16-Array.from(cxStart).length);i++){
+ let r=cxState(s),p=softmax(r.L.a.map(v=>v/(cxRandom?cxTemp:1))),j=best(p)
+ if(cxRandom){let u=Math.random();j=0;while(j<p.length-1&&u>=p[j]){u-=p[j];j++}}
+ cxHistory.push([i+1,kmBox(cxNet.alphabet[j]),pct(p[j]),kmBox(cxNet.alphabet[best(p)])])
+ s+=cxNet.alphabet[j]
+ }
+ cxSample=s.slice(cxStart.length)
+}
+function cxSampleResult(){
+ return '<div class="cxResult"><span lang="km">'+golden(safe(cxStart))+safe(cxSample)+'</span></div><div class="cxSamples">'+tab(['Draw','Chosen','Probability','Highest'],cxHistory)+'</div>'
+}
+function cxSampler(){
+ if(!cxHistory.length)cxSampleText()
+ return '<div class="course">'+duo(ln('Start with a prefix and keep the weights fixed at step '+cxNet.n+'.',0,'sm')+
+ '<input type="text" maxlength="10" aria-label="Prompt" id="cxText" value="'+safe(cxStart)+'">'+
+ '<div class="cxCaption">Alphabet &nbsp; '+cxNet.alphabet.map(c=>vis(c)).join(' &nbsp; ')+'</div>'+
+ controls(lb('Greedy','cxMode',0,!cxRandom),lb('Sample','cxMode',1,cxRandom),lb('Generate','cxDraw','',null,'mint'))+
+ (cxRandom?ln(eqn`p_j(T)=\dfrac{\exp(s_j/T)}{\sum_k\exp(s_k/T)}`,0,'sm')+ln('Temperature &nbsp; <span id="cxDegree">'+fmt(cxTemp,1)+'</span>'+rangeL('cxTemp',cxTemp,.2,2,.1,'Sampling temperature'),0,'sm')+ln('Higher temperatures give lower-scoring characters more chances.',0,'sm'):ln(eqn`c=\arg\max_j p_j`)+ln('Choose the highest bar every time. The same prompt gives the same result.',0,'sm'))+
+ '<div id="cxError" role="status" class="sm fire"></div>', '<div id="cxResults">'+cxSampleResult()+'</div>')+'</div>'
+}
+function cxTune(){
+ const w=['ITC','នៅ','ឯណា','?','នៅ','ភ្នំពេញ','។']
+ return '<div class="course">'+ln('How can a next-token model learn to answer a question?')+ln(sky('ITC នៅឯណា?')+' &nbsp; → &nbsp; '+golden('នៅភ្នំពេញ។')+' &nbsp; <span class="sm">Where is ITC? In Phnom Penh.</span>')+
+ controls(lb('All targets','cxReply',0,!cxReply),lb('Reply only','cxReply',1,cxReply))+
+ '<div class="cxGrid">'+['Input','Target','Loss mask'].map((s,k)=>'<div>'+s+'</div>'+range(6,i=>'<div style="background:'+(k===0?'white':!cxReply||i>=3?'#fcecb6':'#e7ecf0')+'">'+(k===2?Number(!cxReply||i>=3):w[i+k])+'</div>').join('')).join('')+'</div>'+
+ ln(eqn`\mathcal L=-\frac{\sum_t m_t\log p_t(w_{t+1})}{\sum_t m_t}`+' &nbsp; '+sky(cxReply?'3 reply targets':'6 targets'),0,'sm')+ln(cxReply?'The question stays visible. Only errors on the reply contribute to the loss.':'Every target contributes, including the next words in the question.',0,'sm')+ln('Boxes show phrases for teaching. SeaLLM splits the text into vocabulary pieces.',0,'tiny')+'</div>'
+}
+function cxExplain(x){
+ const mask=x==='mask',train=x==='train'
+ let code=mask?`scores = Q @ K.T / sqrt(head_size)
+scores[above_diagonal] = -inf
+weights = softmax(scores, dim=-1)
+head = weights @ V`:train?`for batch in training:
+    x, y = batch[:-1], batch[1:]
+    scores = model(x)
+    loss = cross_entropy(scores, y)
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()`:`while len(prefix) < limit:
+    scores = model(prefix)[-1]
+    probabilities = softmax(scores)
+    chosen = argmax(probabilities)
+    prefix.append(chosen)`
+ popup('Pseudocode · '+(mask?'One head':train?'Training':'Generation'),'<div class="lect workdetail"><pre class="cxCode">'+safe(code)+'</pre>'+ln(mask?'The query at t can read keys 1 through t. A future score of −∞ contributes exp(−∞) = 0. Normalize each row separately.':train?'Shift each training line by one character. Average the negative log probabilities over the batch. Backpropagation computes the gradients and Adam updates the weights. Evaluate validation loss separately.':'Read the last position only. Append the chosen character to the prefix and run the forward pass again. Generation leaves the weights fixed.',0,'sm')+'</div>')
+}
+function courseAction(t,x,b){
+ const n=Number(x)
+ if(t==='cxPlay'){
+ if(cxPlaying)return stopCourse()
+ if(cxDone){cxReset();cxPaint()}
+ cxPlaying=true;b.className='salmon';b.textContent='Pause';cxAnimate();return
+ }
+ if(t==='cxSpeed'){cxSpeed=cxSpeed===1?2:cxSpeed===2?4:1;b.textContent=cxSpeed+'×';return}
+ if(t==='cxTrain'){
+ if(cxClock)return stopCourse()
+ if(cxNet.n===160){cxInit();cxUpdate(0)}
+ b.textContent='Pause';b.className='salmon';cxClock=setInterval(()=>cxUpdate(1),110);return
+ }
+ stopCourse()
+ if(t==='cxRow')cxPos=n
+ if(t==='cxHead')cxHead=n
+ if(t==='cxSwitch')cxMask=!cxMask
+ if(t==='cxExplain')return cxExplain(x)
+ if(t==='cxReset')cxInit()
+ if(t==='cxForty'||t==='cxOne')return cxUpdate(t==='cxForty'?40:1)
+ if(t==='cxStep'||t==='cxAdd'){cxAdvance(t==='cxAdd');if(!cxDone)b.parentElement.querySelector('[data-t=cxPlay]').textContent='Play';return}
+ if(t==='cxWeights')return popup('Choose a training step','<div class="lect workdetail">'+ln('Load the same small model after a fixed number of updates. This also changes the training chart.')+controls(...[0,10,40,80,160].map(k=>lb(k+' steps','cxLoad',k,k===cxNet.n)))+'</div>')
+ if(t==='cxLoad'){closePopup();cxInit(n)}
+ if(t==='cxUndo')cxReset()
+ if(t==='cxBar')return cxDetail(n)
+ if(t==='cxBlock')return cxBlock(n)
+ if(t==='cxReply')cxReply=!!n
+ if(t==='cxMode'||t==='cxDraw'){
+ const w=Array.from($('cxText').value)
+ if(!w.length||w.length>10||w.some(c=>cxNet.id(c)<0)){$('cxError').textContent='Use 1 to 10 characters from the alphabet above.';return}
+ cxStart=w.join('');if(t==='cxMode')cxRandom=!!n;cxSampleText()
+ }
+ renderL()
+}
+document.addEventListener('input',e=>{
+ if(e.target.dataset.lrange==='cxTemp'){
+ cxTemp=+e.target.value;$('cxDegree').textContent=fmt(cxTemp,1);const v=$('cxText').value;if(!v||Array.from(v).some(c=>cxNet.id(c)<0)){$('cxError').textContent='Use 1 to 10 characters from the alphabet above.';return}cxStart=v;$('cxError').textContent='';cxSampleText();$('cxResults').innerHTML=cxSampleResult()
+ }
+})
+document.addEventListener('change',e=>{
+ if(e.target.id==='cxSeed'){
+ stopCourse();cxPrompt=e.target.value;cxStart=cxPrompt;cxReset();renderL()
+ }
+})
+matchMedia('(max-aspect-ratio:6/5)').addEventListener('change',()=>{if(lectureOpen&&slide===46&&$('cxAnimation'))cxPaint()})
+
+
 extensions.forEach(([title,id,src,km,en],i)=>{lecture.push([title,id,src]);labelsL[30+i]=title;speechL[30+i]=km})
 const exDefaults={...opt}
 let chosenRow=1,chosenHead=0,chosenKey=0,chosenDim=0,hiddenUnit=1,chosenWord=0,seen=4,trained=true,shownChar='រ',livePick='រ',roleHead=0
